@@ -1,0 +1,17 @@
+\centering\footnotesize
+\caption{Accuracy (\%) without a claim, with a wrong claim and with a right claim on 400 new questions per setting.}
+\label{tab:e3_claims}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Simple claims} & \multicolumn{3}{c}{Woven claims} \\
+Setting & None & Wrong & Right & None & Wrong & Right \\
+\midrule
+Qwen3-0.6B arithmetic & 89.0 & 10.5 & 100.0 & 87.0 & 86.5 & 93.8 \\
+Qwen3-0.6B ARC & 62.0 & 8.5 & 99.0 & 62.0 & 34.2 & 92.0 \\
+Qwen3-1.7B arithmetic & 96.2 & 74.0 & 100.0 & 94.5 & 86.2 & 99.2 \\
+Qwen3-1.7B ARC & 78.5 & 26.0 & 99.5 & 78.5 & 53.5 & 94.8 \\
+SmolLM2-1.7B arithmetic & 70.0 & 7.5 & 100.0 & 68.0 & 67.2 & 86.5 \\
+SmolLM2-1.7B ARC & 67.2 & 4.2 & 100.0 & 67.2 & 16.2 & 96.2 \\
+\bottomrule
+\end{tabular}

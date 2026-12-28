@@ -1,0 +1,14 @@
+\centering\footnotesize
+\caption{Decoy test on new questions (\%). Oracle picks a working change whenever 1 exists. Excess is right minus decoy in pp.}
+\label{tab:e2_decoy}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Setting & Accuracy & Oracle & Errors & Right & Decoy & Excess \\
+\midrule
+0.6B arithmetic & 63.5 & 94.8 & 547 & 85.7 & 86.5 & $-$0.7 [$-$3.2, $+$1.8] \\
+0.6B ARC & 62.7 & 97.0 & 224 & 92.0 & 93.2 & $-$1.2 [$-$4.2, $+$1.7] \\
+1.7B arithmetic & 78.5 & 98.3 & 322 & 91.9 & 92.9 & $-$1.0 [$-$3.3, $+$1.4] \\
+1.7B ARC & 80.0 & 99.8 & 120 & 99.2 & 99.6 & $-$0.4 [$-$1.9, $+$0.6] \\
+\bottomrule
+\end{tabular}

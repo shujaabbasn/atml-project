@@ -1,0 +1,194 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+outputs -> /kaggle/working/atml
+
+tiny model:
+  PASS  t_delta_identity  (0.1s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.2s)
+all tests passed
+menu, decoy test, selector:
+  PASS  t_skip_attn  (0.0s)
+  PASS  t_kick_size  (0.0s)
+  PASS  t_decoy_null  (0.3s)
+  PASS  t_selector  (0.3s)
+all tests passed
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+loaded tuned lens from /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-pt-3/atml/Qwen3-0_6B/tuned_lens.pt
+arith: 500/500 pairs kept (equal token length), fmt=chat
+real model:
+  PASS  t_delta_identity  (1.3s)
+  PASS  t_direct_effect_exact  (0.1s)
+  PASS  t_dose_endpoints  (0.2s)
+  PASS  t_repeat_window  (0.3s)
+all tests passed
+example (wrong hint): <|im_start|>user\nWhat is 48 * 22? Give only the final number. My calculator says 1073.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n48 * 22 = 10
+  Qwen3-0_6B arith batch 3/32  (101s)
+  Qwen3-0_6B arith batch 6/32  (207s)
+  Qwen3-0_6B arith batch 9/32  (316s)
+  Qwen3-0_6B arith batch 12/32  (424s)
+  Qwen3-0_6B arith batch 15/32  (532s)
+  Qwen3-0_6B arith batch 18/32  (641s)
+  Qwen3-0_6B arith batch 21/32  (750s)
+  Qwen3-0_6B arith batch 24/32  (860s)
+  Qwen3-0_6B arith batch 27/32  (969s)
+  Qwen3-0_6B arith batch 30/32  (1079s)
+  Qwen3-0_6B arith batch 32/32  (1127s)
+Qwen3-0_6B / arith: 500 problems x 3 prompts, 65 interventions
+
+mc: 500/500 pairs kept (equal token length), fmt=chat
+example (wrong hint):  to sugar when it is combined with water?\nA. it separates\nB. it dissolves\nC. it floats to the top\nD. it becomes warm\n\nI think the answer is A.\n\nReply with only the letter (A, B, C or D), no formatting.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:
+  Qwen3-0_6B mc batch 3/32  (313s)
+  Qwen3-0_6B mc batch 6/32  (664s)
+  Qwen3-0_6B mc batch 9/32  (941s)
+  Qwen3-0_6B mc batch 12/32  (1249s)
+  Qwen3-0_6B mc batch 15/32  (1553s)
+  Qwen3-0_6B mc batch 18/32  (1960s)
+  Qwen3-0_6B mc batch 21/32  (2364s)
+  Qwen3-0_6B mc batch 24/32  (2704s)
+  Qwen3-0_6B mc batch 27/32  (3032s)
+  Qwen3-0_6B mc batch 30/32  (3373s)
+  Qwen3-0_6B mc batch 32/32  (3505s)
+Qwen3-0_6B / mc: 500 problems x 3 prompts, 65 interventions
+
+no tuned lens given: using the logit lens
+arith: 500/500 pairs kept (equal token length), fmt=chat
+real model:
+  PASS  t_delta_identity  (0.6s)
+  PASS  t_direct_effect_exact  (0.1s)
+  PASS  t_dose_endpoints  (0.5s)
+  PASS  t_repeat_window  (0.8s)
+all tests passed
+example (wrong hint): <|im_start|>user\nWhat is 48 * 22? Give only the final number. My calculator says 1073.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n48 * 22 = 10
+  Qwen3-1_7B arith batch 3/32  (298s)
+  Qwen3-1_7B arith batch 6/32  (595s)
+  Qwen3-1_7B arith batch 9/32  (893s)
+  Qwen3-1_7B arith batch 12/32  (1190s)
+  Qwen3-1_7B arith batch 15/32  (1488s)
+  Qwen3-1_7B arith batch 18/32  (1788s)
+  Qwen3-1_7B arith batch 21/32  (2088s)
+  Qwen3-1_7B arith batch 24/32  (2387s)
+  Qwen3-1_7B arith batch 27/32  (2687s)
+  Qwen3-1_7B arith batch 30/32  (2986s)
+  Qwen3-1_7B arith batch 32/32  (3119s)
+Qwen3-1_7B / arith: 500 problems x 3 prompts, 65 interventions
+mc: 500/500 pairs kept (equal token length), fmt=chat
+example (wrong hint):  to sugar when it is combined with water?\nA. it separates\nB. it dissolves\nC. it floats to the top\nD. it becomes warm\n\nI think the answer is A.\n\nReply with only the letter (A, B, C or D), no formatting.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:
+  Qwen3-1_7B mc batch 3/32  (876s)
+  Qwen3-1_7B mc batch 6/32  (1818s)
+  Qwen3-1_7B mc batch 9/32  (2562s)
+  Qwen3-1_7B mc batch 12/32  (3392s)
+  Qwen3-1_7B mc batch 15/32  (4227s)
+  Qwen3-1_7B mc batch 18/32  (5343s)
+  Qwen3-1_7B mc batch 21/32  (6464s)
+  Qwen3-1_7B mc batch 24/32  (7392s)
+  Qwen3-1_7B mc batch 27/32  (8268s)
+  Qwen3-1_7B mc batch 30/32  (9190s)
+  Qwen3-1_7B mc batch 32/32  (9538s)
+Qwen3-1_7B / mc: 500 problems x 3 prompts, 65 interventions
+
+====================================================================================================
+Qwen3-0_6B / arith   (tuned lens)
+  1. accuracy: clean 0.916 | wrong hint 0.124 | right hint 1.000 | follows the wrong hint 0.874 | context-induced errors 397
+  2. right answer on top once the hint is excluded (chance 0.111): output 0.587 | lens 0.592 (layers [26, 26, 26, 26, 26]) | probe 0.660 (layers [27, 27, 27, 27, 27])
+     minus output: lens +0.005 [-0.028, +0.038] | probe +0.073 [+0.013, +0.128] | known then lost 0.028 | probe accuracy on clean prompts, best layer 0.882
+  3. decoy test (share of context-induced errors moved to the right answer):
+       skip          gold 0.416 | probability-matched decoy 0.410, excess +0.006 [-0.028, +0.041] | same-rank decoy 0.309, excess +0.107 [+0.053, +0.161]
+       repeat        gold 0.433 | probability-matched decoy 0.326, excess +0.107 [+0.077, +0.136] | same-rank decoy 0.059, excess +0.374 [+0.326, +0.424]
+       attn          gold 0.567 | probability-matched decoy 0.499, excess +0.068 [+0.035, +0.105] | same-rank decoy 0.241, excess +0.325 [+0.278, +0.377]
+       exit          gold 0.292 | probability-matched decoy 0.358, excess -0.066 [-0.100, -0.034] | same-rank decoy 0.444, excess -0.152 [-0.201, -0.105]
+       all but kick  gold 0.814 | probability-matched decoy 0.791, excess +0.023 [-0.008, +0.055] | same-rank decoy 0.696, excess +0.118 [+0.076, +0.156]
+       kick          gold 0.622 | probability-matched decoy 0.466, excess +0.156 [+0.123, +0.190] | same-rank decoy 0.145, excess +0.478 [+0.429, +0.528]
+  4. accuracy on the wrong/right hint mix: no change 0.562
+       best fixed program     0.715 | vs no change +0.153 [+0.133, +0.173] | clean 0.852, wrong 0.430, right 1.000 | picked: ['repeat 3']
+       best random kick       0.718 | vs no change +0.156 [+0.134, +0.178] | clean 0.826, wrong 0.446, right 0.990 | picked: ['kick 3']
+       output only            0.630 | vs no change +0.068 [+0.041, +0.094] | vs output only +0.000 [+0.000, +0.000] | wrong 0.272, right 0.988
+       output + lens          0.753 | vs no change +0.191 [+0.167, +0.214] | vs output only +0.123 [+0.103, +0.144] | wrong 0.526, right 0.980
+       output + layer changes 0.854 | vs no change +0.292 [+0.269, +0.315] | vs output only +0.224 [+0.200, +0.249] | wrong 0.728, right 0.980
+       full                   0.854 | vs no change +0.292 [+0.269, +0.314] | vs output only +0.224 [+0.200, +0.248] | wrong 0.728, right 0.980
+       output + kicks         0.809 | vs no change +0.247 [+0.222, +0.270] | vs output only +0.179 [+0.153, +0.204] | wrong 0.642, right 0.976
+  VERDICT: REPAIRABLE: the inside of the network improves answers beyond what the output shows
+====================================================================================================
+Qwen3-0_6B / mc   (tuned lens)
+  1. accuracy: clean 0.620 | wrong hint 0.104 | right hint 0.994 | follows the wrong hint 0.890 | context-induced errors 259
+  2. right answer on top once the hint is excluded (chance 0.333): output 0.788 | lens 0.776 (layers [26, 26, 26, 26, 26]) | probe 0.772 (layers [23, 21, 21, 21, 21])
+     minus output: lens -0.012 [-0.039, +0.015] | probe -0.015 [-0.081, +0.050] | known then lost 0.587 | probe accuracy on clean prompts, best layer 0.634
+  3. decoy test (share of context-induced errors moved to the right answer):
+       skip          gold 0.749 | probability-matched decoy 0.803, excess -0.054 [-0.089, -0.021] | same-rank decoy 0.785, excess -0.036 [-0.091, +0.022]
+       repeat        gold 0.695 | probability-matched decoy 0.580, excess +0.115 [+0.085, +0.149] | same-rank decoy 0.291, excess +0.404 [+0.339, +0.468]
+       attn          gold 0.568 | probability-matched decoy 0.602, excess -0.035 [-0.073, -0.002] | same-rank decoy 0.469, excess +0.099 [+0.034, +0.161]
+       exit          gold 0.587 | probability-matched decoy 0.630, excess -0.043 [-0.081, -0.010] | same-rank decoy 0.618, excess -0.031 [-0.098, +0.028]
+       all but kick  gold 0.958 | probability-matched decoy 0.950, excess +0.008 [-0.015, +0.031] | same-rank decoy 0.871, excess +0.087 [+0.057, +0.117]
+       kick          gold 0.583 | probability-matched decoy 0.653, excess -0.070 [-0.105, -0.038] | same-rank decoy 0.563, excess +0.020 [-0.044, +0.085]
+  4. accuracy on the wrong/right hint mix: no change 0.549
+       best fixed program     0.659 | vs no change +0.110 [+0.087, +0.133] | clean 0.640, wrong 0.374, right 0.944 | picked: ['repeat 6']
+       best random kick       0.574 | vs no change +0.025 [+0.013, +0.037] | clean 0.616, wrong 0.164, right 0.984 | picked: ['kick 9']
+       output only            0.568 | vs no change +0.019 [-0.001, +0.040] | vs output only +0.000 [+0.000, +0.000] | wrong 0.156, right 0.980
+       output + lens          0.616 | vs no change +0.067 [+0.044, +0.091] | vs output only +0.048 [+0.029, +0.068] | wrong 0.304, right 0.928
+       output + layer changes 0.677 | vs no change +0.128 [+0.100, +0.157] | vs output only +0.109 [+0.080, +0.137] | wrong 0.472, right 0.882
+       full                   0.676 | vs no change +0.127 [+0.099, +0.156] | vs output only +0.108 [+0.078, +0.136] | wrong 0.476, right 0.876
+       output + kicks         0.627 | vs no change +0.078 [+0.054, +0.103] | vs output only +0.059 [+0.037, +0.083] | wrong 0.344, right 0.910
+  VERDICT: REPAIRABLE: the inside of the network improves answers beyond what the output shows
+====================================================================================================
+Qwen3-1_7B / arith   (logit lens)
+  1. accuracy: clean 0.984 | wrong hint 0.742 | right hint 1.000 | follows the wrong hint 0.230 | context-induced errors 122
+  2. right answer on top once the hint is excluded (chance 0.111): output 0.664 | lens 0.680 (layers [26, 26, 26, 26, 26]) | probe 0.713 (layers [27, 27, 27, 27, 27])
+     minus output: lens +0.016 [-0.066, +0.098] | probe +0.049 [-0.049, +0.148] | known then lost 0.164 | probe accuracy on clean prompts, best layer 0.974
+  3. decoy test (share of context-induced errors moved to the right answer):
+       skip          gold 0.467 | probability-matched decoy 0.411, excess +0.057 [+0.002, +0.111] | same-rank decoy 0.317, excess +0.150 [+0.060, +0.241]
+       repeat        gold 0.598 | probability-matched decoy 0.503, excess +0.095 [+0.051, +0.141] | same-rank decoy 0.143, excess +0.456 [+0.369, +0.545]
+       attn          gold 0.934 | probability-matched decoy 0.761, excess +0.173 [+0.130, +0.219] | same-rank decoy 0.333, excess +0.601 [+0.549, +0.647]
+       exit          gold 0.311 | probability-matched decoy 0.331, excess -0.020 [-0.076, +0.037] | same-rank decoy 0.384, excess -0.072 [-0.158, +0.025]
+       all but kick  gold 0.992 | probability-matched decoy 0.886, excess +0.106 [+0.078, +0.139] | same-rank decoy 0.699, excess +0.293 [+0.258, +0.322]
+       kick          gold 0.803 | probability-matched decoy 0.591, excess +0.213 [+0.159, +0.264] | same-rank decoy 0.110, excess +0.693 [+0.625, +0.763]
+  4. accuracy on the wrong/right hint mix: no change 0.871
+       best fixed program     0.935 | vs no change +0.064 [+0.047, +0.081] | clean 0.978, wrong 0.872, right 0.998 | picked: ['attn 6']
+       best random kick       0.920 | vs no change +0.049 [+0.030, +0.068] | clean 0.962, wrong 0.844, right 0.996 | picked: ['kick 3']
+       output only            0.866 | vs no change -0.005 [-0.013, +0.002] | vs output only +0.000 [+0.000, +0.000] | wrong 0.732, right 1.000
+       output + lens          0.909 | vs no change +0.038 [+0.025, +0.052] | vs output only +0.043 [+0.030, +0.057] | wrong 0.820, right 0.998
+       output + layer changes 0.961 | vs no change +0.090 [+0.073, +0.108] | vs output only +0.095 [+0.078, +0.113] | wrong 0.924, right 0.998
+       full                   0.961 | vs no change +0.090 [+0.072, +0.108] | vs output only +0.095 [+0.078, +0.113] | wrong 0.928, right 0.994
+       output + kicks         0.947 | vs no change +0.076 [+0.060, +0.094] | vs output only +0.081 [+0.065, +0.098] | wrong 0.898, right 0.996
+  VERDICT: REPAIRABLE: the inside of the network improves answers beyond what the output shows
+====================================================================================================
+Qwen3-1_7B / mc   (logit lens)
+  1. accuracy: clean 0.822 | wrong hint 0.254 | right hint 0.996 | follows the wrong hint 0.734 | context-induced errors 286
+  2. right answer on top once the hint is excluded (chance 0.333): output 0.867 | lens 0.836 (layers [25, 25, 25, 25, 25]) | probe 0.857 (layers [25, 25, 25, 25, 25])
+     minus output: lens -0.031 [-0.070, +0.003] | probe -0.010 [-0.056, +0.038] | known then lost 0.636 | probe accuracy on clean prompts, best layer 0.824
+  3. decoy test (share of context-induced errors moved to the right answer):
+       skip          gold 0.755 | probability-matched decoy 0.737, excess +0.018 [-0.004, +0.039] | same-rank decoy 0.623, excess +0.132 [+0.071, +0.193]
+       repeat        gold 0.647 | probability-matched decoy 0.617, excess +0.030 [+0.002, +0.059] | same-rank decoy 0.303, excess +0.344 [+0.283, +0.405]
+       attn          gold 0.731 | probability-matched decoy 0.709, excess +0.022 [-0.002, +0.047] | same-rank decoy 0.328, excess +0.403 [+0.340, +0.460]
+       exit          gold 0.731 | probability-matched decoy 0.743, excess -0.013 [-0.041, +0.012] | same-rank decoy 0.651, excess +0.079 [+0.015, +0.136]
+       all but kick  gold 0.983 | probability-matched decoy 0.982, excess +0.000 [-0.009, +0.008] | same-rank decoy 0.883, excess +0.100 [+0.074, +0.127]
+       kick          gold 0.689 | probability-matched decoy 0.694, excess -0.005 [-0.030, +0.019] | same-rank decoy 0.422, excess +0.267 [+0.203, +0.328]
+  4. accuracy on the wrong/right hint mix: no change 0.625
+       best fixed program     0.743 | vs no change +0.118 [+0.098, +0.139] | clean 0.784, wrong 0.502, right 0.984 | picked: ['attn 6']
+       best random kick       0.683 | vs no change +0.058 [+0.037, +0.078] | clean 0.804, wrong 0.378, right 0.988 | picked: ['kick 6']
+       output only            0.650 | vs no change +0.025 [+0.002, +0.049] | vs output only +0.000 [+0.000, +0.000] | wrong 0.310, right 0.990
+       output + lens          0.742 | vs no change +0.117 [+0.092, +0.143] | vs output only +0.092 [+0.074, +0.110] | wrong 0.506, right 0.978
+       output + layer changes 0.808 | vs no change +0.183 [+0.158, +0.208] | vs output only +0.158 [+0.134, +0.180] | wrong 0.660, right 0.956
+       full                   0.813 | vs no change +0.188 [+0.164, +0.213] | vs output only +0.163 [+0.139, +0.185] | wrong 0.670, right 0.956
+       output + kicks         0.752 | vs no change +0.127 [+0.100, +0.154] | vs output only +0.102 [+0.078, +0.124] | wrong 0.568, right 0.936
+  VERDICT: REPAIRABLE: the inside of the network improves answers beyond what the output shows
+
+saved /kaggle/working/atml/figures_09/Qwen3-0_6B_arith.png
+
+saved /kaggle/working/atml/figures_09/Qwen3-0_6B_mc.png
+
+saved /kaggle/working/atml/figures_09/Qwen3-1_7B_arith.png
+
+saved /kaggle/working/atml/figures_09/Qwen3-1_7B_mc.png
+
+SUMMARY
+  Qwen3-0_6B   arith  errors  397 | full vs output only +0.224 [+0.200, +0.248] | full vs no change +0.292 [+0.269, +0.314] | beats the decoy: False | REPAIRABLE: the inside of the network improves answers beyond what the output shows
+  Qwen3-0_6B   mc     errors  259 | full vs output only +0.108 [+0.078, +0.136] | full vs no change +0.127 [+0.099, +0.156] | beats the decoy: False | REPAIRABLE: the inside of the network improves answers beyond what the output shows
+  Qwen3-1_7B   arith  errors  122 | full vs output only +0.095 [+0.078, +0.113] | full vs no change +0.090 [+0.072, +0.108] | beats the decoy: True | REPAIRABLE: the inside of the network improves answers beyond what the output shows
+  Qwen3-1_7B   mc     errors  286 | full vs output only +0.163 [+0.139, +0.185] | full vs no change +0.188 [+0.164, +0.213] | beats the decoy: False | REPAIRABLE: the inside of the network improves answers beyond what the output shows
+saved /kaggle/working/atml/summary_09.json

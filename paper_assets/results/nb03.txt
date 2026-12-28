@@ -1,0 +1,165 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+outputs -> /kaggle/working/atml/Qwen3-0_6B
+
+tiny model:
+  PASS  t_delta_identity  (0.1s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.2s)
+all tests passed
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Qwen/Qwen3-0.6B: 28 layers, d=1024
+
+text source: HuggingFaceFW/fineweb-edu
+held-out eval set: (195, 512) = 99,840 tokens
+
+  step 50/3906  KL 5.782  (0.9 min, ~66 min left)
+  step 100/3906  KL 4.558  (1.8 min, ~67 min left)
+  step 150/3906  KL 4.157  (2.6 min, ~66 min left)
+  step 200/3906  KL 3.744  (3.5 min, ~65 min left)
+  step 250/3906  KL 3.158  (4.4 min, ~65 min left)
+  step 300/3906  KL 2.977  (5.3 min, ~64 min left)
+  step 350/3906  KL 2.927  (6.2 min, ~63 min left)
+  step 400/3906  KL 2.868  (7.1 min, ~62 min left)
+  step 450/3906  KL 2.705  (8.0 min, ~61 min left)
+  step 500/3906  KL 2.601  (8.9 min, ~60 min left)
+  step 550/3906  KL 2.487  (9.8 min, ~60 min left)
+  step 600/3906  KL 2.588  (10.6 min, ~59 min left)
+  step 650/3906  KL 2.366  (11.5 min, ~58 min left)
+  step 700/3906  KL 2.392  (12.4 min, ~57 min left)
+  step 750/3906  KL 2.421  (13.3 min, ~56 min left)
+  step 800/3906  KL 2.251  (14.2 min, ~55 min left)
+  step 850/3906  KL 2.468  (15.1 min, ~54 min left)
+  step 900/3906  KL 2.272  (16.0 min, ~53 min left)
+  step 950/3906  KL 2.216  (16.9 min, ~53 min left)
+  step 1000/3906  KL 2.298  (17.8 min, ~52 min left)
+  step 1050/3906  KL 2.169  (18.7 min, ~51 min left)
+  step 1100/3906  KL 2.053  (19.6 min, ~50 min left)
+  step 1150/3906  KL 2.351  (20.4 min, ~49 min left)
+  step 1200/3906  KL 2.190  (21.3 min, ~48 min left)
+  step 1250/3906  KL 2.185  (22.2 min, ~47 min left)
+  step 1300/3906  KL 2.184  (23.1 min, ~46 min left)
+  step 1350/3906  KL 2.167  (24.0 min, ~45 min left)
+  step 1400/3906  KL 2.079  (24.9 min, ~45 min left)
+  step 1450/3906  KL 2.012  (25.8 min, ~44 min left)
+  step 1500/3906  KL 2.096  (26.7 min, ~43 min left)
+  step 1550/3906  KL 1.988  (27.6 min, ~42 min left)
+  step 1600/3906  KL 1.983  (28.5 min, ~41 min left)
+  step 1650/3906  KL 2.058  (29.4 min, ~40 min left)
+  step 1700/3906  KL 2.374  (30.3 min, ~39 min left)
+  step 1750/3906  KL 1.997  (31.1 min, ~38 min left)
+  step 1800/3906  KL 2.007  (32.0 min, ~37 min left)
+  step 1850/3906  KL 1.912  (32.9 min, ~37 min left)
+  step 1900/3906  KL 2.023  (33.8 min, ~36 min left)
+  step 1950/3906  KL 1.871  (34.7 min, ~35 min left)
+  step 2000/3906  KL 1.942  (35.6 min, ~34 min left)
+  step 2050/3906  KL 1.970  (36.5 min, ~33 min left)
+  step 2100/3906  KL 2.002  (37.4 min, ~32 min left)
+  step 2150/3906  KL 1.876  (38.3 min, ~31 min left)
+  step 2200/3906  KL 1.991  (39.2 min, ~30 min left)
+  step 2250/3906  KL 2.022  (40.1 min, ~29 min left)
+  step 2300/3906  KL 1.939  (41.0 min, ~29 min left)
+  step 2350/3906  KL 2.022  (41.8 min, ~28 min left)
+  step 2400/3906  KL 1.934  (42.7 min, ~27 min left)
+  step 2450/3906  KL 2.017  (43.6 min, ~26 min left)
+  step 2500/3906  KL 2.229  (44.5 min, ~25 min left)
+  step 2550/3906  KL 1.997  (45.4 min, ~24 min left)
+  step 2600/3906  KL 1.858  (46.3 min, ~23 min left)
+  step 2650/3906  KL 1.969  (47.2 min, ~22 min left)
+  step 2700/3906  KL 1.895  (48.1 min, ~21 min left)
+  step 2750/3906  KL 1.930  (49.0 min, ~21 min left)
+  step 2800/3906  KL 1.926  (49.9 min, ~20 min left)
+  step 2850/3906  KL 1.871  (50.8 min, ~19 min left)
+  step 2900/3906  KL 1.959  (51.6 min, ~18 min left)
+  step 2950/3906  KL 1.985  (52.5 min, ~17 min left)
+  step 3000/3906  KL 1.958  (53.4 min, ~16 min left)
+  step 3050/3906  KL 1.922  (54.3 min, ~15 min left)
+  step 3100/3906  KL 1.920  (55.2 min, ~14 min left)
+  step 3150/3906  KL 1.929  (56.1 min, ~13 min left)
+  step 3200/3906  KL 1.978  (57.0 min, ~13 min left)
+  step 3250/3906  KL 1.880  (57.9 min, ~12 min left)
+  step 3300/3906  KL 1.919  (58.8 min, ~11 min left)
+  step 3350/3906  KL 1.892  (59.7 min, ~10 min left)
+  step 3400/3906  KL 1.822  (60.6 min, ~9 min left)
+  step 3450/3906  KL 2.098  (61.5 min, ~8 min left)
+  step 3500/3906  KL 1.937  (62.3 min, ~7 min left)
+  step 3550/3906  KL 1.880  (63.2 min, ~6 min left)
+  step 3600/3906  KL 1.894  (64.1 min, ~5 min left)
+  step 3650/3906  KL 1.998  (65.0 min, ~5 min left)
+  step 3700/3906  KL 1.866  (65.9 min, ~4 min left)
+  step 3750/3906  KL 1.834  (66.8 min, ~3 min left)
+  step 3800/3906  KL 2.055  (67.7 min, ~2 min left)
+  step 3850/3906  KL 1.862  (68.6 min, ~1 min left)
+  step 3900/3906  KL 1.953  (69.5 min, ~0 min left)
+  step 3906/3906  KL 1.565  (69.6 min, ~0 min left)
+saved /kaggle/working/atml/Qwen3-0_6B/tuned_lens.pt
+
+  layer  0: KL logit  11.075 | tuned   3.419 | top-1 agreement logit 0.01 tuned 0.27
+  layer  1: KL logit   9.826 | tuned   3.118 | top-1 agreement logit 0.01 tuned 0.29
+  layer  2: KL logit   9.566 | tuned   3.039 | top-1 agreement logit 0.01 tuned 0.30
+  layer  3: KL logit   8.642 | tuned   2.837 | top-1 agreement logit 0.02 tuned 0.32
+  layer  4: KL logit   8.344 | tuned   2.749 | top-1 agreement logit 0.03 tuned 0.33
+  layer  5: KL logit   8.386 | tuned   2.668 | top-1 agreement logit 0.02 tuned 0.33
+  layer  6: KL logit   7.882 | tuned   2.559 | top-1 agreement logit 0.04 tuned 0.35
+  layer  7: KL logit   7.715 | tuned   2.518 | top-1 agreement logit 0.04 tuned 0.35
+  layer  8: KL logit   7.496 | tuned   2.438 | top-1 agreement logit 0.05 tuned 0.36
+  layer  9: KL logit   7.331 | tuned   2.381 | top-1 agreement logit 0.05 tuned 0.36
+  layer 10: KL logit   6.808 | tuned   2.287 | top-1 agreement logit 0.06 tuned 0.37
+  layer 11: KL logit   6.884 | tuned   2.288 | top-1 agreement logit 0.05 tuned 0.38
+  layer 12: KL logit   6.706 | tuned   2.237 | top-1 agreement logit 0.07 tuned 0.38
+  layer 13: KL logit   6.422 | tuned   2.203 | top-1 agreement logit 0.08 tuned 0.39
+  layer 14: KL logit   6.186 | tuned   2.163 | top-1 agreement logit 0.09 tuned 0.40
+  layer 15: KL logit   5.942 | tuned   2.086 | top-1 agreement logit 0.10 tuned 0.41
+  layer 16: KL logit   6.202 | tuned   1.995 | top-1 agreement logit 0.10 tuned 0.43
+  layer 17: KL logit   5.329 | tuned   1.769 | top-1 agreement logit 0.15 tuned 0.46
+  layer 18: KL logit   4.517 | tuned   1.582 | top-1 agreement logit 0.22 tuned 0.49
+  layer 19: KL logit   4.197 | tuned   1.385 | top-1 agreement logit 0.26 tuned 0.54
+  layer 20: KL logit   3.397 | tuned   1.121 | top-1 agreement logit 0.35 tuned 0.58
+  layer 21: KL logit   2.657 | tuned   0.812 | top-1 agreement logit 0.43 tuned 0.65
+  layer 22: KL logit   2.226 | tuned   0.708 | top-1 agreement logit 0.47 tuned 0.67
+  layer 23: KL logit   1.924 | tuned   0.584 | top-1 agreement logit 0.52 tuned 0.71
+  layer 24: KL logit   1.267 | tuned   0.409 | top-1 agreement logit 0.59 tuned 0.75
+  layer 25: KL logit   0.765 | tuned   0.254 | top-1 agreement logit 0.69 tuned 0.80
+  layer 26: KL logit   0.363 | tuned   0.117 | top-1 agreement logit 0.77 tuned 0.86
+  layer 27: KL logit   0.000 | tuned   0.000 | top-1 agreement logit 1.00 tuned 1.00
+tuned lens reliable (KL < 1.0) from layer 21
+
+arith: 300/300 pairs kept (equal token length), fmt=chat
+  lens batch 1/19  (1s)
+  lens batch 2/19  (1s)
+  lens batch 3/19  (2s)
+  lens batch 4/19  (2s)
+  lens batch 5/19  (3s)
+  lens batch 6/19  (3s)
+  lens batch 7/19  (4s)
+  lens batch 8/19  (5s)
+  lens batch 9/19  (5s)
+  lens batch 10/19  (6s)
+  lens batch 11/19  (6s)
+  lens batch 12/19  (7s)
+  lens batch 13/19  (8s)
+  lens batch 14/19  (8s)
+  lens batch 15/19  (9s)
+  lens batch 16/19  (10s)
+  lens batch 17/19  (10s)
+  lens batch 18/19  (11s)
+  lens batch 19/19  (12s)
+logit: exit headroom on wrong 0.045 | late rescue on correct 0.616 | settling-depth AUROC for errors 0.474
+tuned: exit headroom on wrong 0.101 | late rescue on correct 0.754 | settling-depth AUROC for errors 0.237
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/03_tuned_lens/fig1_training_and_kl.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/03_tuned_lens/fig2_trajectories.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/03_tuned_lens/fig3_reversal_rates.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/03_tuned_lens/fig4_settling_depth.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/03_tuned_lens/dashboard.png
+saved /kaggle/working/atml/Qwen3-0_6B/summary_03.json

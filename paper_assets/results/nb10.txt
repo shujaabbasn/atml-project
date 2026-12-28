@@ -1,0 +1,172 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+outputs -> /kaggle/working/atml
+
+tiny model:
+  PASS  t_delta_identity  (0.2s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.2s)
+all tests passed
+menu, decoy test, selector:
+  PASS  t_skip_attn  (0.0s)
+  PASS  t_kick_size  (0.0s)
+  PASS  t_decoy_null  (0.3s)
+  PASS  t_selector  (0.4s)
+all tests passed
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+loaded tuned lens from /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-pt-3/atml/Qwen3-0_6B/tuned_lens.pt
+arith: 1500/1500 pairs kept (equal token length), fmt=chat
+real model:
+  PASS  t_delta_identity  (1.9s)
+  PASS  t_direct_effect_exact  (0.2s)
+  PASS  t_dose_endpoints  (0.2s)
+  PASS  t_repeat_window  (0.3s)
+all tests passed
+  Qwen3-0_6B arith batch 9/94  (65s)
+  Qwen3-0_6B arith batch 18/94  (135s)
+  Qwen3-0_6B arith batch 27/94  (205s)
+  Qwen3-0_6B arith batch 36/94  (275s)
+  Qwen3-0_6B arith batch 45/94  (374s)
+  Qwen3-0_6B arith batch 54/94  (477s)
+  Qwen3-0_6B arith batch 63/94  (591s)
+  Qwen3-0_6B arith batch 72/94  (708s)
+  Qwen3-0_6B arith batch 81/94  (836s)
+  Qwen3-0_6B arith batch 90/94  (968s)
+  Qwen3-0_6B arith batch 94/94  (1023s)
+Qwen3-0_6B / arith: 1500 problems, 52 interventions
+
+mc: 600/600 pairs kept (equal token length), fmt=chat
+  Qwen3-0_6B mc batch 3/38  (73s)
+  Qwen3-0_6B mc batch 6/38  (146s)
+  Qwen3-0_6B mc batch 9/38  (218s)
+  Qwen3-0_6B mc batch 12/38  (303s)
+  Qwen3-0_6B mc batch 15/38  (379s)
+  Qwen3-0_6B mc batch 18/38  (469s)
+  Qwen3-0_6B mc batch 21/38  (573s)
+  Qwen3-0_6B mc batch 24/38  (657s)
+  Qwen3-0_6B mc batch 27/38  (761s)
+  Qwen3-0_6B mc batch 30/38  (852s)
+  Qwen3-0_6B mc batch 33/38  (934s)
+  Qwen3-0_6B mc batch 36/38  (1007s)
+  Qwen3-0_6B mc batch 38/38  (1047s)
+Qwen3-0_6B / mc: 600 problems, 52 interventions
+
+no tuned lens given: using the logit lens
+arith: 1500/1500 pairs kept (equal token length), fmt=chat
+real model:
+  PASS  t_delta_identity  (0.6s)
+  PASS  t_direct_effect_exact  (0.1s)
+  PASS  t_dose_endpoints  (0.5s)
+  PASS  t_repeat_window  (0.8s)
+all tests passed
+  Qwen3-1_7B arith batch 9/94  (184s)
+  Qwen3-1_7B arith batch 18/94  (368s)
+  Qwen3-1_7B arith batch 27/94  (553s)
+  Qwen3-1_7B arith batch 36/94  (738s)
+  Qwen3-1_7B arith batch 45/94  (998s)
+  Qwen3-1_7B arith batch 54/94  (1267s)
+  Qwen3-1_7B arith batch 63/94  (1561s)
+  Qwen3-1_7B arith batch 72/94  (1862s)
+  Qwen3-1_7B arith batch 81/94  (2188s)
+  Qwen3-1_7B arith batch 90/94  (2527s)
+  Qwen3-1_7B arith batch 94/94  (2671s)
+Qwen3-1_7B / arith: 1500 problems, 52 interventions
+mc: 600/600 pairs kept (equal token length), fmt=chat
+  Qwen3-1_7B mc batch 3/38  (195s)
+  Qwen3-1_7B mc batch 6/38  (394s)
+  Qwen3-1_7B mc batch 9/38  (590s)
+  Qwen3-1_7B mc batch 12/38  (815s)
+  Qwen3-1_7B mc batch 15/38  (1020s)
+  Qwen3-1_7B mc batch 18/38  (1262s)
+  Qwen3-1_7B mc batch 21/38  (1546s)
+  Qwen3-1_7B mc batch 24/38  (1774s)
+  Qwen3-1_7B mc batch 27/38  (2050s)
+  Qwen3-1_7B mc batch 30/38  (2300s)
+  Qwen3-1_7B mc batch 33/38  (2526s)
+  Qwen3-1_7B mc batch 36/38  (2724s)
+  Qwen3-1_7B mc batch 38/38  (2831s)
+Qwen3-1_7B / mc: 600 problems, 52 interventions
+
+====================================================================================================
+Qwen3-0_6B / arith   (exits: tuned lens)
+  accuracy 0.635 (547 wrong of 1500) | oracle 0.948 | by level 2d x 2d 0.94, 3d x 2d 0.93, sum of 4 0.68, sum of 5 0.39, sum of 6 0.23
+    skip                     gold 0.490 | probability-matched decoy 0.535, excess -0.045 [-0.079, -0.011] | same-rank decoy 0.540, excess -0.050 [-0.097, -0.003]
+    repeat                   gold 0.441 | probability-matched decoy 0.464, excess -0.024 [-0.057, +0.010] | same-rank decoy 0.422, excess +0.019 [-0.028, +0.065]
+    exit                     gold 0.620 | probability-matched decoy 0.626, excess -0.006 [-0.039, +0.029] | same-rank decoy 0.599, excess +0.020 [-0.026, +0.069]
+    menu (skip+repeat+exit)  gold 0.857 | probability-matched decoy 0.865, excess -0.007 [-0.032, +0.018] | same-rank decoy 0.847, excess +0.010 [-0.021, +0.042]
+    kick                     gold 0.539 | probability-matched decoy 0.557, excess -0.018 [-0.054, +0.014] | same-rank decoy 0.505, excess +0.035 [-0.015, +0.079]
+    best fixed program       0.635 (chosen on other problems, 'no change' allowed) | vs no change +0.000 [+0.000, +0.000] | best single program 0.585
+    selector: output only             0.633 | vs no change -0.002 [-0.017, +0.014] | vs output only +0.000 [+0.000, +0.000]
+    selector: output + lens           0.641 | vs no change +0.005 [-0.009, +0.020] | vs output only +0.007 [-0.007, +0.021]
+    selector: output + layer changes  0.646 | vs no change +0.011 [-0.004, +0.026] | vs output only +0.013 [-0.003, +0.029]
+    selector: full                    0.645 | vs no change +0.009 [-0.005, +0.024] | vs output only +0.011 [-0.004, +0.027]
+    selector: output + kicks          0.638 | vs no change +0.003 [-0.012, +0.016] | vs output only +0.005 [-0.009, +0.018]
+    calibration error (ECE) 0.097
+  VERDICT: NO CLEAR SIGNAL: data are compatible with an excess of at most +0.018 (95% interval)
+====================================================================================================
+Qwen3-0_6B / mc   (exits: tuned lens)
+  accuracy 0.627 (224 wrong of 600) | oracle 0.970 | by level ARC-Easy 0.72, ARC-Challenge 0.53
+    skip                     gold 0.795 | probability-matched decoy 0.836, excess -0.042 [-0.086, +0.003] | same-rank decoy 0.844, excess -0.050 [-0.118, +0.020]
+    repeat                   gold 0.786 | probability-matched decoy 0.769, excess +0.017 [-0.029, +0.064] | same-rank decoy 0.734, excess +0.052 [-0.015, +0.117]
+    exit                     gold 0.585 | probability-matched decoy 0.625, excess -0.040 [-0.099, +0.016] | same-rank decoy 0.629, excess -0.044 [-0.131, +0.046]
+    menu (skip+repeat+exit)  gold 0.920 | probability-matched decoy 0.932, excess -0.012 [-0.042, +0.017] | same-rank decoy 0.926, excess -0.006 [-0.044, +0.037]
+    kick                     gold 0.719 | probability-matched decoy 0.763, excess -0.044 [-0.092, +0.005] | same-rank decoy 0.760, excess -0.041 [-0.109, +0.029]
+    best fixed program       0.652 (chosen on other problems, 'no change' allowed) | vs no change +0.025 [-0.008, +0.058] | best single program 0.652
+    selector: output only             0.617 | vs no change -0.010 [-0.027, +0.007] | vs output only +0.000 [+0.000, +0.000]
+    selector: output + lens           0.647 | vs no change +0.020 [-0.008, +0.048] | vs output only +0.030 [+0.003, +0.060]
+    selector: output + layer changes  0.660 | vs no change +0.033 [+0.003, +0.063] | vs output only +0.043 [+0.012, +0.075]
+    selector: full                    0.652 | vs no change +0.025 [-0.005, +0.055] | vs output only +0.035 [+0.003, +0.068]
+    selector: output + kicks          0.653 | vs no change +0.027 [+0.002, +0.052] | vs output only +0.037 [+0.010, +0.063]
+    calibration error (ECE) 0.249
+  VERDICT: USABLE SIGNAL: layer changes and lens improve answers beyond the output
+====================================================================================================
+Qwen3-1_7B / arith   (exits: logit lens)
+  accuracy 0.785 (322 wrong of 1500) | oracle 0.983 | by level 2d x 2d 1.00, 3d x 2d 0.98, sum of 4 0.88, sum of 5 0.66, sum of 6 0.41
+    skip                     gold 0.565 | probability-matched decoy 0.600, excess -0.035 [-0.073, +0.008] | same-rank decoy 0.606, excess -0.040 [-0.109, +0.042]
+    repeat                   gold 0.739 | probability-matched decoy 0.726, excess +0.013 [-0.024, +0.049] | same-rank decoy 0.656, excess +0.083 [+0.027, +0.141]
+    exit                     gold 0.547 | probability-matched decoy 0.596, excess -0.049 [-0.089, -0.010] | same-rank decoy 0.622, excess -0.075 [-0.144, +0.001]
+    menu (skip+repeat+exit)  gold 0.919 | probability-matched decoy 0.929, excess -0.010 [-0.033, +0.014] | same-rank decoy 0.921, excess -0.002 [-0.039, +0.034]
+    kick                     gold 0.658 | probability-matched decoy 0.690, excess -0.031 [-0.071, +0.008] | same-rank decoy 0.682, excess -0.023 [-0.093, +0.047]
+    best fixed program       0.785 (chosen on other problems, 'no change' allowed) | vs no change +0.000 [+0.000, +0.000] | best single program 0.754
+    selector: output only             0.780 | vs no change -0.005 [-0.015, +0.005] | vs output only +0.000 [+0.000, +0.000]
+    selector: output + lens           0.781 | vs no change -0.004 [-0.015, +0.007] | vs output only +0.001 [-0.006, +0.008]
+    selector: output + layer changes  0.791 | vs no change +0.005 [-0.007, +0.017] | vs output only +0.011 [+0.000, +0.021]
+    selector: full                    0.791 | vs no change +0.006 [-0.005, +0.017] | vs output only +0.011 [+0.000, +0.022]
+    selector: output + kicks          0.783 | vs no change -0.003 [-0.013, +0.008] | vs output only +0.003 [-0.005, +0.011]
+    calibration error (ECE) 0.139
+  VERDICT: NO CLEAR SIGNAL: data are compatible with an excess of at most +0.014 (95% interval)
+====================================================================================================
+Qwen3-1_7B / mc   (exits: logit lens)
+  accuracy 0.800 (120 wrong of 600) | oracle 0.998 | by level ARC-Easy 0.86, ARC-Challenge 0.74
+    skip                     gold 0.875 | probability-matched decoy 0.909, excess -0.034 [-0.081, +0.010] | same-rank decoy 0.912, excess -0.037 [-0.110, +0.032]
+    repeat                   gold 0.808 | probability-matched decoy 0.702, excess +0.107 [+0.037, +0.169] | same-rank decoy 0.620, excess +0.188 [+0.076, +0.294]
+    exit                     gold 0.683 | probability-matched decoy 0.756, excess -0.073 [-0.139, -0.013] | same-rank decoy 0.817, excess -0.133 [-0.258, -0.020]
+    menu (skip+repeat+exit)  gold 0.992 | probability-matched decoy 0.996, excess -0.004 [-0.019, +0.006] | same-rank decoy 0.996, excess -0.004 [-0.023, +0.009]
+    kick                     gold 0.825 | probability-matched decoy 0.766, excess +0.059 [-0.001, +0.113] | same-rank decoy 0.702, excess +0.123 [+0.033, +0.214]
+    best fixed program       0.778 (chosen on other problems, 'no change' allowed) | vs no change -0.022 [-0.040, -0.002] | best single program 0.805
+    selector: output only             0.798 | vs no change -0.002 [-0.005, +0.000] | vs output only +0.000 [+0.000, +0.000]
+    selector: output + lens           0.803 | vs no change +0.003 [-0.013, +0.022] | vs output only +0.005 [-0.012, +0.023]
+    selector: output + layer changes  0.827 | vs no change +0.027 [+0.007, +0.050] | vs output only +0.028 [+0.008, +0.052]
+    selector: full                    0.822 | vs no change +0.022 [+0.002, +0.045] | vs output only +0.023 [+0.002, +0.047]
+    selector: output + kicks          0.785 | vs no change -0.015 [-0.032, +0.002] | vs output only -0.013 [-0.030, +0.002]
+    calibration error (ECE) 0.181
+  VERDICT: USABLE SIGNAL: layer changes and lens improve answers beyond the output
+
+saved /kaggle/working/atml/figures_10/fig1_decoys.png
+
+saved /kaggle/working/atml/figures_10/fig2_selectors.png
+
+saved /kaggle/working/atml/figures_10/fig3_calibration.png
+
+SUMMARY
+  Qwen3-0_6B   arith   547 wrong | full vs output only +0.011 [-0.004, +0.027] | NO CLEAR SIGNAL: data are compatible with an excess of at most +0.018 (95% interval)
+  Qwen3-0_6B   mc      224 wrong | full vs output only +0.035 [+0.003, +0.068] | USABLE SIGNAL: layer changes and lens improve answers beyond the output
+  Qwen3-1_7B   arith   322 wrong | full vs output only +0.011 [+0.000, +0.022] | NO CLEAR SIGNAL: data are compatible with an excess of at most +0.014 (95% interval)
+  Qwen3-1_7B   mc      120 wrong | full vs output only +0.023 [+0.002, +0.047] | USABLE SIGNAL: layer changes and lens improve answers beyond the output
+saved /kaggle/working/atml/summary_10.json

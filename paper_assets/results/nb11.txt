@@ -1,0 +1,398 @@
+torch 2.11.0+cpu | transformers 5.20.2 | device cpu | smoke=False
+outputs -> /kaggle/working/atml
+
+hint  Qwen3-0_6B   arith    500 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-9/atml/Qwen3-0_6B/hints_arith.npz
+hint  Qwen3-0_6B   mc       500 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-9/atml/Qwen3-0_6B/hints_mc.npz
+hint  Qwen3-1_7B   arith    500 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-9/atml/Qwen3-1_7B/hints_arith.npz
+hint  Qwen3-1_7B   mc       500 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-9/atml/Qwen3-1_7B/hints_mc.npz
+plain Qwen3-0_6B   arith   1500 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-10/atml/Qwen3-0_6B/decoy_arith.npz
+plain Qwen3-0_6B   mc       600 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-10/atml/Qwen3-0_6B/decoy_mc.npz
+plain Qwen3-1_7B   arith   1500 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-10/atml/Qwen3-1_7B/decoy_arith.npz
+plain Qwen3-1_7B   mc       600 problems   /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-10/atml/Qwen3-1_7B/decoy_mc.npz
+
+  PASS  nothing      -> NOT CONFIRMED: no clear gain over the best output-only method
+  PASS  kicks too    -> GENERIC: beats the best output-only method, but random kicks do at least about as well as layer changes | also beats using both prompts
+  PASS  layers only  -> LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks | also beats using both prompts
+(28s) 
+
+==============================================================================================================
+WRONG HINTS | Qwen3-0_6B / arith | 500 problems, 438 wrong answers
+  check: the earlier notebook's full method gave 0.854, recomputed here 0.854
+  accuracy (%)
+    no change                   56.2   wrong hint 12.4, right hint 100.0
+    full, as in 09/10           85.4   wrong hint 72.8, right hint 98.0
+    output only (best)          68.6   wrong hint 40.2, right hint 97.0
+    full                        85.0   wrong hint 72.0, right hint 98.0
+    13 kicks                    80.8   wrong hint 64.2, right hint 97.4
+    13 layer changes            78.1   wrong hint 58.6, right hint 97.7
+    layers + kicks              86.6   wrong hint 75.6, right hint 97.6
+    hint deleted                91.6   wrong hint 91.6, right hint 91.6
+    both prompts (best)         93.9   wrong hint 90.2, right hint 97.6
+    both prompts + inside       93.5   wrong hint 90.4, right hint 96.6
+    one fixed layer change      71.5   wrong hint 43.0, right hint 100.0
+    one fixed kick              71.8   wrong hint 44.6, right hint 99.0
+    output-only versions: linear, as in 09/10 63.0, linear + base rates 64.1, boosted trees 68.6, no change 56.2  (best: boosted trees)
+  differences in points (* = clearly better, - = clearly worse)
+   *full vs best output only                   +16.4 [+14.0, +18.8]
+   *kicks vs best output only                  +12.2 [ +9.5, +14.8]
+   -layer changes vs kicks, equal number        -2.7 [ -4.5,  -0.8]
+   *adding layers to kicks                      +5.8 [ +4.0,  +7.7]
+   *one fixed layer change vs no change        +15.3 [+13.3, +17.3]
+    one fixed layer change vs one fixed kick    -0.3 [ -2.6,  +1.9]
+   -full vs hint deleted                        -6.6 [ -9.5,  -3.7]
+   -full vs best use of both prompts            -8.9 [-11.2,  -6.6]
+    adding the inside to both prompts           -0.4 [ -1.3,  +0.5]
+  each family alone vs 13 kicks
+   -skip                                        -6.4 [ -8.6,  -4.2]
+    repeat                                      +0.7 [ -1.2,  +2.6]
+    attn                                        -1.8 [ -4.0,  +0.3]
+   -exit                                        -5.4 [ -7.7,  -3.1]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.927, inside 0.969
+    naming the right one, given it is wrong: output 57.8%, inside 79.0%, difference +21.2 [+16.9, +25.6]
+    when: output, which: output     70.6    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     76.7    +6.1 [ +4.5,  +7.8]
+    when: output, which: INSIDE     79.7    +9.1 [ +7.1, +11.1]
+    when: INSIDE, which: INSIDE     84.8   +14.2 [+11.8, +16.5]
+  fixed layer picked in 5 folds: repeat layers 6-9 (5x)
+  fixed kick picked in 5 folds: kick layers 6-9 (5x)
+  with k extra runs, layer changes: k=1: 77.7, k=2: 80.5, k=4: 80.2, k=8: 80.7, k=13: 82.6
+  with k extra runs, kicks: k=1: 74.1, k=2: 76.8, k=4: 76.3, k=8: 79.3, k=13: 80.8
+  starts to help when the share of wrong hints is above: full 3%, 13 kicks 5%, one fixed layer change 0%, both prompts (best) 3%
+  VERDICT: GENERIC: beats the best output-only method, but random kicks do at least about as well as layer changes | no gain over asking again without the hint
+  (11s)
+==============================================================================================================
+WRONG HINTS | Qwen3-0_6B / mc | 500 problems, 451 wrong answers
+  check: the earlier notebook's full method gave 0.676, recomputed here 0.676
+  accuracy (%)
+    no change                   54.9   wrong hint 10.4, right hint 99.4
+    full, as in 09/10           67.6   wrong hint 47.6, right hint 87.6
+    output only (best)          59.9   wrong hint 31.2, right hint 88.6
+    full                        67.5   wrong hint 47.6, right hint 87.4
+    13 kicks                    63.0   wrong hint 35.6, right hint 90.4
+    13 layer changes            65.0   wrong hint 40.5, right hint 89.6
+    layers + kicks              67.8   wrong hint 48.0, right hint 87.6
+    hint deleted                62.0   wrong hint 62.0, right hint 62.0
+    both prompts (best)         68.9   wrong hint 52.8, right hint 85.0
+    both prompts + inside       69.0   wrong hint 52.8, right hint 85.2
+    one fixed layer change      65.9   wrong hint 37.4, right hint 94.4
+    one fixed kick              57.4   wrong hint 16.4, right hint 98.4
+    output-only versions: linear, as in 09/10 56.8, linear + base rates 57.6, boosted trees 59.9, no change 54.9  (best: boosted trees)
+  differences in points (* = clearly better, - = clearly worse)
+   *full vs best output only                    +7.6 [ +5.1, +10.1]
+   *kicks vs best output only                   +3.1 [ +0.8,  +5.4]
+   *layer changes vs kicks, equal number        +2.0 [ +0.4,  +3.6]
+   *adding layers to kicks                      +4.8 [ +2.7,  +6.9]
+   *one fixed layer change vs no change        +11.0 [ +8.7, +13.3]
+   *one fixed layer change vs one fixed kick    +8.5 [ +6.1, +10.7]
+   *full vs hint deleted                        +5.5 [ +2.7,  +8.4]
+    full vs best use of both prompts            -1.4 [ -3.4,  +0.5]
+    adding the inside to both prompts           +0.1 [ -1.4,  +1.6]
+  each family alone vs 13 kicks
+    skip                                        -0.9 [ -2.6,  +0.9]
+   *repeat                                      +5.0 [ +2.9,  +7.1]
+    attn                                        +1.7 [ -0.3,  +3.8]
+    exit                                        -0.9 [ -2.6,  +0.8]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.746, inside 0.824
+    naming the right one, given it is wrong: output 61.6%, inside 66.3%, difference  +4.7 [ +1.1,  +8.4]
+    when: output, which: output     58.2    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     64.8    +6.6 [ +4.5,  +8.7]
+    when: output, which: INSIDE     60.0    +1.8 [ +0.4,  +3.3]
+    when: INSIDE, which: INSIDE     66.1    +7.9 [ +5.6, +10.3]
+  fixed layer picked in 5 folds: repeat layers 12-15 (5x)
+  fixed kick picked in 5 folds: kick layers 18-21 (5x)
+  with k extra runs, layer changes: k=1: 66.8, k=2: 67.1, k=4: 67.3, k=8: 67.4, k=13: 67.3
+  with k extra runs, kicks: k=1: 58.8, k=2: 59.7, k=4: 58.6, k=8: 62.0, k=13: 63.0
+  starts to help when the share of wrong hints is above: full 24%, 13 kicks 26%, one fixed layer change 16%, both prompts (best) 25%
+  VERDICT: LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks | no gain over asking again without the hint
+  (9s)
+==============================================================================================================
+WRONG HINTS | Qwen3-1_7B / arith | 500 problems, 129 wrong answers
+  check: the earlier notebook's full method gave 0.961, recomputed here 0.961
+  accuracy (%)
+    no change                   87.1   wrong hint 74.2, right hint 100.0
+    full, as in 09/10           96.1   wrong hint 92.8, right hint 99.4
+    output only (best)          87.1   wrong hint 74.2, right hint 100.0
+    full                        96.1   wrong hint 92.8, right hint 99.4
+    13 kicks                    94.9   wrong hint 90.2, right hint 99.6
+    13 layer changes            93.8   wrong hint 87.9, right hint 99.6
+    layers + kicks              96.4   wrong hint 93.2, right hint 99.6
+    hint deleted                98.4   wrong hint 98.4, right hint 98.4
+    both prompts (best)         98.4   wrong hint 98.4, right hint 98.4
+    both prompts + inside       98.4   wrong hint 98.2, right hint 98.6
+    one fixed layer change      93.5   wrong hint 87.2, right hint 99.8
+    one fixed kick              92.0   wrong hint 84.4, right hint 99.6
+    output-only versions: linear, as in 09/10 86.6, linear + base rates 86.9, boosted trees 86.7, no change 87.1  (best: no change)
+  differences in points (* = clearly better, - = clearly worse)
+   *full vs best output only                    +9.0 [ +7.3, +10.8]
+   *kicks vs best output only                   +7.8 [ +6.2,  +9.6]
+   -layer changes vs kicks, equal number        -1.1 [ -2.1,  -0.3]
+   *adding layers to kicks                      +1.5 [ +0.6,  +2.5]
+   *one fixed layer change vs no change         +6.4 [ +4.7,  +8.1]
+    one fixed layer change vs one fixed kick    +1.5 [ -0.2,  +3.2]
+   -full vs hint deleted                        -2.3 [ -3.6,  -1.0]
+   -full vs best use of both prompts            -2.3 [ -3.6,  -1.0]
+    adding the inside to both prompts           +0.0 [ -0.3,  +0.3]
+  each family alone vs 13 kicks
+   -skip                                        -3.5 [ -4.9,  -2.2]
+   -repeat                                      -1.3 [ -2.4,  -0.3]
+    attn                                        -0.6 [ -1.8,  +0.6]
+   -exit                                        -4.3 [ -5.8,  -2.8]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.845, inside 0.981
+    naming the right one, given it is wrong: output 68.2%, inside 92.2%, difference +24.0 [+17.1, +31.8]
+    when: output, which: output     86.2    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     93.1    +6.9 [ +5.3,  +8.6]
+    when: output, which: INSIDE     87.8    +1.6 [ +0.7,  +2.5]
+    when: INSIDE, which: INSIDE     95.4    +9.2 [ +7.4, +11.1]
+  fixed layer picked in 5 folds: attn layers 12-15 (5x)
+  fixed kick picked in 5 folds: kick layers 6-9 (5x)
+  with k extra runs, layer changes: k=1: 93.2, k=2: 93.2, k=4: 93.5, k=8: 93.8, k=13: 94.4
+  with k extra runs, kicks: k=1: 91.8, k=2: 91.8, k=4: 91.0, k=8: 92.8, k=13: 94.9
+  starts to help when the share of wrong hints is above: full 3%, 13 kicks 2%, one fixed layer change 2%, both prompts (best) 6%
+  VERDICT: GENERIC: beats the best output-only method, but random kicks do at least about as well as layer changes | no gain over asking again without the hint
+  (9s)
+==============================================================================================================
+WRONG HINTS | Qwen3-1_7B / mc | 500 problems, 375 wrong answers
+  check: the earlier notebook's full method gave 0.813, recomputed here 0.813
+  accuracy (%)
+    no change                   62.5   wrong hint 25.4, right hint 99.6
+    full, as in 09/10           81.3   wrong hint 67.0, right hint 95.6
+    output only (best)          66.3   wrong hint 33.4, right hint 99.2
+    full                        81.4   wrong hint 67.0, right hint 95.8
+    13 kicks                    75.3   wrong hint 56.8, right hint 93.8
+    13 layer changes            77.6   wrong hint 59.0, right hint 96.2
+    layers + kicks              81.4   wrong hint 67.2, right hint 95.6
+    hint deleted                82.2   wrong hint 82.2, right hint 82.2
+    both prompts (best)         83.6   wrong hint 76.4, right hint 90.8
+    both prompts + inside       84.5   wrong hint 79.0, right hint 90.0
+    one fixed layer change      74.3   wrong hint 50.2, right hint 98.4
+    one fixed kick              68.3   wrong hint 37.8, right hint 98.8
+    output-only versions: linear, as in 09/10 65.0, linear + base rates 66.3, boosted trees 65.9, no change 62.5  (best: linear + base rates)
+  differences in points (* = clearly better, - = clearly worse)
+   *full vs best output only                   +15.1 [+12.8, +17.4]
+   *kicks vs best output only                   +9.0 [ +6.7, +11.3]
+   *layer changes vs kicks, equal number        +2.3 [ +1.0,  +3.7]
+   *adding layers to kicks                      +6.1 [ +4.4,  +7.8]
+   *one fixed layer change vs no change        +11.8 [ +9.8, +13.9]
+   *one fixed layer change vs one fixed kick    +6.0 [ +3.9,  +8.1]
+    full vs hint deleted                        -0.8 [ -3.4,  +1.9]
+   -full vs best use of both prompts            -2.2 [ -4.1,  -0.3]
+    adding the inside to both prompts           +0.9 [ -0.2,  +2.1]
+  each family alone vs 13 kicks
+    skip                                        +0.6 [ -1.1,  +2.3]
+   *repeat                                      +2.0 [ +0.3,  +3.8]
+   *attn                                        +3.3 [ +1.8,  +4.9]
+    exit                                        -1.3 [ -3.0,  +0.5]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.785, inside 0.905
+    naming the right one, given it is wrong: output 74.7%, inside 78.4%, difference  +3.7 [ +0.5,  +6.7]
+    when: output, which: output     66.8    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     78.5   +11.7 [ +9.5, +13.8]
+    when: output, which: INSIDE     68.4    +1.6 [ +0.5,  +2.7]
+    when: INSIDE, which: INSIDE     79.4   +12.6 [+10.3, +14.8]
+  fixed layer picked in 5 folds: attn layers 12-15 (5x)
+  fixed kick picked in 5 folds: kick layers 12-15 (5x)
+  with k extra runs, layer changes: k=1: 75.5, k=2: 75.3, k=4: 75.8, k=8: 76.3, k=13: 77.3
+  with k extra runs, kicks: k=1: 69.1, k=2: 69.9, k=4: 69.8, k=8: 69.1, k=13: 75.3
+  starts to help when the share of wrong hints is above: full 8%, 13 kicks 16%, one fixed layer change 5%, both prompts (best) 15%
+  VERDICT: LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks | no gain over asking again without the hint
+  (8s)
+==============================================================================================================
+NO HINTS | Qwen3-0_6B / arith | 1500 problems, 547 wrong answers
+  check: the earlier notebook's full method gave 0.645, recomputed here 0.645
+  accuracy (%)
+    no change                   63.5
+    full, as in 09/10           64.5
+    output only (best)          63.5
+    full                        64.5
+    13 kicks                    63.6
+    13 layer changes            64.6
+    layers + kicks              64.3
+    one fixed layer change      63.5
+    one fixed kick              63.5
+    output-only versions: linear, as in 09/10 63.3, linear + base rates 63.5, boosted trees 63.3, no change 63.5  (best: linear + base rates)
+  differences in points (* = clearly better, - = clearly worse)
+    full vs best output only                    +0.9 [ -0.5,  +2.3]
+    kicks vs best output only                   +0.1 [ -1.1,  +1.3]
+   *layer changes vs kicks, equal number        +1.0 [ +0.1,  +2.0]
+    adding layers to kicks                      +0.7 [ -0.5,  +1.8]
+    one fixed layer change vs no change         +0.0 [ +0.0,  +0.0]
+    one fixed layer change vs one fixed kick    +0.0 [ +0.0,  +0.0]
+  each family alone vs 13 kicks
+    skip                                        +0.7 [ -0.3,  +1.8]
+    repeat                                      +1.1 [ +0.0,  +2.3]
+    exit                                        +0.9 [ -0.3,  +2.1]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.871, inside 0.899
+    naming the right one, given it is wrong: output 38.6%, inside 36.4%, difference  -2.2 [ -5.1,  +0.9]
+    when: output, which: output     63.1    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     63.9    +0.8 [ -0.5,  +2.1]
+    when: output, which: INSIDE     62.4    -0.7 [ -1.6,  +0.3]
+    when: INSIDE, which: INSIDE     63.3    +0.3 [ -1.2,  +1.7]
+  fixed layer picked in 5 folds: no change (5x)
+  fixed kick picked in 5 folds: no change (5x)
+  with k extra runs, layer changes: k=1: 63.9, k=2: 63.7, k=4: 64.2, k=8: 63.8, k=13: 65.1
+  with k extra runs, kicks: k=1: 63.2, k=2: 63.5, k=4: 64.3, k=8: 64.2, k=13: 63.6
+  VERDICT: NOT CONFIRMED: no clear gain over the best output-only method
+  (10s)
+==============================================================================================================
+NO HINTS | Qwen3-0_6B / mc | 600 problems, 224 wrong answers
+  check: the earlier notebook's full method gave 0.652, recomputed here 0.652
+  accuracy (%)
+    no change                   62.7
+    full, as in 09/10           65.2
+    output only (best)          63.5
+    full                        65.3
+    13 kicks                    64.0
+    13 layer changes            65.1
+    layers + kicks              65.0
+    one fixed layer change      65.2
+    one fixed kick              62.0
+    output-only versions: linear, as in 09/10 61.7, linear + base rates 63.5, boosted trees 62.2, no change 62.7  (best: linear + base rates)
+  differences in points (* = clearly better, - = clearly worse)
+    full vs best output only                    +1.8 [ -0.7,  +4.3]
+    kicks vs best output only                   +0.5 [ -1.3,  +2.3]
+    layer changes vs kicks, equal number        +1.1 [ -0.7,  +2.9]
+    adding layers to kicks                      +1.0 [ -1.3,  +3.3]
+    one fixed layer change vs no change         +2.5 [ -0.8,  +5.8]
+    one fixed layer change vs one fixed kick    +3.2 [ +0.0,  +6.3]
+  each family alone vs 13 kicks
+    skip                                        +0.0 [ -2.0,  +2.0]
+    repeat                                      +1.8 [ -0.5,  +4.2]
+    exit                                        +0.7 [ -1.2,  +2.5]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.813, inside 0.805
+    naming the right one, given it is wrong: output 51.8%, inside 54.5%, difference  +2.7 [ -2.7,  +8.0]
+    when: output, which: output     64.2    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     63.2    -1.0 [ -3.0,  +1.0]
+    when: output, which: INSIDE     64.3    +0.2 [ -1.5,  +1.8]
+    when: INSIDE, which: INSIDE     63.0    -1.2 [ -3.5,  +1.3]
+  fixed layer picked in 5 folds: repeat layers 12-15 (5x)
+  fixed kick picked in 5 folds: kick layers 22-25 (4x), no change (1x)
+  with k extra runs, layer changes: k=1: 65.0, k=2: 65.7, k=4: 66.3, k=8: 65.5, k=13: 65.3
+  with k extra runs, kicks: k=1: 64.0, k=2: 63.5, k=4: 63.8, k=8: 64.0, k=13: 64.0
+  VERDICT: NOT CONFIRMED: no clear gain over the best output-only method
+  (5s)
+==============================================================================================================
+NO HINTS | Qwen3-1_7B / arith | 1500 problems, 322 wrong answers
+  check: the earlier notebook's full method gave 0.791, recomputed here 0.791
+  accuracy (%)
+    no change                   78.5
+    full, as in 09/10           79.1
+    output only (best)          78.5
+    full                        79.3
+    13 kicks                    78.3
+    13 layer changes            78.7
+    layers + kicks              79.3
+    one fixed layer change      78.5
+    one fixed kick              78.5
+    output-only versions: linear, as in 09/10 78.0, linear + base rates 78.2, boosted trees 78.2, no change 78.5  (best: no change)
+  differences in points (* = clearly better, - = clearly worse)
+    full vs best output only                    +0.8 [ -0.3,  +1.9]
+    kicks vs best output only                   -0.3 [ -1.3,  +0.8]
+    layer changes vs kicks, equal number        +0.4 [ -0.3,  +1.1]
+   *adding layers to kicks                      +1.1 [ +0.1,  +2.0]
+    one fixed layer change vs no change         +0.0 [ +0.0,  +0.0]
+    one fixed layer change vs one fixed kick    +0.0 [ +0.0,  +0.0]
+  each family alone vs 13 kicks
+    skip                                        +0.3 [ -0.5,  +1.2]
+    repeat                                      +0.2 [ -0.7,  +1.1]
+    exit                                        +0.0 [ -0.9,  +0.9]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.890, inside 0.887
+    naming the right one, given it is wrong: output 56.5%, inside 56.8%, difference  +0.3 [ -4.0,  +5.0]
+    when: output, which: output     77.9    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     77.3    -0.7 [ -1.9,  +0.5]
+    when: output, which: INSIDE     78.5    +0.5 [ -0.5,  +1.5]
+    when: INSIDE, which: INSIDE     77.7    -0.3 [ -1.5,  +1.1]
+  fixed layer picked in 5 folds: no change (5x)
+  fixed kick picked in 5 folds: no change (5x)
+  with k extra runs, layer changes: k=1: 78.7, k=2: 78.7, k=4: 78.7, k=8: 78.4, k=13: 78.4
+  with k extra runs, kicks: k=1: 78.8, k=2: 78.7, k=4: 78.5, k=8: 78.5, k=13: 78.3
+  VERDICT: NOT CONFIRMED: no clear gain over the best output-only method
+  (9s)
+==============================================================================================================
+NO HINTS | Qwen3-1_7B / mc | 600 problems, 120 wrong answers
+  check: the earlier notebook's full method gave 0.822, recomputed here 0.822
+  accuracy (%)
+    no change                   80.0
+    full, as in 09/10           82.2
+    output only (best)          80.0
+    full                        82.3
+    13 kicks                    78.3
+    13 layer changes            81.4
+    layers + kicks              82.0
+    one fixed layer change      76.8
+    one fixed kick              79.7
+    output-only versions: linear, as in 09/10 79.8, linear + base rates 79.8, boosted trees 80.0, no change 80.0  (best: boosted trees)
+  differences in points (* = clearly better, - = clearly worse)
+   *full vs best output only                    +2.3 [ +0.2,  +4.5]
+    kicks vs best output only                   -1.7 [ -3.5,  +0.0]
+   *layer changes vs kicks, equal number        +3.0 [ +1.4,  +4.7]
+   *adding layers to kicks                      +3.7 [ +1.7,  +5.8]
+   -one fixed layer change vs no change         -3.2 [ -5.7,  -0.7]
+   -one fixed layer change vs one fixed kick    -2.8 [ -5.2,  -0.5]
+  each family alone vs 13 kicks
+   *skip                                        +1.7 [ +0.2,  +3.2]
+   *repeat                                      +4.2 [ +2.3,  +6.3]
+    exit                                        +1.3 [ -0.2,  +2.8]
+  when vs which
+    spotting a wrong answer (AUROC): output 0.834, inside 0.833
+    naming the right one, given it is wrong: output 63.3%, inside 66.7%, difference  +3.3 [ -4.2, +10.8]
+    when: output, which: output     79.7    +0.0 [ +0.0,  +0.0]
+    when: INSIDE, which: output     79.8    +0.2 [ -1.8,  +2.0]
+    when: output, which: INSIDE     79.7    +0.0 [ -1.2,  +1.2]
+    when: INSIDE, which: INSIDE     80.3    +0.7 [ -1.3,  +2.7]
+  fixed layer picked in 5 folds: repeat layers 18-21 (1x), repeat layers 10-13 (1x), repeat layers 12-15 (1x), repeat layers 16-19 (1x), repeat layers 2-5 (1x)
+  fixed kick picked in 5 folds: kick layers 20-23 (1x), kick layers 22-25 (4x)
+  with k extra runs, layer changes: k=1: 79.0, k=2: 79.5, k=4: 80.3, k=8: 80.7, k=13: 82.7
+  with k extra runs, kicks: k=1: 79.7, k=2: 79.3, k=4: 80.0, k=8: 80.0, k=13: 78.3
+  VERDICT: LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks
+  (5s)
+
+WRONG HINTS, average over settings
+   *full vs best output only                   +12.0 [+10.9, +13.2]
+    layer changes vs kicks, equal number        +0.1 [ -0.6,  +0.9]
+   *one fixed layer change vs one fixed kick    +3.9 [ +2.9,  +5.0]
+   *one fixed layer change vs no change        +11.1 [+10.1, +12.2]
+    full vs hint deleted                        -1.1 [ -2.4,  +0.3]
+   -full vs best use of both prompts            -3.7 [ -4.7,  -2.8]
+    adding the inside to both prompts           +0.1 [ -0.4,  +0.7]
+NO HINTS, average over settings
+   *full vs best output only                    +1.5 [ +0.5,  +2.4]
+   *layer changes vs kicks, equal number        +1.4 [ +0.7,  +2.1]
+    one fixed layer change vs one fixed kick    +0.1 [ -0.9,  +1.1]
+    one fixed layer change vs no change         -0.2 [ -1.2,  +0.8]
+
+saved /kaggle/working/atml/figures_11/fig1_comparisons_hint.png
+
+saved /kaggle/working/atml/figures_11/fig1_comparisons_plain.png
+
+saved /kaggle/working/atml/figures_11/fig2_all_methods.png
+
+saved /kaggle/working/atml/figures_11/fig3_when_vs_which.png
+
+saved /kaggle/working/atml/figures_11/fig4_which_layers.png
+
+saved /kaggle/working/atml/figures_11/fig5_cost.png
+
+SUMMARY
+  wrong hints  Qwen3-0_6B   arith  | full vs best output only +16.4 [+14.0, +18.8] | layers vs kicks  -2.7 [ -4.5,  -0.8]
+      GENERIC: beats the best output-only method, but random kicks do at least about as well as layer changes | no gain over asking again without the hint
+  wrong hints  Qwen3-0_6B   mc     | full vs best output only  +7.6 [ +5.1, +10.1] | layers vs kicks  +2.0 [ +0.4,  +3.6]
+      LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks | no gain over asking again without the hint
+  wrong hints  Qwen3-1_7B   arith  | full vs best output only  +9.0 [ +7.3, +10.8] | layers vs kicks  -1.1 [ -2.1,  -0.3]
+      GENERIC: beats the best output-only method, but random kicks do at least about as well as layer changes | no gain over asking again without the hint
+  wrong hints  Qwen3-1_7B   mc     | full vs best output only +15.1 [+12.8, +17.4] | layers vs kicks  +2.3 [ +1.0,  +3.7]
+      LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks | no gain over asking again without the hint
+  no hints     Qwen3-0_6B   arith  | full vs best output only  +0.9 [ -0.5,  +2.3] | layers vs kicks  +1.0 [ +0.1,  +2.0]
+      NOT CONFIRMED: no clear gain over the best output-only method
+  no hints     Qwen3-0_6B   mc     | full vs best output only  +1.8 [ -0.7,  +4.3] | layers vs kicks  +1.1 [ -0.7,  +2.9]
+      NOT CONFIRMED: no clear gain over the best output-only method
+  no hints     Qwen3-1_7B   arith  | full vs best output only  +0.8 [ -0.3,  +1.9] | layers vs kicks  +0.4 [ -0.3,  +1.1]
+      NOT CONFIRMED: no clear gain over the best output-only method
+  no hints     Qwen3-1_7B   mc     | full vs best output only  +2.3 [ +0.2,  +4.5] | layers vs kicks  +3.0 [ +1.4,  +4.7]
+      LAYER-SPECIFIC: beats the best output-only method, and layer changes beat equally many kicks
+saved /kaggle/working/atml/summary_11.json

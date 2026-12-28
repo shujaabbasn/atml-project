@@ -1,0 +1,68 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+outputs -> /kaggle/working/atml/Qwen3-0_6B
+
+tiny model:
+  PASS  t_delta_identity  (0.2s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.3s)
+all tests passed
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+loaded tuned lens from /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-pt-3/atml/Qwen3-0_6B/tuned_lens.pt
+arith: 300/300 pairs kept (equal token length), fmt=chat
+real model:
+  PASS  t_delta_identity  (2.0s)
+  PASS  t_direct_effect_exact  (0.2s)
+  PASS  t_dose_endpoints  (0.2s)
+  PASS  t_repeat_window  (0.3s)
+all tests passed
+28 layers | 13 windows | 39 interventions | exits read with the tuned lens | 300 problems
+  template 0: ...  What is 38 * 30? Give only the final number.<|im_end|> <|im_start|>assistant <think>  </think>  38 * 30 = 11
+  template 1: ...  Calculate 38 * 30. Reply with the number only.<|im_end|> <|im_start|>assistant <think>  </think>  38 * 30 = 11
+  template 2: ...  Work out 38 * 30 and give just the result.<|im_end|> <|im_start|>assistant <think>  </think>  38 * 30 = 11
+
+  programs batch 1/19  (38s)
+  programs batch 2/19  (77s)
+  programs batch 3/19  (117s)
+  programs batch 4/19  (157s)
+  programs batch 5/19  (198s)
+  programs batch 6/19  (238s)
+  programs batch 7/19  (279s)
+  programs batch 8/19  (337s)
+  programs batch 9/19  (396s)
+  programs batch 10/19  (455s)
+  programs batch 11/19  (514s)
+  programs batch 12/19  (580s)
+  programs batch 13/19  (648s)
+  programs batch 14/19  (715s)
+  programs batch 15/19  (782s)
+  programs batch 16/19  (859s)
+  programs batch 17/19  (936s)
+  programs batch 18/19  (1013s)
+  programs batch 19/19  (1072s)
+300 problems measured
+
+accuracy: base 0.620 | best single fixed program (repeat [4, 5, 6, 7]) 0.550 | oracle over the menu 0.943
+headroom on wrong answers: {'skip': 0.526, 'repeat': 0.482, 'exit': 0.649, 'any': 0.851}
+break rate on correct answers (mean over interventions): {'skip': 0.765, 'repeat': 0.381, 'exit': 0.756}
+fix stability under paraphrase: 0.738 (chance 0.013)
+  AUROC, skip fixes (wrong inputs): {'low IE (-IE)': 0.526, 'high activity': 0.478, 'activity - IE gap (S1)': 0.476, 'high IE': 0.474, 'random': 0.569, 'n_positive': 55}
+  AUROC, repeat fixes (wrong inputs): {'low IE (-IE)': 0.497, 'high activity': 0.488, 'activity - IE gap (S1)': 0.457, 'high IE': 0.503, 'random': 0.474, 'n_positive': 54}
+  AUROC, skip breaks (correct inputs): {'low IE (-IE)': 0.308, 'high activity': 0.5, 'activity - IE gap (S1)': 0.396, 'high IE': 0.692, 'random': 0.498, 'n_positive': 1689}
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/06_fix_headroom/fig1_headroom_and_fixmap.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/06_fix_headroom/fig2_per_window.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/06_fix_headroom/fig3_stability.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/06_fix_headroom/fig4_predicting_fixes.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/06_fix_headroom/dashboard.png
+saved /kaggle/working/atml/Qwen3-0_6B/summary_06_arith.json

@@ -1,0 +1,24 @@
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Accuracy (\%) on full solutions in each setting. MATH is MATH-500 and Smol is SmolLM2-1.7B.}
+\label{tab:a_methods}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Method & 1.7B GSM8K & 1.7B MATH & Smol GSM8K & Smol MATH & 0.6B GSM8K & 0.6B MATH \\
+\midrule
+No change & 68.5 & 55.7 & 38.0 & 26.5 & 58.5 & 47.3 \\
+Best layer change & 62.8 & 53.7 & 38.5 & 25.2 & 54.5 & 40.7 \\
+Best steering & 68.5 & 55.0 & 40.3 & 25.0 & 56.5 & 46.7 \\
+Clean answer & 69.0 & 56.0 & 40.7 & 21.3 & 52.0 & 46.0 \\
+Vote of 5 clean answers & 74.7 & 63.0 & 47.7 & 25.7 & 63.7 & 51.7 \\
+\midrule
+Both prompts & 72.0 & 59.8 & 45.0 & 29.3 & 61.5 & 50.8 \\
+\quad + 4 random kicks & 75.8 & 66.8 & 52.2 & 39.5 & 68.5 & 58.3 \\
+\quad + 4 layer changes & 77.8 & 66.5 & 52.7 & 45.3 & 66.2 & 58.7 \\
+\quad + 4 clean answers & 76.8 & 65.3 & 55.0 & 35.5 & 69.0 & 56.0 \\
+\quad + internals (8 runs) & 80.0 & 68.3 & 52.8 & 46.3 & 67.7 & 61.0 \\
+\quad + 8 extra answers & 79.3 & 68.0 & 58.7 & 45.7 & 74.3 & 61.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,58 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+outputs -> /kaggle/working/atml/Qwen3-0_6B
+
+tiny model:
+  PASS  t_delta_identity  (0.1s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.2s)
+all tests passed
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+arith: 300/300 pairs kept (equal token length), fmt=chat
+real model:
+  PASS  t_delta_identity  (1.6s)
+  PASS  t_direct_effect_exact  (0.2s)
+  PASS  t_dose_endpoints  (0.2s)
+  PASS  t_repeat_window  (0.3s)
+all tests passed
+  arith: reusing notebook 04's measurements from /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-4/atml/Qwen3-0_6B/measurements_arith.npz
+loading /kaggle/working/atml/Qwen3-0_6B/measurements_arith.npz
+arith: 300 pairs, accuracy 0.703
+
+mc: 120/120 pairs kept (equal token length), fmt=chat
+  mc: reusing notebook 04's measurements from /kaggle/input/notebooks/syedmoizejaz/latent-reasoning-part-4/atml/Qwen3-0_6B/measurements_mc.npz
+loading /kaggle/working/atml/Qwen3-0_6B/measurements_mc.npz
+mc: 120 pairs, accuracy 0.650
+
+arith: n=300, errors=89  low confidence: 0.882  late settling (lens): 0.604  SPARK-style: 0.465  S1 gap: 0.748  causal features: 0.853  linear probe: 0.842  probe + causal: 0.858
+mc: n=120, errors=42  low confidence: 0.743  late settling (lens): 0.564  SPARK-style: 0.546  S1 gap: 0.680  causal features: 0.706  linear probe: 0.566  probe + causal: 0.702
+
+linear probe: mean in-task 0.704, mean cross-task 0.596
+causal features: mean in-task 0.779, mean cross-task 0.773
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/07_week3_checkpoint/fig1_error_prediction.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/07_week3_checkpoint/fig2_transfer.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/07_week3_checkpoint/fig3_per_task_dissociation.png
+
+saved /kaggle/working/atml/Qwen3-0_6B/figures/07_week3_checkpoint/dashboard.png
+
+Criterion 1: causal features add beyond the probe (paired CI above 0)
+   arith            not met  delta AUROC +0.016 [-0.026, +0.059]
+   mc               MET      delta AUROC +0.137 [+0.005, +0.272]
+Criterion 2: causal features transfer across tasks better than the probe: MET (0.773 vs 0.596)
+Criterion 3: wrong answers have more high-activity / low-IE windows than correct ones
+   arith            no 
+   mc               no 
+Also check notebook 04: verified harmful windows must clearly exceed the random-layer-set rate, and notebook 05:
+per-input verdicts must be stable across recipes and widened windows (plan v4, week-3 checkpoint).
+
+Provisional readout: GO: continue with C1-C3
+saved /kaggle/working/atml/Qwen3-0_6B/summary_07.json

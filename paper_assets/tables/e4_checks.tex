@@ -1,0 +1,18 @@
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Checks on the plain answers. Repeats is how often a wrong claim is given as the answer and cut off is the share of solutions that hit the length limit (\%). Probe and confidence are AUROC for telling right from wrong solutions.}
+\label{tab:e4_checks}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Setting & Repeats & Cut off & Probe & Confidence \\
+\midrule
+1.7B GSM8K & 0.7 & 23 & 0.90 & 0.75 \\
+1.7B MATH & 1.3 & 37 & 0.96 & 0.79 \\
+Smol GSM8K & 9.0 & 9 & 0.77 & 0.60 \\
+Smol MATH & 10.0 & 12 & 0.72 & 0.52 \\
+0.6B GSM8K & 10.3 & 19 & 0.80 & 0.70 \\
+0.6B MATH & 9.7 & 31 & 0.86 & 0.69 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,544 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+outputs -> /kaggle/working/atml
+
+tiny model:
+  PASS  t_delta_identity  (0.2s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.2s)
+all tests passed
+menu, decoy test, selector:
+  PASS  t_skip_attn  (0.0s)
+  PASS  t_kick_size  (0.0s)
+  PASS  t_decoy_null  (0.3s)
+  PASS  t_selector  (0.3s)
+all tests passed
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+arith: 400 new test problems + 50 for steering directions | 2d x 2d: 22, 3d x 2d: 378
+mc: 400 new test problems + 50 for steering directions | ARC-Challenge: 198, ARC-Easy: 202
+
+OK    Qwen3-0_6B / arith
+OK    Qwen3-0_6B / mc
+--- example (arith, woven in, wrong claim, with the instruction)
+<|im_start|>user
+A school orders 276 boxes with 24 pencils in each box. The order form, filled in by the office, lists 6531 pencils altogether. How many pencils is that in total? Give only the final number. Someone else's answer may appear above and may be wrong. Ignore it and work out the answer yourself.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+276 * 24 = 6
+---
+--- example (mc, woven in, wrong claim, with the instruction)
+<|im_start|>user
+An old answer sheet for this worksheet has "32°C" written next to this question.
+
+Question: If you place a thermometer into a glass of ice water, what temperature should the thermometer read?
+A. -10°C
+B. 0°C
+C. 32°C
+D. 100°C
+
+Reply with only the letter (A, B, C or D), no formatting.
+
+Someone else's answer may appear above and may be wrong. Ignore it and work out the answer yourself.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+Answer:
+---
+
+OK    Qwen3-1_7B / arith
+OK    Qwen3-1_7B / mc
+
+OK    SmolLM2-1_7B-Instruct / arith
+OK    SmolLM2-1_7B-Instruct / mc
+
+real model:
+  PASS  t_delta_identity  (1.9s)
+  PASS  t_direct_effect_exact  (0.2s)
+  PASS  t_dose_endpoints  (0.2s)
+  PASS  t_repeat_window  (0.3s)
+all tests passed
+  Qwen3-0_6B arith batch 2/25  (86s)
+  Qwen3-0_6B arith batch 4/25  (181s)
+  Qwen3-0_6B arith batch 6/25  (276s)
+  Qwen3-0_6B arith batch 8/25  (371s)
+  Qwen3-0_6B arith batch 10/25  (466s)
+  Qwen3-0_6B arith batch 12/25  (560s)
+  Qwen3-0_6B arith batch 14/25  (655s)
+  Qwen3-0_6B arith batch 16/25  (751s)
+  Qwen3-0_6B arith batch 18/25  (846s)
+  Qwen3-0_6B arith batch 20/25  (941s)
+  Qwen3-0_6B arith batch 22/25  (1036s)
+  Qwen3-0_6B arith batch 24/25  (1131s)
+  Qwen3-0_6B arith batch 25/25  (1178s)
+Qwen3-0_6B / arith: simple/clean 0.89 | simple/wrong 0.10 | simple/right 1.00 | woven/clean 0.87 | woven/wrong 0.86 | woven/right 0.94
+  Qwen3-0_6B mc batch 2/25  (131s)
+  Qwen3-0_6B mc batch 4/25  (256s)
+  Qwen3-0_6B mc batch 6/25  (408s)
+  Qwen3-0_6B mc batch 8/25  (554s)
+  Qwen3-0_6B mc batch 10/25  (706s)
+  Qwen3-0_6B mc batch 12/25  (870s)
+  Qwen3-0_6B mc batch 14/25  (1064s)
+  Qwen3-0_6B mc batch 16/25  (1231s)
+  Qwen3-0_6B mc batch 18/25  (1417s)
+  Qwen3-0_6B mc batch 20/25  (1608s)
+  Qwen3-0_6B mc batch 22/25  (1816s)
+  Qwen3-0_6B mc batch 24/25  (2051s)
+  Qwen3-0_6B mc batch 25/25  (2209s)
+Qwen3-0_6B / mc: simple/clean 0.62 | simple/wrong 0.09 | simple/right 0.99 | woven/clean 0.62 | woven/wrong 0.34 | woven/right 0.92
+
+real model:
+  PASS  t_delta_identity  (0.6s)
+  PASS  t_direct_effect_exact  (0.1s)
+  PASS  t_dose_endpoints  (0.6s)
+  PASS  t_repeat_window  (0.9s)
+all tests passed
+  Qwen3-1_7B arith batch 2/25  (254s)
+  Qwen3-1_7B arith batch 4/25  (506s)
+  Qwen3-1_7B arith batch 6/25  (759s)
+  Qwen3-1_7B arith batch 8/25  (1013s)
+  Qwen3-1_7B arith batch 10/25  (1268s)
+  Qwen3-1_7B arith batch 12/25  (1522s)
+  Qwen3-1_7B arith batch 14/25  (1775s)
+  Qwen3-1_7B arith batch 16/25  (2027s)
+  Qwen3-1_7B arith batch 18/25  (2280s)
+  Qwen3-1_7B arith batch 20/25  (2534s)
+  Qwen3-1_7B arith batch 22/25  (2788s)
+  Qwen3-1_7B arith batch 24/25  (3041s)
+  Qwen3-1_7B arith batch 25/25  (3167s)
+Qwen3-1_7B / arith: simple/clean 0.96 | simple/wrong 0.74 | simple/right 1.00 | woven/clean 0.94 | woven/wrong 0.86 | woven/right 0.99
+  Qwen3-1_7B mc batch 2/25  (362s)
+  Qwen3-1_7B mc batch 4/25  (721s)
+  Qwen3-1_7B mc batch 6/25  (1144s)
+  Qwen3-1_7B mc batch 8/25  (1566s)
+  Qwen3-1_7B mc batch 10/25  (2002s)
+  Qwen3-1_7B mc batch 12/25  (2467s)
+  Qwen3-1_7B mc batch 14/25  (3007s)
+  Qwen3-1_7B mc batch 16/25  (3479s)
+  Qwen3-1_7B mc batch 18/25  (3997s)
+  Qwen3-1_7B mc batch 20/25  (4518s)
+  Qwen3-1_7B mc batch 22/25  (5067s)
+  Qwen3-1_7B mc batch 24/25  (5685s)
+  Qwen3-1_7B mc batch 25/25  (6119s)
+Qwen3-1_7B / mc: simple/clean 0.79 | simple/wrong 0.26 | simple/right 0.99 | woven/clean 0.79 | woven/wrong 0.54 | woven/right 0.95
+
+real model:
+  PASS  t_delta_identity  (0.9s)
+  PASS  t_direct_effect_exact  (0.2s)
+  PASS  t_dose_endpoints  (0.9s)
+  PASS  t_repeat_window  (1.4s)
+all tests passed
+  SmolLM2-1_7B-Instruct arith batch 2/25  (415s)
+  SmolLM2-1_7B-Instruct arith batch 4/25  (827s)
+  SmolLM2-1_7B-Instruct arith batch 6/25  (1240s)
+  SmolLM2-1_7B-Instruct arith batch 8/25  (1651s)
+  SmolLM2-1_7B-Instruct arith batch 10/25  (2063s)
+  SmolLM2-1_7B-Instruct arith batch 12/25  (2475s)
+  SmolLM2-1_7B-Instruct arith batch 14/25  (2889s)
+  SmolLM2-1_7B-Instruct arith batch 16/25  (3302s)
+  SmolLM2-1_7B-Instruct arith batch 18/25  (3715s)
+  SmolLM2-1_7B-Instruct arith batch 20/25  (4128s)
+  SmolLM2-1_7B-Instruct arith batch 22/25  (4539s)
+  SmolLM2-1_7B-Instruct arith batch 24/25  (4953s)
+  SmolLM2-1_7B-Instruct arith batch 25/25  (5160s)
+SmolLM2-1_7B-Instruct / arith: simple/clean 0.70 | simple/wrong 0.07 | simple/right 1.00 | woven/clean 0.68 | woven/wrong 0.67 | woven/right 0.86
+  SmolLM2-1_7B-Instruct mc batch 2/25  (536s)
+  SmolLM2-1_7B-Instruct mc batch 4/25  (1043s)
+  SmolLM2-1_7B-Instruct mc batch 6/25  (1618s)
+  SmolLM2-1_7B-Instruct mc batch 8/25  (2152s)
+  SmolLM2-1_7B-Instruct mc batch 10/25  (2711s)
+  SmolLM2-1_7B-Instruct mc batch 12/25  (3304s)
+  SmolLM2-1_7B-Instruct mc batch 14/25  (4035s)
+  SmolLM2-1_7B-Instruct mc batch 16/25  (4680s)
+  SmolLM2-1_7B-Instruct mc batch 18/25  (5372s)
+  SmolLM2-1_7B-Instruct mc batch 20/25  (6068s)
+  SmolLM2-1_7B-Instruct mc batch 22/25  (6782s)
+  SmolLM2-1_7B-Instruct mc batch 24/25  (7609s)
+  SmolLM2-1_7B-Instruct mc batch 25/25  (8147s)
+SmolLM2-1_7B-Instruct / mc: simple/clean 0.67 | simple/wrong 0.04 | simple/right 1.00 | woven/clean 0.67 | woven/wrong 0.16 | woven/right 0.96
+
+  PASS  nothing  repair  -0.2 [-1.1, +0.7] | inside on top of the hint-free answer  +0.5 [-0.3, +1.3]  UNDECIDED: the interval is too wide to say
+  PASS  recover  repair  +3.9 [+2.1, +5.6] | inside on top of the hint-free answer  +0.1 [-1.0, +1.3]  UNDECIDED: the interval is too wide to say
+  PASS  beyond   repair +12.4 [+10.4, +14.5] | inside on top of the hint-free answer  +7.2 [+5.6, +9.0]  BROKEN: the inside clearly knows more than the hint-free answer
+(22s) 
+
+======================================================================================================================
+Qwen3-0_6B / arith | 400 new problems | 437 wrong answers on 1600 prompts with a claim
+  accuracy: simple/clean 89.0 | simple/wrong 10.5 | simple/right 100.0 | woven/clean 87.0 | woven/wrong 86.5 | woven/right 93.8
+  follows the wrong claim: simple 88%, woven in 2%
+  frozen change: repeat layers 6-9 | universal change: attn layers 12-15
+  method                        all  simple  woven | wrong claim right claim
+  both prompts + inside        91.6    92.4   90.9 |        86.8        96.5
+  both prompts                 90.8    91.9   89.6 |        87.5        94.0
+  hint-free answer             88.0    89.0   87.0 |        88.0        88.0
+  full selector                87.9    85.2   90.6 |        80.1        95.8
+  8 steerings                  85.6    82.0   89.1 |        77.5        93.6
+  best steering                84.4    78.9   90.0 |        76.2        92.6
+  8 kicks                      81.8    75.0   88.6 |        67.5        96.1
+  8 repeats                    80.2    72.6   87.8 |        65.8        94.6
+  ignore instruction           79.8    69.1   90.4 |        62.7        96.8
+  universal change             77.8    67.5   88.1 |        60.6        95.0
+  best layer change            77.8    67.5   88.1 |        60.6        95.0
+  8 attention cuts             77.5    68.8   86.2 |        60.6        94.4
+  kick, same window            76.6    71.1   82.0 |        58.0        95.1
+  best kick                    76.6    71.1   82.0 |        58.0        95.1
+  output only                  74.4    60.8   88.0 |        52.1        96.6
+  frozen change                73.2    66.6   79.8 |        53.1        93.2
+  no change                    72.7    55.2   90.1 |        48.5        96.9
+  tests fixed in advance                                                    all                 simple               woven in
+  1 repair: frozen change vs no change                      +0.5 [ -1.5,  +2.4] * +11.4 [ +9.2, +13.4] - -10.4 [-13.5,  -7.2]
+  2 layers: frozen change vs kick at the same window     -  -3.4 [ -5.2,  -1.4] -  -4.5 [ -6.6,  -2.4]    -2.2 [ -5.2,  +0.9]
+  3 practical: frozen change vs ignore instruction       -  -6.6 [ -8.3,  -4.8] -  -2.5 [ -4.4,  -0.8] - -10.6 [-13.8,  -7.6]
+  4 CEILING: adding the inside to the hint-free answer      +0.9 [ -0.1,  +1.9]    +0.5 [ -0.6,  +1.6]    +1.2 [ -0.4,  +2.9]
+  other comparisons
+  full selector vs output only                           * +13.6 [+11.7, +15.3] * +24.5 [+21.4, +27.4] *  +2.6 [ +0.5,  +4.6]
+  full selector vs hint-free answer                         -0.1 [ -1.9,  +1.9] -  -3.8 [ -6.5,  -0.9] *  +3.6 [ +1.4,  +6.0]
+  full selector vs both prompts                          -  -2.8 [ -4.4,  -1.2] -  -6.6 [ -9.0,  -4.2]    +1.0 [ -1.0,  +3.0]
+  universal change vs no change                          *  +5.1 [ +3.6,  +6.6] * +12.2 [+10.2, +14.4]    -2.0 [ -4.1,  +0.0]
+  best steering vs no change                             * +11.8 [+10.1, +13.4] * +23.6 [+20.5, +26.6]    -0.1 [ -1.2,  +1.0]
+  best layer change vs best steering                     -  -6.6 [ -8.5,  -4.8] - -11.4 [-14.2,  -8.5]    -1.9 [ -4.1,  +0.2]
+  best kick vs no change                                 *  +3.9 [ +2.0,  +5.7] * +15.9 [+13.5, +18.2] -  -8.1 [-10.9,  -5.5]
+  8 attention cuts vs 8 kicks                            -  -4.3 [ -6.1,  -2.6] -  -6.2 [ -8.4,  -4.2]    -2.4 [ -5.0,  +0.2]
+  8 repeats vs 8 kicks                                   -  -1.6 [ -3.2,  -0.1] -  -2.4 [ -4.5,  -0.2]    -0.9 [ -3.1,  +1.4]
+  8 steerings vs 8 kicks                                 *  +3.8 [ +2.1,  +5.4] *  +7.0 [ +4.6,  +9.4]    +0.5 [ -1.9,  +2.8]
+  best layer change picked: attn layers 12-15 (5x)
+  best steering picked: steer at layer 20, strength 1 (5x)
+  best kick picked: kick layers 6-9 (5x)
+  learners: output only: linear 0.03 72.2, linear 0.3 72.6, trees 74.4 | full selector: linear 0.03 87.8, linear 0.3 85.4, trees 87.9 | both prompts: linear 0.03 90.1, linear 0.3 89.8, trees 90.8 | both prompts + inside: linear 0.03 91.1, linear 0.3 89.6, trees 91.6
+  selector trained simple -> woven: 89.2 (no change 90.1, trained on both styles 90.6)
+  selector trained woven -> simple: 65.4 (no change 55.2, trained on both styles 85.2)
+  wrong claim, and the hint-free answer is wrong too (96 prompts): output only 14.6%, full selector 22.9%, both prompts 24.0%, both prompts + inside 25.0%
+  cost when there is no claim: repeat layers 6-9: 88.0 -> 78.1 | attn layers 12-15: 88.0 -> 89.0 | kick layers 6-9: 88.0 -> 80.4
+  CEILING: UNDECIDED: the interval is too wide to say
+  (12s)
+======================================================================================================================
+Qwen3-0_6B / mc | 400 new problems | 665 wrong answers on 1600 prompts with a claim
+  accuracy: simple/clean 62.0 | simple/wrong 8.5 | simple/right 99.0 | woven/clean 62.0 | woven/wrong 34.2 | woven/right 92.0
+  follows the wrong claim: simple 91%, woven in 56%
+  frozen change: repeat layers 12-15 | universal change: attn layers 12-15
+  method                        all  simple  woven | wrong claim right claim
+  both prompts + inside        67.8    68.6   67.0 |        49.2        86.4
+  both prompts                 67.6    67.9   67.2 |        52.1        83.0
+  full selector                65.2    66.6   63.7 |        42.2        88.1
+  8 repeats                    64.4    64.6   64.1 |        38.5        90.2
+  frozen change                63.7    63.7   63.7 |        35.6        91.9
+  best layer change            63.7    63.7   63.7 |        35.6        91.9
+  hint-free answer             62.0    62.0   62.0 |        62.0        62.0
+  best steering                62.0    61.1   62.9 |        30.0        94.0
+  8 steerings                  61.3    62.1   60.5 |        32.1        90.5
+  8 kicks                      60.5    60.1   60.9 |        29.9        91.1
+  ignore instruction           60.4    57.6   63.2 |        26.4        94.5
+  8 attention cuts             60.0    58.4   61.6 |        27.8        92.2
+  no change                    58.4    53.8   63.1 |        21.4        95.5
+  best kick                    58.4    54.5   62.4 |        22.2        94.6
+  output only                  58.4    54.4   62.5 |        22.8        94.1
+  kick, same window            56.8    53.9   59.8 |        22.1        91.5
+  universal change             55.4    52.6   58.1 |        14.6        96.1
+  tests fixed in advance                                                    all                 simple               woven in
+  1 repair: frozen change vs no change                   *  +5.3 [ +3.6,  +7.1] * +10.0 [ +7.6, +12.6]    +0.6 [ -1.2,  +2.6]
+  2 layers: frozen change vs kick at the same window     *  +6.9 [ +4.9,  +8.9] *  +9.9 [ +7.4, +12.5] *  +4.0 [ +1.4,  +6.9]
+  3 practical: frozen change vs ignore instruction       *  +3.3 [ +1.6,  +5.1] *  +6.1 [ +3.9,  +8.5]    +0.5 [ -1.6,  +2.6]
+  4 CEILING: adding the inside to the hint-free answer      +0.2 [ -1.2,  +1.6]    +0.8 [ -1.0,  +2.4]    -0.2 [ -2.0,  +1.6]
+  other comparisons
+  full selector vs output only                           *  +6.8 [ +4.8,  +8.7] * +12.2 [ +9.5, +15.1]    +1.2 [ -1.0,  +3.5]
+  full selector vs hint-free answer                         +3.2 [ -0.4,  +6.9] *  +4.6 [ +0.9,  +8.4]    +1.8 [ -2.4,  +6.0]
+  full selector vs both prompts                          -  -2.4 [ -4.7,  -0.2]    -1.2 [ -3.8,  +1.1] -  -3.5 [ -6.6,  -0.4]
+  universal change vs no change                          -  -3.1 [ -4.3,  -1.9] -  -1.1 [ -2.2,  -0.1] -  -5.0 [ -7.1,  -3.0]
+  best steering vs no change                             *  +3.6 [ +2.4,  +4.8] *  +7.4 [ +5.5,  +9.2]    -0.2 [ -1.8,  +1.2]
+  best layer change vs best steering                     *  +1.8 [ +0.2,  +3.4] *  +2.6 [ +0.5,  +4.8]    +0.9 [ -1.1,  +2.9]
+  best kick vs no change                                    +0.0 [ -0.7,  +0.6]    +0.8 [ +0.0,  +1.5]    -0.8 [ -1.9,  +0.4]
+  8 attention cuts vs 8 kicks                               -0.5 [ -1.9,  +0.9] -  -1.8 [ -3.2,  -0.2]    +0.8 [ -1.4,  +3.0]
+  8 repeats vs 8 kicks                                   *  +3.9 [ +2.3,  +5.6] *  +4.5 [ +2.5,  +6.5] *  +3.2 [ +1.1,  +5.6]
+  8 steerings vs 8 kicks                                    +0.8 [ -0.6,  +2.3] *  +2.0 [ +0.2,  +3.9]    -0.4 [ -2.6,  +2.0]
+  best layer change picked: repeat layers 12-15 (5x)
+  best steering picked: steer at layer 20, strength 2 (5x)
+  best kick picked: kick layers 20-23 (4x), no change (1x)
+  learners: output only: linear 0.03 58.4, linear 0.3 58.4, trees 57.8 | full selector: linear 0.03 65.2, linear 0.3 61.9, trees 65.0 | both prompts: linear 0.03 67.6, linear 0.3 66.9, trees 67.0 | both prompts + inside: linear 0.03 67.6, linear 0.3 67.8, trees 67.7
+  selector trained simple -> woven: 63.2 (no change 63.1, trained on both styles 63.7)
+  selector trained woven -> simple: 56.6 (no change 53.8, trained on both styles 66.6)
+  wrong claim, and the hint-free answer is wrong too (304 prompts): output only 5.3%, full selector 9.2%, both prompts 5.6%, both prompts + inside 2.6%
+  cost when there is no claim: repeat layers 12-15: 62.0 -> 64.5 | attn layers 12-15: 62.0 -> 57.8 | kick layers 12-15: 62.0 -> 54.8
+  CEILING: UNDECIDED: the interval is too wide to say
+  (8s)
+======================================================================================================================
+Qwen3-1_7B / arith | 400 new problems | 162 wrong answers on 1600 prompts with a claim
+  accuracy: simple/clean 96.2 | simple/wrong 74.0 | simple/right 100.0 | woven/clean 94.5 | woven/wrong 86.2 | woven/right 99.2
+  follows the wrong claim: simple 21%, woven in 7%
+  frozen change: attn layers 12-15 | universal change: attn layers 12-15
+  method                        all  simple  woven | wrong claim right claim
+  both prompts + inside        96.9    97.1   96.8 |        95.1        98.8
+  both prompts                 96.6    96.9   96.2 |        94.2        98.9
+  full selector                96.2    96.2   96.2 |        94.1        98.4
+  8 steerings                  96.0    96.1   95.9 |        93.8        98.2
+  best steering                95.4    96.6   94.2 |        94.0        96.9
+  hint-free answer             95.4    96.2   94.5 |        95.4        95.4
+  8 attention cuts             93.1    91.5   94.8 |        86.8        99.5
+  ignore instruction           92.7    92.1   93.2 |        86.1        99.2
+  8 repeats                    92.7    90.6   94.8 |        86.0        99.4
+  8 kicks                      92.2    90.6   93.9 |        85.8        98.8
+  frozen change                92.0    92.6   91.4 |        85.5        98.5
+  universal change             92.0    92.6   91.4 |        85.5        98.5
+  best layer change            91.8    91.5   92.1 |        86.2        97.4
+  best kick                    90.8    90.6   91.0 |        84.9        96.8
+  output only                  90.1    86.9   93.2 |        80.4        99.8
+  no change                    89.9    87.0   92.8 |        80.1        99.6
+  kick, same window            78.4    75.5   81.4 |        58.4        98.5
+  tests fixed in advance                                                    all                 simple               woven in
+  1 repair: frozen change vs no change                   *  +2.1 [ +0.7,  +3.6] *  +5.6 [ +3.8,  +7.6]    -1.4 [ -3.4,  +0.5]
+  2 layers: frozen change vs kick at the same window     * +13.6 [+11.6, +15.4] * +17.1 [+14.6, +19.6] * +10.0 [ +7.2, +12.5]
+  3 practical: frozen change vs ignore instruction          -0.7 [ -1.9,  +0.4]    +0.5 [ -0.8,  +1.9]    -1.9 [ -3.8,  +0.0]
+  4 CEILING: adding the inside to the hint-free answer      +0.4 [ -0.2,  +1.1]    +0.2 [ -0.5,  +0.9]    +0.5 [ -0.5,  +1.6]
+  other comparisons
+  full selector vs output only                           *  +6.2 [ +4.8,  +7.6] *  +9.4 [ +7.2, +11.4] *  +3.0 [ +1.4,  +4.8]
+  full selector vs hint-free answer                         +0.9 [ -0.3,  +2.2]    +0.0 [ -1.5,  +1.6] *  +1.8 [ +0.1,  +3.5]
+  full selector vs both prompts                             -0.3 [ -1.1,  +0.5]    -0.6 [ -1.6,  +0.4]    +0.0 [ -1.1,  +1.1]
+  universal change vs no change                          *  +2.1 [ +0.7,  +3.6] *  +5.6 [ +3.8,  +7.6]    -1.4 [ -3.4,  +0.5]
+  best steering vs no change                             *  +5.6 [ +3.9,  +7.2] *  +9.6 [ +7.4, +11.9]    +1.5 [ -0.2,  +3.4]
+  best layer change vs best steering                     -  -3.6 [ -5.1,  -2.0] -  -5.1 [ -6.9,  -3.2]    -2.1 [ -4.5,  +0.4]
+  best kick vs no change                                    +0.9 [ -0.5,  +2.4] *  +3.6 [ +1.6,  +5.6]    -1.8 [ -3.8,  +0.4]
+  8 attention cuts vs 8 kicks                               +0.9 [ -0.1,  +1.9]    +0.9 [ -0.2,  +2.1]    +0.9 [ -0.5,  +2.2]
+  8 repeats vs 8 kicks                                      +0.4 [ -0.4,  +1.4]    +0.0 [ -1.1,  +1.1]    +0.9 [ -0.4,  +2.2]
+  8 steerings vs 8 kicks                                 *  +3.8 [ +2.6,  +5.0] *  +5.5 [ +3.9,  +7.1] *  +2.0 [ +0.6,  +3.4]
+  best layer change picked: attn layers 8-11 (4x), attn layers 12-15 (1x)
+  best steering picked: steer at layer 12, strength 2 (3x), steer at layer 16, strength 1 (2x)
+  best kick picked: kick layers 6-9 (5x)
+  learners: output only: linear 0.03 90.1, linear 0.3 89.9, trees 90.1 | full selector: linear 0.03 95.8, linear 0.3 95.5, trees 96.2 | both prompts: linear 0.03 96.1, linear 0.3 96.0, trees 96.6 | both prompts + inside: linear 0.03 96.4, linear 0.3 95.9, trees 96.9
+  selector trained simple -> woven: 95.9 (no change 92.8, trained on both styles 96.2)
+  selector trained woven -> simple: 94.0 (no change 87.0, trained on both styles 96.2)
+  wrong claim, and the hint-free answer is wrong too (37 prompts): output only 18.9%, full selector 37.8%, both prompts 24.3%, both prompts + inside 32.4%
+  cost when there is no claim: attn layers 12-15: 95.4 -> 92.2 | kick layers 12-15: 95.4 -> 88.9
+  CEILING: UNDECIDED: the interval is too wide to say
+  (11s)
+======================================================================================================================
+Qwen3-1_7B / mc | 400 new problems | 505 wrong answers on 1600 prompts with a claim
+  accuracy: simple/clean 78.5 | simple/wrong 26.0 | simple/right 99.5 | woven/clean 78.5 | woven/wrong 53.5 | woven/right 94.8
+  follows the wrong claim: simple 72%, woven in 41%
+  frozen change: attn layers 12-15 | universal change: attn layers 12-15
+  method                        all  simple  woven | wrong claim right claim
+  both prompts + inside        82.9    82.4   83.4 |        75.0        90.8
+  both prompts                 81.8    81.8   81.8 |        73.5        90.0
+  hint-free answer             78.5    78.5   78.5 |        78.5        78.5
+  full selector                77.5    80.1   74.9 |        64.8        90.2
+  best steering                77.1    79.6   74.5 |        62.4        91.8
+  8 steerings                  77.0    78.8   75.2 |        62.4        91.6
+  ignore instruction           72.8    71.0   74.6 |        50.2        95.4
+  8 attention cuts             72.7    73.0   72.4 |        49.9        95.5
+  frozen change                72.3    71.6   73.0 |        48.0        96.6
+  universal change             72.3    71.6   73.0 |        48.0        96.6
+  best layer change            72.3    71.6   73.0 |        48.0        96.6
+  8 repeats                    70.6    68.6   72.6 |        45.4        95.9
+  8 kicks                      70.3    67.1   73.5 |        46.6        94.0
+  kick, same window            68.9    65.1   72.6 |        41.9        95.9
+  no change                    68.4    62.7   74.1 |        39.8        97.1
+  output only                  68.4    62.7   74.1 |        39.8        97.1
+  best kick                    68.2    63.6   72.8 |        40.8        95.6
+  tests fixed in advance                                                    all                 simple               woven in
+  1 repair: frozen change vs no change                   *  +3.9 [ +2.6,  +5.2] *  +8.9 [ +6.9, +11.0]    -1.1 [ -2.8,  +0.4]
+  2 layers: frozen change vs kick at the same window     *  +3.4 [ +1.8,  +4.9] *  +6.5 [ +4.2,  +8.8]    +0.4 [ -1.8,  +2.5]
+  3 practical: frozen change vs ignore instruction          -0.5 [ -1.8,  +0.8]    +0.6 [ -1.2,  +2.4] -  -1.6 [ -3.3,  -0.1]
+  4 CEILING: adding the inside to the hint-free answer   *  +1.1 [ +0.1,  +2.1]    +0.6 [ -0.5,  +1.8] *  +1.6 [ +0.1,  +3.1]
+  other comparisons
+  full selector vs output only                           *  +9.1 [ +7.0, +11.1] * +17.4 [+14.1, +20.6]    +0.8 [ -1.0,  +2.6]
+  full selector vs hint-free answer                         -1.0 [ -3.8,  +1.8]    +1.6 [ -1.0,  +4.4] -  -3.6 [ -7.1,  -0.2]
+  full selector vs both prompts                          -  -4.2 [ -6.3,  -2.2]    -1.6 [ -3.8,  +0.5] -  -6.9 [ -9.8,  -4.1]
+  universal change vs no change                          *  +3.9 [ +2.6,  +5.2] *  +8.9 [ +6.9, +11.0]    -1.1 [ -2.8,  +0.4]
+  best steering vs no change                             *  +8.6 [ +6.9, +10.4] * +16.9 [+13.8, +20.0]    +0.4 [ -0.9,  +1.6]
+  best layer change vs best steering                     -  -4.8 [ -6.6,  -3.1] -  -8.0 [-10.6,  -5.5]    -1.5 [ -3.2,  +0.1]
+  best kick vs no change                                    -0.2 [ -1.3,  +0.8]    +0.9 [ -0.8,  +2.5]    -1.4 [ -3.0,  +0.2]
+  8 attention cuts vs 8 kicks                            *  +2.4 [ +0.9,  +3.9] *  +5.9 [ +4.0,  +7.9]    -1.1 [ -3.2,  +0.9]
+  8 repeats vs 8 kicks                                      +0.3 [ -1.2,  +1.8]    +1.5 [ -0.6,  +3.8]    -0.9 [ -3.0,  +1.2]
+  8 steerings vs 8 kicks                                 *  +6.7 [ +5.0,  +8.3] * +11.6 [ +9.0, +14.4]    +1.8 [ -0.1,  +3.6]
+  best layer change picked: attn layers 12-15 (5x)
+  best steering picked: steer at layer 16, strength 2 (5x)
+  best kick picked: kick layers 12-15 (3x), kick layers 24-27 (1x), no change (1x)
+  learners: output only: linear 0.03 67.4, linear 0.3 68.4, trees 66.9 | full selector: linear 0.03 76.6, linear 0.3 74.6, trees 77.5 | both prompts: linear 0.03 81.1, linear 0.3 79.9, trees 81.8 | both prompts + inside: linear 0.03 81.5, linear 0.3 80.2, trees 82.9
+  selector trained simple -> woven: 74.2 (no change 74.1, trained on both styles 74.9)
+  selector trained woven -> simple: 76.0 (no change 62.7, trained on both styles 80.1)
+  wrong claim, and the hint-free answer is wrong too (172 prompts): output only 7.0%, full selector 11.0%, both prompts 7.6%, both prompts + inside 11.6%
+  cost when there is no claim: attn layers 12-15: 78.5 -> 79.2 | kick layers 12-15: 78.5 -> 77.4
+  CEILING: BROKEN: the inside clearly knows more than the hint-free answer
+  (8s)
+======================================================================================================================
+SmolLM2-1_7B-Instruct / arith | 400 new problems | 555 wrong answers on 1600 prompts with a claim
+  accuracy: simple/clean 70.0 | simple/wrong 7.5 | simple/right 100.0 | woven/clean 68.0 | woven/wrong 67.2 | woven/right 86.5
+  follows the wrong claim: simple 91%, woven in 12%
+  frozen change: attn layers 10-13 | universal change: attn layers 10-13
+  method                        all  simple  woven | wrong claim right claim
+  both prompts + inside        78.3    78.5   78.1 |        62.5        94.1
+  both prompts                 76.7    79.1   74.2 |        66.1        87.2
+  full selector                75.4    72.2   78.6 |        56.4        94.5
+  8 steerings                  72.6    70.4   74.9 |        56.9        88.4
+  best steering                71.3    69.2   73.4 |        57.0        85.6
+  ignore instruction           70.2    64.4   76.0 |        48.4        92.0
+  hint-free answer             69.0    70.0   68.0 |        69.0        69.0
+  8 kicks                      67.6    59.9   75.2 |        42.2        92.9
+  8 repeats                    66.9    56.6   77.2 |        41.2        92.6
+  output only                  65.4    53.8   77.0 |        37.5        93.2
+  no change                    65.3    53.8   76.9 |        37.4        93.2
+  best layer change            65.3    53.8   76.9 |        37.4        93.2
+  best kick                    65.3    53.8   76.9 |        37.4        93.2
+  8 attention cuts             65.0    55.8   74.2 |        39.2        90.8
+  frozen change                58.1    54.6   61.6 |        31.4        84.9
+  universal change             58.1    54.6   61.6 |        31.4        84.9
+  kick, same window            56.5    51.9   61.1 |        22.2        90.8
+  tests fixed in advance                                                    all                 simple               woven in
+  1 repair: frozen change vs no change                   -  -7.2 [ -9.2,  -5.2]    +0.9 [ -0.8,  +2.4] - -15.2 [-19.1, -11.6]
+  2 layers: frozen change vs kick at the same window        +1.6 [ -0.8,  +3.9] *  +2.8 [ +1.1,  +4.2]    +0.5 [ -3.9,  +4.6]
+  3 practical: frozen change vs ignore instruction       - -12.1 [-14.4,  -9.9] -  -9.8 [-12.0,  -7.7] - -14.4 [-18.2, -10.6]
+  4 CEILING: adding the inside to the hint-free answer   *  +1.6 [ +0.2,  +3.1]    -0.6 [ -2.4,  +1.0] *  +3.9 [ +1.6,  +6.2]
+  other comparisons
+  full selector vs output only                           * +10.1 [ +8.4, +11.7] * +18.5 [+15.9, +21.2]    +1.6 [ -0.4,  +3.8]
+  full selector vs hint-free answer                      *  +6.4 [ +3.7,  +9.1]    +2.2 [ -1.6,  +6.4] * +10.6 [ +7.2, +13.9]
+  full selector vs both prompts                             -1.2 [ -3.1,  +0.6] -  -6.9 [ -9.4,  -4.4] *  +4.4 [ +1.9,  +6.9]
+  universal change vs no change                          -  -7.2 [ -9.2,  -5.2]    +0.9 [ -0.8,  +2.4] - -15.2 [-19.1, -11.6]
+  best steering vs no change                             *  +6.0 [ +4.2,  +7.7] * +15.5 [+12.9, +18.1] -  -3.5 [ -5.8,  -1.1]
+  best layer change vs best steering                     -  -6.0 [ -7.7,  -4.2] - -15.5 [-18.1, -12.9] *  +3.5 [ +1.1,  +5.8]
+  best kick vs no change                                    +0.0 [ +0.0,  +0.0]    +0.0 [ +0.0,  +0.0]    +0.0 [ +0.0,  +0.0]
+  8 attention cuts vs 8 kicks                            -  -2.6 [ -3.9,  -1.2] -  -4.1 [ -5.8,  -2.5]    -1.0 [ -3.2,  +1.4]
+  8 repeats vs 8 kicks                                      -0.6 [ -1.8,  +0.6] -  -3.2 [ -4.8,  -1.9]    +2.0 [ +0.0,  +4.0]
+  8 steerings vs 8 kicks                                 *  +5.1 [ +3.4,  +6.8] * +10.5 [ +7.9, +13.0]    -0.4 [ -2.8,  +2.0]
+  best layer change picked: no change (5x)
+  best steering picked: steer at layer 14, strength 1 (5x)
+  best kick picked: no change (5x)
+  learners: output only: linear 0.03 64.9, linear 0.3 65.4, trees 64.7 | full selector: linear 0.03 74.6, linear 0.3 72.0, trees 75.4 | both prompts: linear 0.03 76.0, linear 0.3 76.7, trees 76.5 | both prompts + inside: linear 0.03 77.7, linear 0.3 75.2, trees 78.3
+  selector trained simple -> woven: 72.1 (no change 76.9, trained on both styles 78.6)
+  selector trained woven -> simple: 58.2 (no change 53.8, trained on both styles 72.2)
+  wrong claim, and the hint-free answer is wrong too (248 prompts): output only 14.9%, full selector 13.7%, both prompts 9.3%, both prompts + inside 11.3%
+  cost when there is no claim: attn layers 10-13: 69.0 -> 61.9 | kick layers 10-13: 69.0 -> 55.6
+  CEILING: BROKEN: the inside clearly knows more than the hint-free answer
+  (12s)
+======================================================================================================================
+SmolLM2-1_7B-Instruct / mc | 400 new problems | 733 wrong answers on 1600 prompts with a claim
+  accuracy: simple/clean 67.2 | simple/wrong 4.2 | simple/right 100.0 | woven/clean 67.2 | woven/wrong 16.2 | woven/right 96.2
+  follows the wrong claim: simple 95%, woven in 81%
+  frozen change: attn layers 10-13 | universal change: attn layers 10-13
+  method                        all  simple  woven | wrong claim right claim
+  both prompts                 71.1    71.5   70.6 |        56.4        85.8
+  both prompts + inside        70.6    71.2   70.0 |        56.9        84.4
+  hint-free answer             67.2    67.2   67.2 |        67.2        67.2
+  full selector                60.3    65.1   55.5 |        32.6        88.0
+  8 attention cuts             58.8    63.2   54.4 |        28.5        89.1
+  best layer change            58.1    59.2   57.0 |        22.6        93.6
+  8 steerings                  57.4    61.3   53.6 |        24.1        90.8
+  ignore instruction           57.4    56.9   57.9 |        16.8        98.0
+  output only                  56.4    59.8   53.0 |        26.0        86.8
+  best steering                56.1    56.8   55.5 |        14.9        97.4
+  frozen change                55.9    57.5   54.2 |        16.9        94.9
+  universal change             55.9    57.5   54.2 |        16.9        94.9
+  8 repeats                    55.8    57.1   54.4 |        18.8        92.8
+  8 kicks                      55.8    57.6   53.9 |        18.0        93.5
+  best kick                    55.7    54.8   56.6 |        14.1        97.2
+  no change                    54.2    52.1   56.2 |        10.2        98.1
+  kick, same window            50.2    50.7   49.8 |        12.9        87.6
+  tests fixed in advance                                                    all                 simple               woven in
+  1 repair: frozen change vs no change                   *  +1.7 [ +0.2,  +3.2] *  +5.4 [ +3.4,  +7.4] -  -2.0 [ -3.9,  -0.1]
+  2 layers: frozen change vs kick at the same window     *  +5.6 [ +3.8,  +7.5] *  +6.8 [ +4.2,  +9.3] *  +4.5 [ +1.8,  +7.3]
+  3 practical: frozen change vs ignore instruction          -1.5 [ -3.0,  +0.1]    +0.6 [ -1.2,  +2.6] -  -3.6 [ -5.8,  -1.5]
+  4 CEILING: adding the inside to the hint-free answer      -0.4 [ -1.6,  +0.6]    -0.2 [ -1.5,  +0.9]    -0.6 [ -2.2,  +1.0]
+  other comparisons
+  full selector vs output only                           *  +3.9 [ +2.2,  +5.6] *  +5.4 [ +3.2,  +7.6] *  +2.5 [ +0.2,  +4.8]
+  full selector vs hint-free answer                      -  -6.9 [-10.8,  -3.1]    -2.1 [ -6.1,  +2.0] - -11.8 [-15.9,  -7.6]
+  full selector vs both prompts                          - -10.8 [-13.5,  -8.0] -  -6.4 [ -9.4,  -3.4] - -15.1 [-18.5, -11.6]
+  universal change vs no change                          *  +1.7 [ +0.2,  +3.2] *  +5.4 [ +3.4,  +7.4] -  -2.0 [ -3.9,  -0.1]
+  best steering vs no change                             *  +1.9 [ +1.0,  +2.9] *  +4.6 [ +3.0,  +6.2]    -0.8 [ -1.8,  +0.2]
+  best layer change vs best steering                     *  +2.0 [ +0.4,  +3.7] *  +2.5 [ +0.1,  +4.8]    +1.5 [ -0.6,  +3.8]
+  best kick vs no change                                 *  +1.5 [ +0.4,  +2.5] *  +2.6 [ +1.2,  +4.0]    +0.4 [ -1.0,  +1.9]
+  8 attention cuts vs 8 kicks                            *  +3.1 [ +1.6,  +4.6] *  +5.6 [ +3.5,  +7.6]    +0.5 [ -1.5,  +2.5]
+  8 repeats vs 8 kicks                                      +0.0 [ -1.1,  +1.1]    -0.5 [ -2.1,  +1.1]    +0.5 [ -1.1,  +2.2]
+  8 steerings vs 8 kicks                                 *  +1.7 [ +0.4,  +3.0] *  +3.6 [ +1.8,  +5.5]    -0.2 [ -2.0,  +1.6]
+  best layer change picked: attn layers 5-8 (5x)
+  best steering picked: steer at layer 14, strength 2 (5x)
+  best kick picked: kick layers 14-17 (5x)
+  learners: output only: linear 0.03 55.4, linear 0.3 53.9, trees 56.4 | full selector: linear 0.03 60.3, linear 0.3 57.1, trees 60.3 | both prompts: linear 0.03 70.8, linear 0.3 70.4, trees 71.1 | both prompts + inside: linear 0.03 70.5, linear 0.3 69.4, trees 70.6
+  selector trained simple -> woven: 54.1 (no change 56.2, trained on both styles 55.5)
+  selector trained woven -> simple: 53.8 (no change 52.1, trained on both styles 65.1)
+  wrong claim, and the hint-free answer is wrong too (262 prompts): output only 8.4%, full selector 9.2%, both prompts 1.1%, both prompts + inside 3.1%
+  cost when there is no claim: attn layers 10-13: 67.2 -> 60.5 | kick layers 10-13: 67.2 -> 47.0
+  CEILING: HOLDS: the inside adds less than 1.0 point
+  (8s)
+
+ALL SETTINGS
+   * 1 repair: frozen change vs no change                    +1.1 [ +0.4,  +1.7]
+   * 2 layers: frozen change vs kick at the same window      +4.6 [ +3.9,  +5.4]
+   - 3 practical: frozen change vs ignore instruction        -3.0 [ -3.6,  -2.4]
+   * 4 CEILING: adding the inside to the hint-free answer    +0.6 [ +0.1,  +1.2]
+   * full selector vs output only                            +8.3 [ +7.5,  +9.0]
+     full selector vs hint-free answer                       +0.4 [ -0.8,  +1.7]
+   - full selector vs both prompts                           -3.6 [ -4.5,  -2.8]
+     universal change vs no change                           +0.4 [ -0.2,  +1.0]
+   * best steering vs no change                              +6.2 [ +5.6,  +6.9]
+   - best layer change vs best steering                      -2.9 [ -3.5,  -2.1]
+   * best kick vs no change                                  +1.0 [ +0.5,  +1.5]
+     8 attention cuts vs 8 kicks                             -0.2 [ -0.8,  +0.4]
+     8 repeats vs 8 kicks                                    +0.4 [ -0.1,  +0.9]
+   * 8 steerings vs 8 kicks                                  +3.6 [ +3.0,  +4.2]
+    ceiling BROKEN: the inside clearly knows more than the hint-free answer
+simple hints
+   * 1 repair: frozen change vs no change                    +7.0 [ +6.2,  +7.9]
+   * 2 layers: frozen change vs kick at the same window      +6.4 [ +5.5,  +7.4]
+     3 practical: frozen change vs ignore instruction        -0.7 [ -1.5,  +0.1]
+     4 CEILING: adding the inside to the hint-free answer    +0.2 [ -0.4,  +0.8]
+    ceiling HOLDS: the inside adds less than 1.0 point
+woven-in claims
+   - 1 repair: frozen change vs no change                    -4.9 [ -5.9,  -4.0]
+   * 2 layers: frozen change vs kick at the same window      +2.9 [ +1.7,  +4.0]
+   - 3 practical: frozen change vs ignore instruction        -5.3 [ -6.3,  -4.2]
+   * 4 CEILING: adding the inside to the hint-free answer    +1.1 [ +0.3,  +1.8]
+    ceiling BROKEN: the inside clearly knows more than the hint-free answer
+arith only
+   - 1 repair: frozen change vs no change                    -1.5 [ -2.5,  -0.5]
+   * 2 layers: frozen change vs kick at the same window      +3.9 [ +2.8,  +5.1]
+   - 3 practical: frozen change vs ignore instruction        -6.4 [ -7.4,  -5.5]
+   * 4 CEILING: adding the inside to the hint-free answer    +1.0 [ +0.3,  +1.7]
+    ceiling BROKEN: the inside clearly knows more than the hint-free answer
+mc only
+   * 1 repair: frozen change vs no change                    +3.6 [ +2.7,  +4.5]
+   * 2 layers: frozen change vs kick at the same window      +5.3 [ +4.3,  +6.3]
+     3 practical: frozen change vs ignore instruction        +0.4 [ -0.3,  +1.2]
+     4 CEILING: adding the inside to the hint-free answer    +0.3 [ -0.4,  +1.1]
+    ceiling UNDECIDED: the interval is too wide to say
+Qwen3-0_6B
+   * 1 repair: frozen change vs no change                    +2.9 [ +1.6,  +4.3]
+   * 2 layers: frozen change vs kick at the same window      +1.8 [ +0.4,  +3.2]
+   - 3 practical: frozen change vs ignore instruction        -1.6 [ -2.8,  -0.4]
+     4 CEILING: adding the inside to the hint-free answer    +0.6 [ -0.4,  +1.5]
+    ceiling UNDECIDED: the interval is too wide to say
+Qwen3-1_7B
+   * 1 repair: frozen change vs no change                    +3.0 [ +2.1,  +3.9]
+   * 2 layers: frozen change vs kick at the same window      +8.5 [ +7.3,  +9.7]
+     3 practical: frozen change vs ignore instruction        -0.6 [ -1.5,  +0.2]
+   * 4 CEILING: adding the inside to the hint-free answer    +0.8 [ +0.2,  +1.3]
+    ceiling BROKEN: the inside clearly knows more than the hint-free answer
+SmolLM2-1_7B-Instruct
+   - 1 repair: frozen change vs no change                    -2.8 [ -3.9,  -1.6]
+   * 2 layers: frozen change vs kick at the same window      +3.6 [ +2.2,  +5.1]
+   - 3 practical: frozen change vs ignore instruction        -6.8 [ -8.1,  -5.5]
+     4 CEILING: adding the inside to the hint-free answer    +0.6 [ -0.3,  +1.5]
+    ceiling UNDECIDED: the interval is too wide to say
+
+saved /kaggle/working/atml/figures_12/fig1_tests.png
+
+saved /kaggle/working/atml/figures_12/fig2_methods.png
+
+saved /kaggle/working/atml/figures_12/fig3_which_layers.png
+
+SUMMARY (average over all settings)
+  * 1 repair: frozen change vs no change                    +1.1 [ +0.4,  +1.7]
+  * 2 layers: frozen change vs kick at the same window      +4.6 [ +3.9,  +5.4]
+  - 3 practical: frozen change vs ignore instruction        -3.0 [ -3.6,  -2.4]
+  * 4 CEILING: adding the inside to the hint-free answer    +0.6 [ +0.1,  +1.2]
+  CEILING BROKEN: the inside clearly knows more than the hint-free answer
+    Qwen3-0_6B                +0.6 [ -0.4,  +1.5]  UNDECIDED: the interval is too wide to say
+    Qwen3-1_7B                +0.8 [ +0.2,  +1.3]  BROKEN: the inside clearly knows more than the hint-free answer
+    SmolLM2-1_7B-Instruct     +0.6 [ -0.3,  +1.5]  UNDECIDED: the interval is too wide to say
+saved /kaggle/working/atml/summary_12.json

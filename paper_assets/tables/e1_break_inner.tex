@@ -1,0 +1,14 @@
+\centering\footnotesize
+\caption{Wrong answers fixed by at least 1 layer change and right answers broken by an average one (\%), Qwen3-0.6B on 300 arithmetic questions. Accuracy is 62.0\% with no change, 55.0\% with the best single change and 94.3\% if a working change were always picked.}
+\label{tab:e1_break}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Layer change & Fixed & Broken \\
+\midrule
+Skip & 52.6 & 76.5 \\
+Repeat & 48.2 & 38.1 \\
+Early exit & 64.9 & 75.6 \\
+Any of the 39 & 85.1 & -- \\
+\bottomrule
+\end{tabular}
