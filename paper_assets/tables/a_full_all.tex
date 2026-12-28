@@ -1,0 +1,31 @@
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{Accuracy (\%) on full solutions in each setting, half with a wrong and half with a right claim. The rows below the first line are selectors from the recheck.}
+\label{tab:a_full_all}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{Qwen3-0.6B} & \multicolumn{2}{c}{Qwen3-1.7B} & \multicolumn{2}{c}{SmolLM2-1.7B} & \\
+Method & GSM8K & MATH-500 & GSM8K & MATH-500 & GSM8K & MATH-500 & Average \\
+\midrule
+No change & 58.5 & 47.3 & 68.5 & 55.7 & 38.0 & 26.5 & 49.1 \\
+Best layer change & 54.5 & 40.7 & 62.8 & 53.7 & 38.5 & 25.2 & 45.9 \\
+Best steering & 56.5 & 46.7 & 68.5 & 55.0 & 40.3 & 25.0 & 48.7 \\
+Ignore instruction & 55.0 & 47.3 & 68.2 & 55.5 & 41.8 & 25.8 & 48.9 \\
+Clean answer & 52.0 & 46.0 & 69.0 & 56.0 & 40.7 & 21.3 & 47.5 \\
+Vote of 5 answers with the claim & 64.3 & 56.7 & 77.2 & 65.3 & 47.8 & 32.0 & 57.2 \\
+Vote of 5 clean answers & 63.7 & 51.7 & 74.7 & 63.0 & 47.7 & 25.7 & 54.4 \\
+\midrule
+Answer with the claim & 67.8 & 61.8 & 78.2 & 73.5 & 53.3 & 50.0 & 64.1 \\
+\quad + 4 random kicks & 71.7 & 65.5 & 81.5 & 77.2 & 60.0 & 52.2 & 68.0 \\
+\quad + 4 layer changes & 70.2 & 63.5 & 81.8 & 76.2 & 57.3 & 55.8 & 67.5 \\
+\quad + 4 clean answers & 72.7 & 66.7 & 82.0 & 75.3 & 63.2 & 55.0 & 69.1 \\
+\quad + internals (8 runs) & 74.3 & 65.8 & 83.0 & 77.5 & 58.5 & 55.3 & 69.1 \\
+\quad + 8 extra answers & 75.3 & 68.2 & 81.7 & 76.2 & 63.8 & 56.0 & 70.2 \\
+\midrule
+Both prompts & 69.0 & 65.2 & 79.3 & 75.2 & 57.8 & 54.0 & 66.8 \\
+\quad + internals (8 runs) & 73.0 & 67.2 & 82.2 & 78.2 & 59.8 & 56.3 & 69.4 \\
+\quad + 8 extra answers & 75.8 & 69.8 & 81.8 & 78.3 & 64.8 & 56.8 & 71.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

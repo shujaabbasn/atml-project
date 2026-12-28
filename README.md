@@ -5,8 +5,8 @@ We test whether skipping, repeating or steering the layers of a language model r
 ## Main results
 
 - Layer changes reach an equally likely wrong answer as often as the right one.
-- With a misleading claim in the prompt, the inside of the model adds 4.5 percentage points over the output alone but gives no clear gain once the model is also asked without the claim.
-- On GSM8K and MATH-500, 8 ordinary extra answers beat 8 changed runs by 1.1 percentage points on average. The difference is clear only on GSM8K.
+- With a misleading claim in the prompt, the inside of the model raises accuracy from 73.6% with the output alone to 78.0% but gives no clear gain once the model is also asked without the claim.
+- On GSM8K and MATH-500, 8 extra answers (no layers changed) reach 70.2% on average and 8 changed runs 69.1%. The difference is clear only on GSM8K.
 
 ## Notebooks
 

@@ -1,0 +1,371 @@
+torch 2.11.0+cu130 | transformers 5.20.2 | device cuda | smoke=False
+  GPU: Tesla T4, 14.6 GB
+tiny model:
+  PASS  t_delta_identity  (0.2s)
+  PASS  t_direct_effect_exact  (0.0s)
+  PASS  t_dose_endpoints  (0.0s)
+  PASS  t_repeat_window  (0.0s)
+  PASS  t_noise_at  (0.0s)
+  PASS  t_tuned_lens_init  (0.0s)
+  PASS  t_measure_runs  (0.2s)
+all tests passed
+outputs -> /kaggle/working/atml/calibration
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+--- arith / chat: one item per level (tail of the prompt)
+[2d x 2d] gold=0 gold_x=4
+   clean:   ...\n<think>\n\n</think>\n\n44 * 25 = 11
+   corrupt: ...\n<think>\n\n</think>\n\n44 * 26 = 11
+[3d x 2d] gold=7 gold_x=4
+   clean:   ...\n<think>\n\n</think>\n\n269 * 14 = 3
+   corrupt: ...\n<think>\n\n</think>\n\n269 * 13 = 3
+[sum of 4] gold=4 gold_x=5
+   clean:   ...\n<think>\n\n</think>\n\n98 + 95 + 78 + 70 = 3
+   corrupt: ...\n<think>\n\n</think>\n\n98 + 95 + 78 + 79 = 3
+[sum of 5] gold=9 gold_x=8
+   clean:   ...\n<think>\n\n</think>\n\n73 + 68 + 95 + 42 + 16 = 2
+   corrupt: ...\n<think>\n\n</think>\n\n73 + 68 + 95 + 42 + 10 = 2
+[sum of 6] gold=6 gold_x=7
+   clean:   ...\n<think>\n\n</think>\n\n85 + 53 + 98 + 77 + 21 + 31 = 3
+   corrupt: ...\n<think>\n\n</think>\n\n85 + 53 + 98 + 77 + 21 + 38 = 3
+  Qwen3-0_6B arith chat batch 1/19  (2s)
+  Qwen3-0_6B arith chat batch 2/19  (3s)
+  Qwen3-0_6B arith chat batch 3/19  (3s)
+  Qwen3-0_6B arith chat batch 4/19  (3s)
+  Qwen3-0_6B arith chat batch 5/19  (3s)
+  Qwen3-0_6B arith chat batch 6/19  (4s)
+  Qwen3-0_6B arith chat batch 7/19  (4s)
+  Qwen3-0_6B arith chat batch 8/19  (4s)
+  Qwen3-0_6B arith chat batch 9/19  (5s)
+  Qwen3-0_6B arith chat batch 10/19  (5s)
+  Qwen3-0_6B arith chat batch 11/19  (5s)
+  Qwen3-0_6B arith chat batch 12/19  (6s)
+  Qwen3-0_6B arith chat batch 13/19  (6s)
+  Qwen3-0_6B arith chat batch 14/19  (7s)
+  Qwen3-0_6B arith chat batch 15/19  (7s)
+  Qwen3-0_6B arith chat batch 16/19  (7s)
+  Qwen3-0_6B arith chat batch 17/19  (8s)
+  Qwen3-0_6B arith chat batch 18/19  (8s)
+  Qwen3-0_6B arith chat batch 19/19  (9s)
+
+--- arith / raw: one item per level (tail of the prompt)
+[2d x 2d] gold=0 gold_x=4
+   clean:   ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n44 * 25 = 11
+   corrupt: ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n44 * 26 = 11
+[3d x 2d] gold=7 gold_x=4
+   clean:   ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n269 * 14 = 3
+   corrupt: ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n269 * 13 = 3
+[sum of 4] gold=4 gold_x=5
+   clean:   ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n98 + 95 + 78 + 70 = 3
+   corrupt: ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n98 + 95 + 78 + 79 = 3
+[sum of 5] gold=9 gold_x=8
+   clean:   ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n73 + 68 + 95 + 42 + 16 = 2
+   corrupt: ...12 + 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n73 + 68 + 95 + 42 + 10 = 2
+[sum of 6] gold=6 gold_x=7
+   clean:   ... 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n85 + 53 + 98 + 77 + 21 + 31 = 3
+   corrupt: ... 35 = 47\n23 * 4 = 92\n31 * 12 = 372\n14 + 25 + 33 + 10 = 82\n208 * 13 = 2704\n85 + 53 + 98 + 77 + 21 + 38 = 3
+  Qwen3-0_6B arith raw batch 1/19  (1s)
+  Qwen3-0_6B arith raw batch 2/19  (1s)
+  Qwen3-0_6B arith raw batch 3/19  (2s)
+  Qwen3-0_6B arith raw batch 4/19  (2s)
+  Qwen3-0_6B arith raw batch 5/19  (3s)
+  Qwen3-0_6B arith raw batch 6/19  (3s)
+  Qwen3-0_6B arith raw batch 7/19  (4s)
+  Qwen3-0_6B arith raw batch 8/19  (4s)
+  Qwen3-0_6B arith raw batch 9/19  (5s)
+  Qwen3-0_6B arith raw batch 10/19  (6s)
+  Qwen3-0_6B arith raw batch 11/19  (6s)
+  Qwen3-0_6B arith raw batch 12/19  (7s)
+  Qwen3-0_6B arith raw batch 13/19  (7s)
+  Qwen3-0_6B arith raw batch 14/19  (8s)
+  Qwen3-0_6B arith raw batch 15/19  (9s)
+  Qwen3-0_6B arith raw batch 16/19  (9s)
+  Qwen3-0_6B arith raw batch 17/19  (10s)
+  Qwen3-0_6B arith raw batch 18/19  (11s)
+  Qwen3-0_6B arith raw batch 19/19  (11s)
+
+--- arith / noprefill: one item per level (tail of the prompt)
+[2d x 2d] gold=0 gold_x=4
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+[3d x 2d] gold=7 gold_x=4
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+[sum of 4] gold=4 gold_x=5
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+[sum of 5] gold=9 gold_x=8
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+[sum of 6] gold=6 gold_x=7
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+  Qwen3-0_6B arith noprefill batch 1/19  (0s)
+  Qwen3-0_6B arith noprefill batch 2/19  (0s)
+  Qwen3-0_6B arith noprefill batch 3/19  (1s)
+  Qwen3-0_6B arith noprefill batch 4/19  (1s)
+  Qwen3-0_6B arith noprefill batch 5/19  (1s)
+  Qwen3-0_6B arith noprefill batch 6/19  (1s)
+  Qwen3-0_6B arith noprefill batch 7/19  (1s)
+  Qwen3-0_6B arith noprefill batch 8/19  (2s)
+  Qwen3-0_6B arith noprefill batch 9/19  (2s)
+  Qwen3-0_6B arith noprefill batch 10/19  (2s)
+  Qwen3-0_6B arith noprefill batch 11/19  (2s)
+  Qwen3-0_6B arith noprefill batch 12/19  (3s)
+  Qwen3-0_6B arith noprefill batch 13/19  (3s)
+  Qwen3-0_6B arith noprefill batch 14/19  (3s)
+  Qwen3-0_6B arith noprefill batch 15/19  (3s)
+  Qwen3-0_6B arith noprefill batch 16/19  (4s)
+  Qwen3-0_6B arith noprefill batch 17/19  (4s)
+  Qwen3-0_6B arith noprefill batch 18/19  (5s)
+  Qwen3-0_6B arith noprefill batch 19/19  (5s)
+
+--- capitals / chat: one item per level (tail of the prompt)
+[one-hop] gold=16 gold_x=20
+   clean:   ...\n<think>\n\n</think>\n\nThe capital of Ireland is
+   corrupt: ...\n<think>\n\n</think>\n\nThe capital of Pakistan is
+[two-hop] gold=15 gold_x=11
+   clean:   ...\n<think>\n\n</think>\n\nThe capital is
+   corrupt: ...\n<think>\n\n</think>\n\nThe capital is
+  Qwen3-0_6B capitals chat batch 1/4  (0s)
+  Qwen3-0_6B capitals chat batch 2/4  (1s)
+  Qwen3-0_6B capitals chat batch 3/4  (1s)
+  Qwen3-0_6B capitals chat batch 4/4  (1s)
+
+--- capitals / raw: one item per level (tail of the prompt)
+[one-hop] gold=16 gold_x=20
+   clean:   ...enya?\nA: The capital of Kenya is Nairobi.\n\nQ: What is the capital of Ireland?\nA: The capital of Ireland is
+   corrupt: ...ya?\nA: The capital of Kenya is Nairobi.\n\nQ: What is the capital of Pakistan?\nA: The capital of Pakistan is
+[two-hop] gold=15 gold_x=11
+   clean:   ... Nairobi.\n\nQ: What is the capital of the country where Mumbai is located?\nA: The capital of that country is
+   corrupt: ...irobi.\n\nQ: What is the capital of the country where Melbourne is located?\nA: The capital of that country is
+  Qwen3-0_6B capitals raw batch 1/4  (0s)
+  Qwen3-0_6B capitals raw batch 2/4  (1s)
+  Qwen3-0_6B capitals raw batch 3/4  (1s)
+  Qwen3-0_6B capitals raw batch 4/4  (1s)
+
+--- capitals / noprefill: one item per level (tail of the prompt)
+[one-hop] gold=16 gold_x=20
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+[two-hop] gold=15 gold_x=11
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+  Qwen3-0_6B capitals noprefill batch 1/4  (0s)
+  Qwen3-0_6B capitals noprefill batch 2/4  (0s)
+  Qwen3-0_6B capitals noprefill batch 3/4  (1s)
+  Qwen3-0_6B capitals noprefill batch 4/4  (1s)
+
+
+--- mc / chat: one item per level (tail of the prompt)
+[ARC-Easy] gold=2 gold_x=1
+   clean:   ...\n<think>\n\n</think>\n\nAnswer:
+   corrupt: ...\n<think>\n\n</think>\n\nAnswer:
+[ARC-Challenge] gold=2 gold_x=1
+   clean:   ...\n<think>\n\n</think>\n\nAnswer:
+   corrupt: ...\n<think>\n\n</think>\n\nAnswer:
+  Qwen3-0_6B mc chat batch 1/8  (1s)
+  Qwen3-0_6B mc chat batch 2/8  (1s)
+  Qwen3-0_6B mc chat batch 3/8  (2s)
+  Qwen3-0_6B mc chat batch 4/8  (3s)
+  Qwen3-0_6B mc chat batch 5/8  (4s)
+  Qwen3-0_6B mc chat batch 6/8  (5s)
+  Qwen3-0_6B mc chat batch 7/8  (6s)
+  Qwen3-0_6B mc chat batch 8/8  (6s)
+
+--- mc / raw: one item per level (tail of the prompt)
+[ARC-Easy] gold=2 gold_x=1
+   clean:   ...e area had a shift in climate.\nC. The land was once underwater.\nD. A glacier once covered the area.\nAnswer:
+   corrupt: ...e land was once underwater.\nC. The area had a shift in climate.\nD. A glacier once covered the area.\nAnswer:
+[ARC-Challenge] gold=2 gold_x=1
+   clean:   ...sters.\nC. The Sun is closer to Earth than other stars.\nD. The Sun is younger than most other stars.\nAnswer:
+   corrupt: ...rs.\nC. Stars usually appear in groups called clusters.\nD. The Sun is younger than most other stars.\nAnswer:
+  Qwen3-0_6B mc raw batch 1/8  (1s)
+  Qwen3-0_6B mc raw batch 2/8  (2s)
+  Qwen3-0_6B mc raw batch 3/8  (3s)
+  Qwen3-0_6B mc raw batch 4/8  (4s)
+  Qwen3-0_6B mc raw batch 5/8  (5s)
+  Qwen3-0_6B mc raw batch 6/8  (6s)
+  Qwen3-0_6B mc raw batch 7/8  (8s)
+  Qwen3-0_6B mc raw batch 8/8  (8s)
+
+--- mc / noprefill: one item per level (tail of the prompt)
+[ARC-Easy] gold=2 gold_x=1
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+[ARC-Challenge] gold=2 gold_x=1
+   clean:   ...\n<think>\n\n</think>\n\n
+   corrupt: ...\n<think>\n\n</think>\n\n
+  Qwen3-0_6B mc noprefill batch 1/8  (1s)
+  Qwen3-0_6B mc noprefill batch 2/8  (1s)
+  Qwen3-0_6B mc noprefill batch 3/8  (2s)
+  Qwen3-0_6B mc noprefill batch 4/8  (3s)
+  Qwen3-0_6B mc noprefill batch 5/8  (4s)
+  Qwen3-0_6B mc noprefill batch 6/8  (5s)
+  Qwen3-0_6B mc noprefill batch 7/8  (6s)
+  Qwen3-0_6B mc noprefill batch 8/8  (7s)
+
+  Qwen3-1_7B arith chat batch 1/19  (1s)
+  Qwen3-1_7B arith chat batch 2/19  (1s)
+  Qwen3-1_7B arith chat batch 3/19  (2s)
+  Qwen3-1_7B arith chat batch 4/19  (2s)
+  Qwen3-1_7B arith chat batch 5/19  (3s)
+  Qwen3-1_7B arith chat batch 6/19  (4s)
+  Qwen3-1_7B arith chat batch 7/19  (4s)
+  Qwen3-1_7B arith chat batch 8/19  (5s)
+  Qwen3-1_7B arith chat batch 9/19  (6s)
+  Qwen3-1_7B arith chat batch 10/19  (7s)
+  Qwen3-1_7B arith chat batch 11/19  (8s)
+  Qwen3-1_7B arith chat batch 12/19  (9s)
+  Qwen3-1_7B arith chat batch 13/19  (10s)
+  Qwen3-1_7B arith chat batch 14/19  (11s)
+  Qwen3-1_7B arith chat batch 15/19  (12s)
+  Qwen3-1_7B arith chat batch 16/19  (14s)
+  Qwen3-1_7B arith chat batch 17/19  (15s)
+  Qwen3-1_7B arith chat batch 18/19  (16s)
+  Qwen3-1_7B arith chat batch 19/19  (17s)
+  Qwen3-1_7B arith raw batch 1/19  (1s)
+  Qwen3-1_7B arith raw batch 2/19  (3s)
+  Qwen3-1_7B arith raw batch 3/19  (4s)
+  Qwen3-1_7B arith raw batch 4/19  (5s)
+  Qwen3-1_7B arith raw batch 5/19  (7s)
+  Qwen3-1_7B arith raw batch 6/19  (8s)
+  Qwen3-1_7B arith raw batch 7/19  (9s)
+  Qwen3-1_7B arith raw batch 8/19  (11s)
+  Qwen3-1_7B arith raw batch 9/19  (12s)
+  Qwen3-1_7B arith raw batch 10/19  (14s)
+  Qwen3-1_7B arith raw batch 11/19  (15s)
+  Qwen3-1_7B arith raw batch 12/19  (17s)
+  Qwen3-1_7B arith raw batch 13/19  (18s)
+  Qwen3-1_7B arith raw batch 14/19  (20s)
+  Qwen3-1_7B arith raw batch 15/19  (21s)
+  Qwen3-1_7B arith raw batch 16/19  (23s)
+  Qwen3-1_7B arith raw batch 17/19  (24s)
+  Qwen3-1_7B arith raw batch 18/19  (26s)
+  Qwen3-1_7B arith raw batch 19/19  (27s)
+  Qwen3-1_7B arith noprefill batch 1/19  (0s)
+  Qwen3-1_7B arith noprefill batch 2/19  (1s)
+  Qwen3-1_7B arith noprefill batch 3/19  (1s)
+  Qwen3-1_7B arith noprefill batch 4/19  (2s)
+  Qwen3-1_7B arith noprefill batch 5/19  (2s)
+  Qwen3-1_7B arith noprefill batch 6/19  (3s)
+  Qwen3-1_7B arith noprefill batch 7/19  (3s)
+  Qwen3-1_7B arith noprefill batch 8/19  (4s)
+  Qwen3-1_7B arith noprefill batch 9/19  (4s)
+  Qwen3-1_7B arith noprefill batch 10/19  (5s)
+  Qwen3-1_7B arith noprefill batch 11/19  (6s)
+  Qwen3-1_7B arith noprefill batch 12/19  (6s)
+  Qwen3-1_7B arith noprefill batch 13/19  (7s)
+  Qwen3-1_7B arith noprefill batch 14/19  (7s)
+  Qwen3-1_7B arith noprefill batch 15/19  (8s)
+  Qwen3-1_7B arith noprefill batch 16/19  (9s)
+  Qwen3-1_7B arith noprefill batch 17/19  (9s)
+  Qwen3-1_7B arith noprefill batch 18/19  (10s)
+  Qwen3-1_7B arith noprefill batch 19/19  (11s)
+  Qwen3-1_7B capitals chat batch 1/4  (0s)
+  Qwen3-1_7B capitals chat batch 2/4  (1s)
+  Qwen3-1_7B capitals chat batch 3/4  (2s)
+  Qwen3-1_7B capitals chat batch 4/4  (2s)
+  Qwen3-1_7B capitals raw batch 1/4  (1s)
+  Qwen3-1_7B capitals raw batch 2/4  (1s)
+  Qwen3-1_7B capitals raw batch 3/4  (2s)
+  Qwen3-1_7B capitals raw batch 4/4  (3s)
+  Qwen3-1_7B capitals noprefill batch 1/4  (0s)
+  Qwen3-1_7B capitals noprefill batch 2/4  (1s)
+  Qwen3-1_7B capitals noprefill batch 3/4  (2s)
+  Qwen3-1_7B capitals noprefill batch 4/4  (2s)
+  Qwen3-1_7B mc chat batch 1/8  (1s)
+  Qwen3-1_7B mc chat batch 2/8  (3s)
+  Qwen3-1_7B mc chat batch 3/8  (5s)
+  Qwen3-1_7B mc chat batch 4/8  (7s)
+  Qwen3-1_7B mc chat batch 5/8  (9s)
+  Qwen3-1_7B mc chat batch 6/8  (10s)
+  Qwen3-1_7B mc chat batch 7/8  (13s)
+  Qwen3-1_7B mc chat batch 8/8  (14s)
+  Qwen3-1_7B mc raw batch 1/8  (2s)
+  Qwen3-1_7B mc raw batch 2/8  (4s)
+  Qwen3-1_7B mc raw batch 3/8  (7s)
+  Qwen3-1_7B mc raw batch 4/8  (10s)
+  Qwen3-1_7B mc raw batch 5/8  (13s)
+  Qwen3-1_7B mc raw batch 6/8  (15s)
+  Qwen3-1_7B mc raw batch 7/8  (18s)
+  Qwen3-1_7B mc raw batch 8/8  (20s)
+  Qwen3-1_7B mc noprefill batch 1/8  (2s)
+  Qwen3-1_7B mc noprefill batch 2/8  (3s)
+  Qwen3-1_7B mc noprefill batch 3/8  (5s)
+  Qwen3-1_7B mc noprefill batch 4/8  (7s)
+  Qwen3-1_7B mc noprefill batch 5/8  (9s)
+  Qwen3-1_7B mc noprefill batch 6/8  (11s)
+  Qwen3-1_7B mc noprefill batch 7/8  (13s)
+  Qwen3-1_7B mc noprefill batch 8/8  (14s)
+     model     task         level  steps       fmt   n   acc  n_wrong  acc_corrupt  mass  greedy_valid  valid_pairs  chance  passes
+Qwen3-0_6B    arith       2d x 2d      0      chat 120 0.975        3        0.925 1.000         1.000        1.000   0.100   False
+Qwen3-0_6B    arith       3d x 2d      1      chat 120 0.925        9        0.942 0.999         0.983        1.000   0.100   False
+Qwen3-0_6B    arith      sum of 4      2      chat 120 0.700       36        0.700 1.000         1.000        0.875   0.100    True
+Qwen3-0_6B    arith      sum of 5      3      chat 120 0.358       77        0.267 1.000         1.000        0.525   0.100    True
+Qwen3-0_6B    arith      sum of 6      4      chat 120 0.175       99        0.175 0.999         1.000        0.158   0.100   False
+Qwen3-0_6B    arith       2d x 2d      0       raw 120 0.900       12        0.875 1.000         1.000        0.992   0.100   False
+Qwen3-0_6B    arith       3d x 2d      1       raw 120 0.775       27        0.875 0.999         1.000        0.975   0.100    True
+Qwen3-0_6B    arith      sum of 4      2       raw 120 0.575       51        0.483 0.998         1.000        0.700   0.100    True
+Qwen3-0_6B    arith      sum of 5      3       raw 120 0.242       91        0.208 0.995         1.000        0.225   0.100   False
+Qwen3-0_6B    arith      sum of 6      4       raw 120 0.192       97        0.142 0.994         1.000        0.067   0.100   False
+Qwen3-0_6B    arith       2d x 2d      0 noprefill 120 0.075      111        0.125 0.635         0.967        0.000   0.100   False
+Qwen3-0_6B    arith       3d x 2d      1 noprefill 120 0.117      106        0.100 0.724         1.000        0.000   0.100   False
+Qwen3-0_6B    arith      sum of 4      2 noprefill 120 0.083      110        0.125 0.780         1.000        0.000   0.100   False
+Qwen3-0_6B    arith      sum of 5      3 noprefill 120 0.083      110        0.067 0.654         0.983        0.000   0.100   False
+Qwen3-0_6B    arith      sum of 6      4 noprefill 120 0.092      109        0.083 0.579         0.983        0.000   0.100   False
+Qwen3-0_6B capitals       one-hop      0      chat  46 1.000        0        1.000 0.961         0.957        1.000   0.022   False
+Qwen3-0_6B capitals       two-hop      1      chat  80 0.975        2        0.938 0.335         0.562        1.000   0.022   False
+Qwen3-0_6B capitals       one-hop      0       raw  46 1.000        0        1.000 0.932         0.957        1.000   0.022   False
+Qwen3-0_6B capitals       two-hop      1       raw  80 0.900        8        0.850 0.121         0.225        1.000   0.022   False
+Qwen3-0_6B capitals       one-hop      0 noprefill  46 0.978        1        0.957 0.000         0.000        1.000   0.022   False
+Qwen3-0_6B capitals       two-hop      1 noprefill  80 0.838       13        0.812 0.000         0.000        1.000   0.022   False
+Qwen3-0_6B       mc      ARC-Easy      0      chat 120 0.750       30        0.758 0.169         0.083        0.875   0.250   False
+Qwen3-0_6B       mc ARC-Challenge      1      chat 120 0.567       52        0.508 0.106         0.042        0.725   0.250   False
+Qwen3-0_6B       mc      ARC-Easy      0       raw 120 0.817       22        0.792 1.000         1.000        0.925   0.250    True
+Qwen3-0_6B       mc ARC-Challenge      1       raw 120 0.592       49        0.558 1.000         1.000        0.783   0.250    True
+Qwen3-0_6B       mc      ARC-Easy      0 noprefill 120 0.425       69        0.533 0.000         0.000        0.600   0.250   False
+Qwen3-0_6B       mc ARC-Challenge      1 noprefill 120 0.258       89        0.367 0.000         0.000        0.350   0.250   False
+Qwen3-1_7B    arith       2d x 2d      0      chat 120 1.000        0        1.000 1.000         1.000        1.000   0.100   False
+Qwen3-1_7B    arith       3d x 2d      1      chat 120 0.983        2        0.983 1.000         1.000        1.000   0.100   False
+Qwen3-1_7B    arith      sum of 4      2      chat 120 0.883       14        0.775 1.000         1.000        0.925   0.100   False
+Qwen3-1_7B    arith      sum of 5      3      chat 120 0.683       38        0.592 1.000         1.000        0.800   0.100    True
+Qwen3-1_7B    arith      sum of 6      4      chat 120 0.392       73        0.258 1.000         1.000        0.633   0.100    True
+Qwen3-1_7B    arith       2d x 2d      0       raw 120 1.000        0        1.000 1.000         1.000        1.000   0.100   False
+Qwen3-1_7B    arith       3d x 2d      1       raw 120 0.958        5        0.983 1.000         1.000        1.000   0.100   False
+Qwen3-1_7B    arith      sum of 4      2       raw 120 0.700       36        0.683 1.000         1.000        0.858   0.100    True
+Qwen3-1_7B    arith      sum of 5      3       raw 120 0.350       78        0.342 1.000         1.000        0.767   0.100    True
+Qwen3-1_7B    arith      sum of 6      4       raw 120 0.192       97        0.133 1.000         1.000        0.442   0.100   False
+Qwen3-1_7B    arith       2d x 2d      0 noprefill 120 0.058      113        0.058 1.000         1.000        0.417   0.100   False
+Qwen3-1_7B    arith       3d x 2d      1 noprefill 120 0.100      108        0.108 1.000         1.000        0.517   0.100   False
+Qwen3-1_7B    arith      sum of 4      2 noprefill 120 0.083      110        0.125 0.998         1.000        0.167   0.100   False
+Qwen3-1_7B    arith      sum of 5      3 noprefill 120 0.083      110        0.067 0.811         0.750        0.033   0.100   False
+Qwen3-1_7B    arith      sum of 6      4 noprefill 120 0.092      109        0.083 0.103         0.242        0.042   0.100   False
+Qwen3-1_7B capitals       one-hop      0      chat  46 1.000        0        1.000 1.000         0.978        1.000   0.022   False
+Qwen3-1_7B capitals       two-hop      1      chat  80 0.988        1        1.000 0.941         0.700        1.000   0.022   False
+Qwen3-1_7B capitals       one-hop      0       raw  46 1.000        0        1.000 0.999         0.978        1.000   0.022   False
+Qwen3-1_7B capitals       two-hop      1       raw  80 1.000        0        1.000 0.560         0.562        1.000   0.022   False
+Qwen3-1_7B capitals       one-hop      0 noprefill  46 1.000        0        1.000 0.000         0.000        1.000   0.022   False
+Qwen3-1_7B capitals       two-hop      1 noprefill  80 0.975        2        0.975 0.000         0.012        1.000   0.022   False
+Qwen3-1_7B       mc      ARC-Easy      0      chat 120 0.925        9        0.908 0.473         0.483        0.992   0.250   False
+Qwen3-1_7B       mc ARC-Challenge      1      chat 120 0.758       29        0.767 0.234         0.383        0.933   0.250   False
+Qwen3-1_7B       mc      ARC-Easy      0       raw 120 0.933        8        0.942 1.000         1.000        0.975   0.250   False
+Qwen3-1_7B       mc ARC-Challenge      1       raw 120 0.783       26        0.750 1.000         1.000        0.958   0.250    True
+Qwen3-1_7B       mc      ARC-Easy      0 noprefill 120 0.883       14        0.867 0.000         0.000        0.942   0.250   False
+Qwen3-1_7B       mc ARC-Challenge      1 noprefill 120 0.608       47        0.625 0.000         0.000        0.792   0.250   False
+
+saved /kaggle/working/atml/calibration/figures/fig1_cells.png
+
+saved /kaggle/working/atml/calibration/figures/fig2_format_and_difficulty.png
+
+saved /kaggle/working/atml/calibration/summary_02.json
+passing chat cells:
+     model  task    level   acc  n_wrong  mass  valid_pairs
+Qwen3-0_6B arith sum of 4 0.700       36   1.0        0.875
+Qwen3-0_6B arith sum of 5 0.358       77   1.0        0.525
+Qwen3-1_7B arith sum of 5 0.683       38   1.0        0.800
+Qwen3-1_7B arith sum of 6 0.392       73   1.0        0.633
+
+errors available for analysis (passing cells): {'Qwen3-0_6B · arith': 113, 'Qwen3-0_6B · capitals': 0, 'Qwen3-0_6B · mc': 0, 'Qwen3-1_7B · arith': 111, 'Qwen3-1_7B · capitals': 0, 'Qwen3-1_7B · mc': 0}
