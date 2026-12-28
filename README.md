@@ -5,8 +5,8 @@ We test whether skipping, repeating or steering the layers of a language model r
 ## Main results
 
 - Layer changes reach an equally likely wrong answer as often as the right one.
-- With a misleading claim in the prompt, asking again without the claim gives almost all of the gain.
-- On GSM8K and MATH-500, 8 ordinary extra answers beat 8 changed runs plus a probe by 1.9 percentage points on average.
+- With a misleading claim in the prompt, the inside of the model adds 4.5 percentage points over the output alone but gives no clear gain once the model is also asked without the claim.
+- On GSM8K and MATH-500, 8 ordinary extra answers beat 8 changed runs by 1.1 percentage points on average. The difference is clear only on GSM8K.
 
 ## Notebooks
 
@@ -25,3 +25,4 @@ We test whether skipping, repeating or steering the layers of a language model r
 | `12_claims_fixed_tests` | 4 tests fixed in advance on new questions |
 | `13_claims_corrected` | Corrected analysis of notebook 12, made after one of its tests failed |
 | `14_gsm8k_math500` | Full written solutions with equal numbers of tries |
+| `15_recheck` | Repeats the analysis of notebooks 09, 12 and 14 with selectors that know the claimed answer |

@@ -1,19 +1,20 @@
 \centering\footnotesize
-\caption{Mean accuracy (\%) on the new questions over 6 settings with half wrong and half right claims. The last 3 rows also ask without the claim. Selectors use the corrected analysis.}
+\caption{Mean accuracy (\%) on the new questions over 6 settings with half wrong and half right claims. The last 3 rows also ask without the claim. Selectors are from the recheck.}
 \label{tab:e3_methods}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lc}
 \toprule
 Method & Accuracy \\
 \midrule
-No change & 68.1 \\
+No change & 68.2 \\
 Fixed layer change & 69.2 \\
 Ignore instruction & 72.2 \\
 Best steering & 74.4 \\
-Selector with internals & 77.6 \\
+Selector, output only & 73.6 \\
+Selector with internals & 78.0 \\
 \midrule
 Clean answer & 76.7 \\
-Both prompts & 80.7 \\
-Both prompts + internals & \textbf{81.1} \\
+Both prompts & \textbf{81.5} \\
+Both prompts + internals & 81.3 \\
 \bottomrule
 \end{tabular}

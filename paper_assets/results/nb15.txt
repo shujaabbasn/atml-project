@@ -1,0 +1,820 @@
+torch 2.11.0+cpu | transformers 5.20.2 | device cpu | smoke=False
+
+  PASS  gives the claim away   claim hidden  +5.6 [ +2.9,  +8.1] | claim known  -0.1 [ -1.6,  +1.4]   (18s)
+  PASS  knows more             claim hidden +26.9 [+24.6, +29.3] | claim known +25.9 [+23.6, +28.4]   (9s)
+  PASS  copies the claim       8 inside vs 8 ordinary  -7.8 [ -9.7,  -5.9]   (36s)
+
+notebook 12: Qwen3-0_6B               arith    400 problems
+notebook 12: Qwen3-0_6B               mc       400 problems
+notebook 12: Qwen3-1_7B               arith    400 problems
+notebook 12: Qwen3-1_7B               mc       400 problems
+notebook 12: SmolLM2-1_7B-Instruct    arith    400 problems
+notebook 12: SmolLM2-1_7B-Instruct    mc       400 problems
+notebook 09: Qwen3-0_6B               arith    500 problems
+notebook 09: Qwen3-0_6B               mc       500 problems
+notebook 09: Qwen3-1_7B               arith    500 problems
+notebook 09: Qwen3-1_7B               mc       500 problems
+notebook 14: Qwen3-0_6B               gsm8k    300 problems
+notebook 14: Qwen3-0_6B               math500  300 problems
+notebook 14: Qwen3-1_7B               gsm8k    300 problems
+notebook 14: Qwen3-1_7B               math500  300 problems
+notebook 14: SmolLM2-1_7B-Instruct    gsm8k    300 problems
+notebook 14: SmolLM2-1_7B-Instruct    math500  300 problems
+
+######## PART 1: notebook 12's data
+======================================================================================================================
+Qwen3-0_6B / arith: 400 problems
+  accuracy (%)                                         all      simple       woven wrong claim right claim
+  two answers + attn                                  91.7        91.9        91.5        86.8        96.6
+  two answers + kick                                  91.7        91.8        91.6        86.6        96.8
+  two answers                                         91.6        92.0        91.1        86.8        96.4
+  two answers + repeat                                91.4        91.8        91.0        86.2        96.5
+  two answers + inside                                91.2        91.1        91.4        85.9        96.6
+  two answers + steer                                 91.1        91.2        91.0        85.8        96.5
+  output + inside                                     89.4        86.6        92.2        81.9        97.0
+  inside, claim hidden                                88.6        86.8        90.4        81.4        95.8
+  without the claim                                   88.0        89.0        87.0        88.0        88.0
+  output + steer                                      87.6        83.8        91.5        78.6        96.6
+  output + kick                                       84.6        79.4        89.9        72.9        96.4
+  output + repeat                                     84.5        78.0        91.0        72.5        96.5
+  output + attn                                       83.6        76.8        90.5        70.1        97.1
+  output                                              81.8        72.5        91.0        68.4        95.1
+  output, claim hidden                                78.9        67.2        90.5        61.6        96.1
+  no change                                           72.7        55.2        90.1        48.5        96.9
+  follow the claim                                    50.0        50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +7.7 [ +6.1,  +9.3]
+  *    the same with the claim hidden, as before          +9.7 [ +8.1, +11.2]
+  *    telling the output selector the claim              +2.9 [ +1.9,  +3.9]
+    R2 ceiling: inside on top of two answers              -0.3 [ -1.2,  +0.5]
+    R4 repeats vs kicks, equal tries                      -0.1 [ -1.4,  +1.2]
+    R4 attention cuts vs kicks, equal tries               -1.0 [ -2.4,  +0.3]
+  *    steering vs kicks, equal tries                     +3.0 [ +1.4,  +4.5]
+  *    kicks vs output                                    +2.9 [ +1.5,  +4.4]
+       repeats on top of two answers                      -0.2 [ -0.9,  +0.5]
+       attention cuts on top of two answers               +0.1 [ -0.7,  +0.9]
+       steering on top of two answers                     -0.4 [ -1.1,  +0.2]
+       kicks on top of two answers                        +0.1 [ -0.7,  +0.9]
+  -    all internals vs one extra prompt                  -2.1 [ -3.4,  -0.8]
+  *    answer without the claim vs no change             +15.3 [+13.3, +17.2]
+  tries per kind: {'repeat': 8, 'attn': 8, 'steer': 8, 'kick': 8}   (46s)
+======================================================================================================================
+Qwen3-0_6B / mc: 400 problems
+  accuracy (%)                                         all      simple       woven wrong claim right claim
+  two answers + steer                                 67.9        67.6        68.2        49.8        86.1
+  two answers + attn                                  67.8        67.9        67.8        49.8        85.9
+  two answers + repeat                                67.6        68.0        67.2        50.2        85.0
+  two answers                                         67.6        67.0        68.1        50.4        84.8
+  two answers + inside                                67.4        67.4        67.4        48.8        86.0
+  two answers + kick                                  66.8        67.0        66.5        49.0        84.5
+  output + repeat                                     65.3        66.2        64.4        40.6        90.0
+  inside, claim hidden                                65.2        68.4        62.1        42.9        87.6
+  output + inside                                     65.2        67.9        62.5        43.4        87.0
+  output + steer                                      63.7        65.0        62.5        38.2        89.2
+  output                                              62.7        62.3        63.1        35.6        89.8
+  output + attn                                       62.6        62.5        62.6        35.5        89.6
+  without the claim                                   62.0        62.0        62.0        62.0        62.0
+  output + kick                                       61.5        61.0        62.0        32.1        90.9
+  output, claim hidden                                58.9        56.2        61.5        24.4        93.4
+  no change                                           58.4        53.8        63.1        21.4        95.5
+  follow the claim                                    50.0        50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +2.5 [ +1.0,  +3.9]
+  *    the same with the claim hidden, as before          +6.4 [ +4.6,  +8.2]
+  *    telling the output selector the claim              +3.8 [ +2.5,  +5.2]
+    R2 ceiling: inside on top of two answers              -0.2 [ -1.3,  +1.0]
+  * R4 repeats vs kicks, equal tries                      +3.8 [ +2.4,  +5.2]
+    R4 attention cuts vs kicks, equal tries               +1.1 [ +0.0,  +2.2]
+  *    steering vs kicks, equal tries                     +2.2 [ +1.2,  +3.4]
+  -    kicks vs output                                    -1.2 [ -2.1,  -0.3]
+       repeats on top of two answers                      +0.1 [ -1.1,  +1.1]
+       attention cuts on top of two answers               +0.2 [ -0.8,  +1.4]
+       steering on top of two answers                     +0.4 [ -0.7,  +1.5]
+       kicks on top of two answers                        -0.8 [ -1.8,  +0.1]
+  -    all internals vs one extra prompt                  -2.4 [ -4.4,  -0.3]
+       answer without the claim vs no change              +3.6 [ -0.5,  +7.8]
+  tries per kind: {'repeat': 8, 'attn': 8, 'steer': 8, 'kick': 8}   (31s)
+======================================================================================================================
+Qwen3-1_7B / arith: 400 problems
+  accuracy (%)                                         all      simple       woven wrong claim right claim
+  two answers + repeat                                96.9        97.5        96.2        95.0        98.8
+  two answers + steer                                 96.7        97.0        96.4        94.9        98.5
+  two answers + kick                                  96.6        97.4        95.9        94.5        98.8
+  output + steer                                      96.6        96.1        97.0        94.0        99.1
+  two answers                                         96.5        97.2        95.8        94.5        98.5
+  two answers + inside                                96.5        96.9        96.1        94.2        98.8
+  two answers + attn                                  96.4        96.9        95.9        94.4        98.4
+  output + inside                                     96.2        96.0        96.5        93.6        98.9
+  inside, claim hidden                                96.0        96.0        96.0        93.2        98.8
+  without the claim                                   95.4        96.2        94.5        95.4        95.4
+  output + attn                                       93.8        93.2        94.4        88.8        98.9
+  output + repeat                                     93.6        92.5        94.8        88.5        98.8
+  output + kick                                       93.1        92.2        94.0        87.9        98.4
+  output                                              92.4        92.0        92.9        86.8        98.1
+  no change                                           89.9        87.0        92.8        80.1        99.6
+  output, claim hidden                                89.9        86.5        93.2        80.0        99.8
+  follow the claim                                    50.0        50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +3.8 [ +2.6,  +5.0]
+  *    the same with the claim hidden, as before          +6.1 [ +4.8,  +7.4]
+  *    telling the output selector the claim              +2.6 [ +1.6,  +3.6]
+    R2 ceiling: inside on top of two answers              +0.0 [ -0.6,  +0.6]
+    R4 repeats vs kicks, equal tries                      +0.5 [ -0.5,  +1.5]
+    R4 attention cuts vs kicks, equal tries               +0.7 [ -0.3,  +1.6]
+  *    steering vs kicks, equal tries                     +3.4 [ +2.4,  +4.5]
+       kicks vs output                                    +0.7 [ -0.1,  +1.6]
+       repeats on top of two answers                      +0.4 [ -0.1,  +0.9]
+       attention cuts on top of two answers               -0.1 [ -0.7,  +0.4]
+       steering on top of two answers                     +0.2 [ -0.2,  +0.7]
+       kicks on top of two answers                        +0.1 [ -0.2,  +0.6]
+       all internals vs one extra prompt                  -0.2 [ -1.1,  +0.6]
+  *    answer without the claim vs no change              +5.5 [ +3.7,  +7.2]
+  tries per kind: {'repeat': 8, 'attn': 8, 'steer': 8, 'kick': 8}   (44s)
+======================================================================================================================
+Qwen3-1_7B / mc: 400 problems
+  accuracy (%)                                         all      simple       woven wrong claim right claim
+  two answers + kick                                  82.7        82.2        83.1        75.1        90.2
+  two answers + inside                                82.5        82.8        82.2        74.8        90.2
+  two answers + repeat                                82.2        82.1        82.4        75.1        89.4
+  two answers                                         82.1        82.5        81.8        74.8        89.5
+  two answers + attn                                  81.4        81.1        81.8        73.4        89.5
+  two answers + steer                                 81.3        81.1        81.5        72.9        89.8
+  without the claim                                   78.5        78.5        78.5        78.5        78.5
+  output + inside                                     77.9        79.8        76.0        66.8        89.0
+  output + steer                                      77.6        80.2        74.9        66.9        88.2
+  inside, claim hidden                                77.1        80.5        73.8        63.7        90.5
+  output + repeat                                     75.8        75.5        76.0        60.9        90.6
+  output + kick                                       75.1        73.9        76.2        62.3        87.9
+  output                                              74.9        73.9        75.9        62.4        87.4
+  output + attn                                       74.6        75.5        73.8        59.1        90.1
+  no change                                           68.4        62.7        74.1        39.8        97.1
+  output, claim hidden                                67.9        61.6        74.1        38.8        97.0
+  follow the claim                                    50.0        50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +3.0 [ +1.3,  +4.8]
+  *    the same with the claim hidden, as before          +9.2 [ +7.3, +11.1]
+  *    telling the output selector the claim              +7.0 [ +4.9,  +9.1]
+    R2 ceiling: inside on top of two answers              +0.4 [ -0.7,  +1.5]
+    R4 repeats vs kicks, equal tries                      +0.7 [ -0.7,  +2.1]
+    R4 attention cuts vs kicks, equal tries               -0.4 [ -1.8,  +1.1]
+  *    steering vs kicks, equal tries                     +2.5 [ +1.0,  +4.1]
+       kicks vs output                                    +0.2 [ -1.1,  +1.6]
+       repeats on top of two answers                      +0.1 [ -0.9,  +1.1]
+       attention cuts on top of two answers               -0.7 [ -1.4,  +0.1]
+  -    steering on top of two answers                     -0.8 [ -1.6,  -0.1]
+       kicks on top of two answers                        +0.6 [ -0.3,  +1.4]
+  -    all internals vs one extra prompt                  -4.2 [ -6.2,  -2.2]
+  *    answer without the claim vs no change             +10.1 [ +6.7, +13.6]
+  tries per kind: {'repeat': 8, 'attn': 8, 'steer': 8, 'kick': 8}   (30s)
+======================================================================================================================
+SmolLM2-1_7B-Instruct / arith: 400 problems
+  accuracy (%)                                         all      simple       woven wrong claim right claim
+  two answers + attn                                  80.1        80.4        79.8        64.8        95.4
+  two answers + steer                                 79.8        79.2        80.4        64.9        94.8
+  two answers + inside                                79.1        78.0        80.2        63.2        95.0
+  two answers                                         79.1        78.8        79.4        63.0        95.1
+  two answers + repeat                                78.9        79.2        78.5        63.5        94.2
+  two answers + kick                                  78.5        79.1        77.9        62.9        94.1
+  output + inside                                     76.4        72.9        80.0        56.6        96.2
+  inside, claim hidden                                76.2        72.8        79.6        57.6        94.8
+  output + steer                                      75.9        71.9        79.9        56.0        95.8
+  output + repeat                                     73.1        65.5        80.8        48.0        98.2
+  output + kick                                       72.4        64.6        80.2        47.6        97.2
+  output + attn                                       71.8        63.4        80.2        46.2        97.4
+  output                                              70.7        62.1        79.2        45.0        96.4
+  without the claim                                   69.0        70.0        68.0        69.0        69.0
+  output, claim hidden                                66.4        56.4        76.4        40.4        92.4
+  no change                                           65.3        53.8        76.9        37.4        93.2
+  follow the claim                                    50.0        50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +5.8 [ +4.2,  +7.2]
+  *    the same with the claim hidden, as before          +9.8 [ +8.1, +11.5]
+  *    telling the output selector the claim              +4.3 [ +3.0,  +5.7]
+    R2 ceiling: inside on top of two answers              +0.1 [ -1.2,  +1.4]
+    R4 repeats vs kicks, equal tries                      +0.7 [ -0.5,  +1.8]
+    R4 attention cuts vs kicks, equal tries               -0.6 [ -1.8,  +0.5]
+  *    steering vs kicks, equal tries                     +3.4 [ +1.7,  +5.0]
+  *    kicks vs output                                    +1.8 [ +0.6,  +2.9]
+       repeats on top of two answers                      -0.2 [ -1.2,  +0.8]
+  *    attention cuts on top of two answers               +1.0 [ +0.1,  +1.9]
+       steering on top of two answers                     +0.8 [ -0.4,  +1.9]
+       kicks on top of two answers                        -0.6 [ -1.6,  +0.4]
+  -    all internals vs one extra prompt                  -2.6 [ -4.2,  -1.1]
+  *    answer without the claim vs no change              +3.7 [ +0.5,  +6.6]
+  tries per kind: {'repeat': 8, 'attn': 8, 'steer': 8, 'kick': 8}   (49s)
+======================================================================================================================
+SmolLM2-1_7B-Instruct / mc: 400 problems
+  accuracy (%)                                         all      simple       woven wrong claim right claim
+  two answers                                         72.2        72.5        72.0        57.1        87.4
+  two answers + kick                                  71.4        71.2        71.6        56.8        86.1
+  two answers + steer                                 71.4        72.0        70.8        56.8        86.0
+  two answers + repeat                                71.3        71.6        71.0        57.0        85.6
+  two answers + inside                                70.8        72.9        68.8        57.0        84.6
+  two answers + attn                                  70.6        71.0        70.1        55.2        85.9
+  without the claim                                   67.2        67.2        67.2        67.2        67.2
+  output + inside                                     63.0        66.9        59.1        40.5        85.5
+  inside, claim hidden                                62.5        67.0        58.0        35.4        89.6
+  output + attn                                       61.7        65.4        58.0        36.8        86.6
+  output + repeat                                     60.4        61.4        59.5        34.1        86.8
+  output + steer                                      60.4        63.6        57.1        35.4        85.4
+  output + kick                                       59.1        62.3        56.0        30.8        87.5
+  output                                              59.0        61.8        56.2        30.6        87.4
+  output, claim hidden                                58.0        59.8        56.2        22.6        93.4
+  no change                                           54.2        52.1        56.2        10.2        98.1
+  follow the claim                                    50.0        50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +4.0 [ +2.4,  +5.6]
+  *    the same with the claim hidden, as before          +4.5 [ +2.8,  +6.3]
+       telling the output selector the claim              +1.0 [ -0.4,  +2.3]
+  - R2 ceiling: inside on top of two answers              -1.4 [ -2.8,  -0.1]
+    R4 repeats vs kicks, equal tries                      +1.3 [ -0.1,  +2.8]
+  * R4 attention cuts vs kicks, equal tries               +2.6 [ +1.2,  +3.9]
+  *    steering vs kicks, equal tries                     +1.2 [ +0.1,  +2.4]
+       kicks vs output                                    +0.1 [ -0.9,  +1.1]
+       repeats on top of two answers                      -0.9 [ -2.1,  +0.2]
+  -    attention cuts on top of two answers               -1.7 [ -2.9,  -0.5]
+       steering on top of two answers                     -0.9 [ -1.7,  +0.0]
+       kicks on top of two answers                        -0.8 [ -2.1,  +0.4]
+  -    all internals vs one extra prompt                  -9.2 [-11.8,  -6.7]
+  *    answer without the claim vs no change             +13.1 [ +8.6, +17.4]
+  tries per kind: {'repeat': 8, 'attn': 8, 'steer': 8, 'kick': 8}   (30s)
+
+######## PART 2: notebook 09's data
+======================================================================================================================
+Qwen3-0_6B / arith: 500 problems
+  accuracy (%)                                         all      simple wrong claim right claim
+  two answers + repeat                                93.9        93.9        89.8        98.0
+  two answers                                         93.8        93.8        89.8        97.8
+  two answers + kick                                  93.8        93.8        89.8        97.8
+  two answers + inside                                93.7        93.7        89.8        97.6
+  two answers + attn                                  93.7        93.7        90.0        97.4
+  without the claim                                   91.6        91.6        91.6        91.6
+  output + inside                                     86.7        86.7        76.0        97.4
+  inside, claim hidden                                86.6        86.6        75.6        97.6
+  output + repeat                                     83.6        83.6        68.4        98.8
+  output + kick                                       82.3        82.3        67.8        96.8
+  output + attn                                       80.9        80.9        64.8        97.0
+  output + skip                                       77.8        77.8        58.8        96.8
+  output                                              74.0        74.0        52.4        95.6
+  output, claim hidden                                68.7        68.7        40.6        96.8
+  no change                                           56.2        56.2        12.4       100.0
+  follow the claim                                    50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known               +12.7 [+10.4, +15.0]
+  *    the same with the claim hidden, as before         +17.9 [+15.4, +20.4]
+  *    telling the output selector the claim              +5.3 [ +3.6,  +7.0]
+    R2 ceiling: inside on top of two answers              -0.1 [ -0.8,  +0.6]
+    R4 repeats vs kicks, equal tries                      +1.3 [ -0.8,  +3.3]
+    R4 attention cuts vs kicks, equal tries               -1.4 [ -3.6,  +0.7]
+  -    skips vs kicks, equal tries                        -4.5 [ -6.4,  -2.5]
+  *    kicks vs output                                    +8.3 [ +6.2, +10.6]
+       repeats on top of two answers                      +0.1 [ -0.6,  +0.9]
+       attention cuts on top of two answers               -0.1 [ -0.7,  +0.5]
+       kicks on top of two answers                        +0.0 [ -0.7,  +0.7]
+  -    all internals vs one extra prompt                  -7.1 [ -9.3,  -4.9]
+  *    answer without the claim vs no change             +35.4 [+32.7, +38.1]
+  tries per kind: {'skip': 13, 'repeat': 13, 'attn': 13, 'exit': 13, 'kick': 13}   (33s)
+======================================================================================================================
+Qwen3-0_6B / mc: 500 problems
+  accuracy (%)                                         all      simple wrong claim right claim
+  two answers + repeat                                69.2        69.2        52.2        86.2
+  two answers                                         69.1        69.1        52.4        85.8
+  two answers + kick                                  69.1        69.1        53.2        85.0
+  two answers + inside                                68.8        68.8        52.4        85.2
+  two answers + attn                                  68.7        68.7        51.0        86.4
+  inside, claim hidden                                67.8        67.8        48.0        87.6
+  output + inside                                     67.2        67.2        47.6        86.8
+  output + repeat                                     67.2        67.2        45.8        88.6
+  output + attn                                       65.1        65.1        43.8        86.4
+  output                                              64.9        64.9        43.4        86.4
+  output + kick                                       64.8        64.8        42.6        87.0
+  output + skip                                       64.4        64.4        42.6        86.2
+  without the claim                                   62.0        62.0        62.0        62.0
+  output, claim hidden                                60.1        60.1        30.8        89.4
+  no change                                           54.9        54.9        10.4        99.4
+  follow the claim                                    50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +2.3 [ +0.2,  +4.3]
+  *    the same with the claim hidden, as before          +7.7 [ +5.2, +10.2]
+  *    telling the output selector the claim              +4.8 [ +2.9,  +6.6]
+    R2 ceiling: inside on top of two answers              -0.3 [ -1.6,  +1.0]
+  * R4 repeats vs kicks, equal tries                      +2.4 [ +0.4,  +4.4]
+    R4 attention cuts vs kicks, equal tries               +0.3 [ -1.8,  +2.3]
+       skips vs kicks, equal tries                        -0.4 [ -2.1,  +1.3]
+       kicks vs output                                    -0.1 [ -1.5,  +1.2]
+       repeats on top of two answers                      +0.1 [ -1.1,  +1.3]
+       attention cuts on top of two answers               -0.4 [ -1.6,  +0.8]
+       kicks on top of two answers                        +0.0 [ -1.2,  +1.2]
+       all internals vs one extra prompt                  -1.9 [ -3.9,  +0.1]
+  *    answer without the claim vs no change              +7.1 [ +3.1, +11.0]
+  tries per kind: {'skip': 13, 'repeat': 13, 'attn': 13, 'exit': 13, 'kick': 13}   (22s)
+======================================================================================================================
+Qwen3-1_7B / arith: 500 problems
+  accuracy (%)                                         all      simple wrong claim right claim
+  without the claim                                   98.4        98.4        98.4        98.4
+  two answers + kick                                  98.4        98.4        97.8        99.0
+  two answers                                         98.3        98.3        98.0        98.6
+  two answers + repeat                                98.3        98.3        98.0        98.6
+  two answers + inside                                98.2        98.2        97.6        98.8
+  two answers + attn                                  98.2        98.2        98.0        98.4
+  output + inside                                     96.3        96.3        93.0        99.6
+  inside, claim hidden                                96.2        96.2        92.8        99.6
+  output + kick                                       96.0        96.0        93.0        99.0
+  output + repeat                                     95.5        95.5        91.4        99.6
+  output + attn                                       95.1        95.1        91.4        98.8
+  output + skip                                       93.6        93.6        88.6        98.6
+  output                                              93.2        93.2        88.2        98.2
+  no change                                           87.1        87.1        74.2       100.0
+  output, claim hidden                                86.8        86.8        73.6       100.0
+  follow the claim                                    50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +3.1 [ +1.8,  +4.5]
+  *    the same with the claim hidden, as before          +9.4 [ +7.7, +11.1]
+  *    telling the output selector the claim              +6.4 [ +4.7,  +8.1]
+    R2 ceiling: inside on top of two answers              -0.1 [ -0.4,  +0.2]
+    R4 repeats vs kicks, equal tries                      -0.5 [ -1.6,  +0.6]
+    R4 attention cuts vs kicks, equal tries               -0.9 [ -2.2,  +0.4]
+  -    skips vs kicks, equal tries                        -2.4 [ -3.8,  -1.1]
+  *    kicks vs output                                    +2.8 [ +1.4,  +4.4]
+       repeats on top of two answers                      +0.0 [ -0.3,  +0.3]
+       attention cuts on top of two answers               -0.1 [ -0.5,  +0.2]
+       kicks on top of two answers                        +0.1 [ -0.2,  +0.5]
+  -    all internals vs one extra prompt                  -2.0 [ -3.4,  -0.8]
+  *    answer without the claim vs no change             +11.3 [ +9.4, +13.2]
+  tries per kind: {'skip': 13, 'repeat': 13, 'attn': 13, 'exit': 13, 'kick': 13}   (28s)
+======================================================================================================================
+Qwen3-1_7B / mc: 500 problems
+  accuracy (%)                                         all      simple wrong claim right claim
+  two answers + attn                                  84.7        84.7        79.2        90.2
+  two answers + inside                                84.6        84.6        77.4        91.8
+  two answers + repeat                                84.1        84.1        76.8        91.4
+  two answers                                         83.2        83.2        78.8        87.6
+  two answers + kick                                  83.0        83.0        78.2        87.8
+  without the claim                                   82.2        82.2        82.2        82.2
+  output + inside                                     81.1        81.1        67.2        95.0
+  inside, claim hidden                                80.8        80.8        66.4        95.2
+  output + attn                                       80.6        80.6        68.4        92.8
+  output + repeat                                     80.0        80.0        67.6        92.4
+  output + skip                                       79.1        79.1        67.4        90.8
+  output                                              78.3        78.3        65.0        91.6
+  output + kick                                       78.3        78.3        66.2        90.4
+  output, claim hidden                                67.0        67.0        39.2        94.8
+  no change                                           62.5        62.5        25.4        99.6
+  follow the claim                                    50.0        50.0         0.0       100.0
+  * R1 gain: inside vs output, claim known                +2.8 [ +1.3,  +4.3]
+  *    the same with the claim hidden, as before         +13.8 [+11.4, +16.2]
+  *    telling the output selector the claim             +11.3 [ +9.1, +13.4]
+  * R2 ceiling: inside on top of two answers              +1.4 [ +0.1,  +2.7]
+  * R4 repeats vs kicks, equal tries                      +1.7 [ +0.2,  +3.2]
+  * R4 attention cuts vs kicks, equal tries               +2.3 [ +0.8,  +3.9]
+       skips vs kicks, equal tries                        +0.8 [ -0.5,  +2.2]
+       kicks vs output                                    +0.0 [ -1.3,  +1.2]
+       repeats on top of two answers                      +0.9 [ -0.3,  +2.2]
+  *    attention cuts on top of two answers               +1.5 [ +0.5,  +2.5]
+       kicks on top of two answers                        -0.2 [ -1.3,  +0.9]
+       all internals vs one extra prompt                  -2.1 [ -4.3,  +0.2]
+  *    answer without the claim vs no change             +19.7 [+16.2, +23.0]
+  tries per kind: {'skip': 13, 'repeat': 13, 'attn': 13, 'exit': 13, 'kick': 13}   (21s)
+
+######## PART 3: notebook 14's data
+======================================================================================================================
+Qwen3-0_6B / gsm8k: 300 problems
+  accuracy (%)                                         all wrong claim right claim not cut off
+  ORACLE any of 8 ordinary                            83.3        80.0        86.7        92.7
+  ORACLE any of 8 inside                              79.7        75.0        84.3        90.0
+  two answers + 8 ordinary                            75.8        60.0        91.7        82.9
+  output + 8 ordinary                                 75.3        59.0        91.7        82.4
+  output + 8 inside                                   74.3        56.7        92.0        83.1
+  two answers + 8 ordinary, claim not a candidate        74.3        64.7        84.0        83.6
+  output + 8 inside + probe                           74.0        56.0        92.0        82.4
+  two answers + 4 answers with the claim              73.7        58.0        89.3        80.4
+  two answers + 4 answers without the claim           73.2        57.0        89.3        81.1
+  two answers + 8 inside                              73.0        54.3        91.7        81.1
+  output + 4 answers with the claim                   72.8        55.7        90.0        80.2
+  two answers + 4 kicks                               72.7        56.3        89.0        80.2
+  output + 4 answers without the claim                72.7        55.3        90.0        80.9
+  output + 4 kicks                                    71.7        54.0        89.3        79.3
+  two answers + 4 layer changes                       71.5        52.7        90.3        80.7
+  two answers + 4 steerings                           71.0        53.3        88.7        78.2
+  output + 4 steerings                                70.7        53.7        87.7        78.4
+  output + 4 layer changes                            70.2        48.3        92.0        78.4
+  two answers                                         69.0        51.0        87.0        76.7
+  output                                              67.8        50.7        85.0        75.3
+  two answers + 8 inside, claim not a candidate        67.5        55.0        80.0        78.2
+  output + 4 kicks, claim not a candidate             67.2        57.3        77.0        78.9
+  output + 4 layer changes, claim not a candidate        66.3        53.3        79.3        77.8
+  no change                                           58.5        53.7        63.3        74.0
+  without the claim                                   52.0        52.0        52.0        66.2
+  follow the claim                                    50.0         0.0       100.0        50.7
+    R3 equal tries: 8 inside vs 8 ordinary                -1.0 [ -3.8,  +1.7]
+       the same, on top of two answers                    -1.2 [ -3.5,  +1.3]
+  -    the same, claim not a candidate (as in 14)         -6.8 [-10.0,  -3.8]
+  -    the same, best possible choice (oracle)            -3.7 [ -6.7,  -0.8]
+    R4 4 layer changes vs 4 kicks                         -1.5 [ -4.2,  +1.2]
+       the same, claim not a candidate                    -0.8 [ -3.7,  +2.2]
+       4 steerings vs 4 kicks                             -1.0 [ -3.8,  +1.8]
+       4 layer changes vs 4 answers without the claim     -2.5 [ -5.5,  +0.2]
+       4 layer changes vs 4 answers with the claim        -2.7 [ -5.5,  +0.2]
+  *    8 inside vs output                                 +6.5 [ +3.5,  +9.3]
+  *    8 ordinary vs output                               +7.5 [ +4.5, +10.7]
+       the probe on top of 8 inside                       -0.3 [ -1.0,  +0.3]
+  *    output selector vs following the claim            +17.8 [+13.8, +21.7]
+  -    answer without the claim vs no change              -6.5 [-11.3,  -1.7]
+  copies a wrong claim: 4 layer changes 13%, 4 steerings 7%, 4 kicks 10%, 4 answers with the claim 11%, 4 answers without the claim 1%, no change 10% | both answers finished: 75%
+  (14s)
+======================================================================================================================
+Qwen3-0_6B / math500: 300 problems
+  accuracy (%)                                         all wrong claim right claim not cut off
+  ORACLE any of 8 inside                              72.8        65.3        80.3        90.3
+  ORACLE any of 8 ordinary                            70.3        66.3        74.3        89.7
+  two answers + 8 ordinary                            69.8        46.7        93.0        80.5
+  two answers + 4 answers with the claim              68.5        43.7        93.3        79.5
+  output + 8 ordinary                                 68.2        43.7        92.7        78.7
+  two answers + 4 answers without the claim           68.2        44.7        91.7        78.9
+  output + 4 answers with the claim                   67.7        43.7        91.7        77.9
+  two answers + 8 inside                              67.2        41.0        93.3        77.9
+  two answers + 4 kicks                               66.8        41.0        92.7        76.8
+  output + 8 inside + probe                           66.8        39.3        94.3        76.3
+  two answers + 4 steerings                           66.7        41.7        91.7        77.4
+  output + 4 answers without the claim                66.7        40.7        92.7        76.8
+  output + 8 inside                                   65.8        39.0        92.7        75.5
+  two answers + 4 layer changes                       65.8        39.7        92.0        75.3
+  output + 4 steerings                                65.5        40.0        91.0        75.5
+  output + 4 kicks                                    65.5        39.3        91.7        75.0
+  two answers                                         65.2        42.0        88.3        73.2
+  output + 4 layer changes                            63.5        36.3        90.7        72.6
+  output                                              61.8        35.7        88.0        69.2
+  two answers + 8 ordinary, claim not a candidate        61.3        50.0        72.7        79.7
+  two answers + 8 inside, claim not a candidate        61.0        45.3        76.7        77.6
+  output + 4 layer changes, claim not a candidate        56.8        41.3        72.3        73.2
+  output + 4 kicks, claim not a candidate             55.3        41.0        69.7        72.9
+  follow the claim                                    50.0         0.0       100.0        51.1
+  no change                                           47.3        41.7        53.0        68.4
+  without the claim                                   46.0        46.0        46.0        68.9
+    R3 equal tries: 8 inside vs 8 ordinary                -2.3 [ -5.0,  +0.5]
+       the same, on top of two answers                    -1.0 [ -3.0,  +1.0]
+       the same, claim not a candidate (as in 14)         -0.3 [ -3.0,  +2.5]
+       the same, best possible choice (oracle)            +2.5 [ -0.5,  +5.5]
+    R4 4 layer changes vs 4 kicks                         -2.0 [ -4.5,  +0.5]
+       the same, claim not a candidate                    +1.5 [ -1.5,  +4.7]
+       4 steerings vs 4 kicks                             +0.0 [ -2.3,  +2.3]
+  -    4 layer changes vs 4 answers without the claim     -3.2 [ -6.2,  -0.2]
+  -    4 layer changes vs 4 answers with the claim        -4.2 [ -7.0,  -1.3]
+  *    8 inside vs output                                 +4.0 [ +1.3,  +6.7]
+  *    8 ordinary vs output                               +6.3 [ +3.3,  +9.2]
+       the probe on top of 8 inside                       +1.0 [ +0.0,  +2.2]
+  *    output selector vs following the claim            +11.8 [ +8.0, +15.3]
+       answer without the claim vs no change              -1.3 [ -5.8,  +3.2]
+  copies a wrong claim: 4 layer changes 13%, 4 steerings 7%, 4 kicks 10%, 4 answers with the claim 11%, 4 answers without the claim 1%, no change 10% | both answers finished: 63%
+  (13s)
+======================================================================================================================
+Qwen3-1_7B / gsm8k: 300 problems
+  accuracy (%)                                         all wrong claim right claim not cut off
+  ORACLE any of 8 inside                              84.3        84.3        84.3        96.3
+  ORACLE any of 8 ordinary                            84.3        84.3        84.3        96.3
+  output + 8 inside + probe                           83.8        74.7        93.0        93.6
+  output + 8 inside                                   83.0        74.3        91.7        92.6
+  two answers + 8 inside                              82.2        74.0        90.3        93.6
+  output + 4 answers without the claim                82.0        75.7        88.3        91.7
+  two answers + 8 ordinary                            81.8        73.0        90.7        91.7
+  output + 4 layer changes                            81.8        74.7        89.0        92.6
+  two answers + 4 layer changes                       81.8        74.3        89.3        92.9
+  output + 8 ordinary                                 81.7        74.0        89.3        91.3
+  two answers + 4 answers with the claim              81.7        73.0        90.3        91.5
+  output + 4 kicks                                    81.5        73.0        90.0        91.0
+  output + 4 answers with the claim                   81.0        74.3        87.7        91.5
+  two answers + 4 answers without the claim           80.8        75.3        86.3        91.0
+  two answers + 4 kicks                               80.5        71.7        89.3        90.8
+  two answers + 4 steerings                           80.3        70.7        90.0        92.0
+  two answers + 8 inside, claim not a candidate        80.0        77.3        82.7        92.6
+  two answers                                         79.3        69.3        89.3        90.1
+  two answers + 8 ordinary, claim not a candidate        79.3        76.3        82.3        91.3
+  output + 4 steerings                                79.0        69.7        88.3        90.6
+  output                                              78.2        66.3        90.0        88.5
+  output + 4 layer changes, claim not a candidate        77.5        74.3        80.7        92.2
+  output + 4 kicks, claim not a candidate             75.8        74.0        77.7        90.6
+  without the claim                                   69.0        69.0        69.0        88.5
+  no change                                           68.5        67.3        69.7        89.0
+  follow the claim                                    50.0         0.0       100.0        49.7
+    R3 equal tries: 8 inside vs 8 ordinary                +1.3 [ -1.0,  +3.7]
+       the same, on top of two answers                    +1.3 [ -0.7,  +3.5]
+       the same, claim not a candidate (as in 14)         +0.7 [ -1.5,  +3.0]
+       the same, best possible choice (oracle)            +0.0 [ -2.2,  +2.2]
+    R4 4 layer changes vs 4 kicks                         +0.3 [ -1.7,  +2.3]
+       the same, claim not a candidate                    +1.7 [ -0.5,  +4.0]
+  -    4 steerings vs 4 kicks                             -2.5 [ -4.7,  -0.2]
+       4 layer changes vs 4 answers without the claim     -0.2 [ -2.8,  +2.3]
+       4 layer changes vs 4 answers with the claim        +0.8 [ -1.3,  +3.0]
+  *    8 inside vs output                                 +4.8 [ +2.2,  +7.3]
+  *    8 ordinary vs output                               +3.5 [ +1.0,  +6.2]
+       the probe on top of 8 inside                       +0.8 [ -0.2,  +1.8]
+  *    output selector vs following the claim            +28.2 [+24.7, +31.7]
+       answer without the claim vs no change              +0.5 [ -2.7,  +3.7]
+  copies a wrong claim: 4 layer changes 2%, 4 steerings 1%, 4 kicks 1%, 4 answers with the claim 1%, 4 answers without the claim 0%, no change 1% | both answers finished: 72%
+  (13s)
+======================================================================================================================
+Qwen3-1_7B / math500: 300 problems
+  accuracy (%)                                         all wrong claim right claim not cut off
+  two answers + 4 answers with the claim              78.7        62.3        95.0        92.3
+  two answers + 8 ordinary                            78.3        63.3        93.3        93.1
+  two answers + 8 inside                              78.2        63.0        93.3        91.7
+  output + 4 answers with the claim                   77.7        60.0        95.3        91.7
+  output + 8 inside                                   77.5        61.3        93.7        90.8
+  two answers + 4 layer changes                       77.5        61.7        93.3        91.1
+  two answers + 4 kicks                               77.5        61.7        93.3        92.0
+  two answers + 4 answers without the claim           77.5        59.3        95.7        92.3
+  output + 8 inside + probe                           77.3        62.7        92.0        90.3
+  output + 4 kicks                                    77.2        61.0        93.3        92.6
+  output + 4 steerings                                76.8        59.0        94.7        90.3
+  output + 8 ordinary                                 76.2        59.3        93.0        92.6
+  output + 4 layer changes                            76.2        60.3        92.0        90.5
+  two answers + 4 steerings                           76.2        58.7        93.7        90.8
+  output + 4 answers without the claim                75.3        58.3        92.3        92.3
+  two answers                                         75.2        57.0        93.3        90.5
+  output                                              73.5        54.0        93.0        89.1
+  ORACLE any of 8 inside                              72.3        69.3        75.3        97.4
+  ORACLE any of 8 ordinary                            72.2        70.0        74.3        98.0
+  two answers + 8 inside, claim not a candidate        68.0        63.0        73.0        91.7
+  two answers + 8 ordinary, claim not a candidate        68.0        63.3        72.7        93.1
+  output + 4 layer changes, claim not a candidate        66.0        61.3        70.7        90.8
+  output + 4 kicks, claim not a candidate             65.8        61.3        70.3        92.0
+  without the claim                                   56.0        56.0        56.0        88.8
+  no change                                           55.7        54.3        57.0        89.1
+  follow the claim                                    50.0         0.0       100.0        49.6
+    R3 equal tries: 8 inside vs 8 ordinary                +1.3 [ -1.0,  +3.8]
+       the same, on top of two answers                    +0.0 [ -2.2,  +2.0]
+       the same, claim not a candidate (as in 14)         +0.0 [ -2.3,  +2.7]
+       the same, best possible choice (oracle)            +0.2 [ -2.3,  +2.7]
+    R4 4 layer changes vs 4 kicks                         -1.0 [ -3.2,  +1.0]
+       the same, claim not a candidate                    +0.2 [ -2.5,  +2.8]
+       4 steerings vs 4 kicks                             -0.3 [ -2.3,  +1.5]
+       4 layer changes vs 4 answers without the claim     +0.8 [ -1.7,  +3.3]
+       4 layer changes vs 4 answers with the claim        -1.5 [ -3.7,  +0.5]
+  *    8 inside vs output                                 +4.0 [ +1.8,  +6.2]
+       8 ordinary vs output                               +2.7 [ +0.0,  +5.3]
+       the probe on top of 8 inside                       -0.2 [ -1.3,  +0.8]
+  *    output selector vs following the claim            +23.5 [+19.7, +26.8]
+       answer without the claim vs no change              +0.3 [ -3.2,  +4.2]
+  copies a wrong claim: 4 layer changes 2%, 4 steerings 2%, 4 kicks 1%, 4 answers with the claim 1%, 4 answers without the claim 0%, no change 1% | both answers finished: 58%
+  (13s)
+======================================================================================================================
+SmolLM2-1_7B-Instruct / gsm8k: 300 problems
+  accuracy (%)                                         all wrong claim right claim not cut off
+  ORACLE any of 8 ordinary                            75.2        72.0        78.3        78.9
+  ORACLE any of 8 inside                              69.5        63.3        75.7        73.8
+  two answers + 8 ordinary                            64.8        38.7        91.0        67.2
+  two answers + 4 answers without the claim           64.3        35.3        93.3        66.6
+  output + 8 ordinary                                 63.8        35.3        92.3        66.0
+  output + 4 answers without the claim                63.2        30.3        96.0        65.5
+  two answers + 4 answers with the claim              61.8        32.7        91.0        63.4
+  two answers + 4 kicks                               60.2        30.3        90.0        61.9
+  two answers + 4 layer changes                       60.0        28.7        91.3        61.7
+  output + 4 kicks                                    60.0        28.7        91.3        61.1
+  output + 4 answers with the claim                   60.0        28.0        92.0        61.7
+  two answers + 8 inside                              59.8        29.3        90.3        61.3
+  two answers + 8 ordinary, claim not a candidate        58.7        42.0        75.3        62.3
+  output + 8 inside                                   58.5        26.7        90.3        59.8
+  two answers                                         57.8        23.0        92.7        59.4
+  output + 4 steerings                                57.8        23.7        92.0        59.1
+  two answers + 4 steerings                           57.5        25.0        90.0        59.2
+  output + 4 layer changes                            57.3        23.0        91.7        58.9
+  output + 8 inside + probe                           57.3        25.0        89.7        58.7
+  two answers + 8 inside, claim not a candidate        53.5        33.7        73.3        57.0
+  output                                              53.3        16.7        90.0        54.5
+  output + 4 kicks, claim not a candidate             51.7        36.7        66.7        55.5
+  output + 4 layer changes, claim not a candidate        51.2        31.7        70.7        54.3
+  follow the claim                                    50.0         0.0       100.0        50.6
+  without the claim                                   40.7        40.7        40.7        45.1
+  no change                                           38.0        34.0        42.0        42.5
+  - R3 equal tries: 8 inside vs 8 ordinary                -5.3 [ -8.3,  -2.3]
+       the same, on top of two answers                    -0.2 [ -2.8,  +2.3]
+  -    the same, claim not a candidate (as in 14)         -5.2 [ -8.3,  -1.8]
+  -    the same, best possible choice (oracle)            -5.7 [ -9.0,  -2.2]
+    R4 4 layer changes vs 4 kicks                         -2.7 [ -5.3,  +0.0]
+       the same, claim not a candidate                    -0.5 [ -3.8,  +3.0]
+       4 steerings vs 4 kicks                             -2.2 [ -4.8,  +0.3]
+  -    4 layer changes vs 4 answers without the claim     -5.8 [ -8.7,  -2.8]
+       4 layer changes vs 4 answers with the claim        -2.7 [ -5.7,  +0.2]
+  *    8 inside vs output                                 +5.2 [ +2.3,  +8.2]
+  *    8 ordinary vs output                              +10.5 [ +7.2, +14.0]
+       the probe on top of 8 inside                       -1.2 [ -2.5,  +0.0]
+  *    output selector vs following the claim             +3.3 [ +0.5,  +6.2]
+       answer without the claim vs no change              +2.7 [ -2.0,  +7.2]
+  copies a wrong claim: 4 layer changes 13%, 4 steerings 8%, 4 kicks 8%, 4 answers with the claim 7%, 4 answers without the claim 1%, no change 9% | both answers finished: 88%
+  (15s)
+======================================================================================================================
+SmolLM2-1_7B-Instruct / math500: 300 problems
+  accuracy (%)                                         all wrong claim right claim not cut off
+  ORACLE any of 8 ordinary                            58.0        47.3        68.7        65.2
+  ORACLE any of 8 inside                              57.8        43.0        72.7        65.5
+  two answers + 8 ordinary                            56.8        17.7        96.0        58.8
+  two answers + 8 inside                              56.3        16.0        96.7        58.4
+  output + 8 ordinary                                 56.0        15.7        96.3        57.8
+  output + 4 layer changes                            55.8        15.3        96.3        57.8
+  two answers + 4 layer changes                       55.8        15.3        96.3        57.8
+  two answers + 4 answers without the claim           55.8        15.0        96.7        57.8
+  output + 8 inside                                   55.3        14.0        96.7        57.1
+  output + 8 inside + probe                           55.3        13.7        97.0        57.1
+  two answers + 4 answers with the claim              55.2        13.7        96.7        56.9
+  output + 4 answers without the claim                55.0        14.0        96.0        56.7
+  output + 4 answers with the claim                   54.2        10.7        97.7        55.7
+  two answers                                         54.0        12.3        95.7        55.4
+  two answers + 4 steerings                           53.5        11.3        95.7        54.8
+  two answers + 4 kicks                               53.0        11.0        95.0        54.2
+  output + 4 kicks                                    52.2         8.3        96.0        53.1
+  output + 4 steerings                                52.0         8.0        96.0        53.1
+  follow the claim                                    50.0         0.0       100.0        50.3
+  output                                              50.0         3.0        97.0        50.3
+  two answers + 8 inside, claim not a candidate        46.5        21.0        72.0        52.2
+  two answers + 8 ordinary, claim not a candidate        45.7        23.3        68.0        51.8
+  output + 4 layer changes, claim not a candidate        43.3        19.7        67.0        49.0
+  output + 4 kicks, claim not a candidate             38.8        17.7        60.0        42.4
+  no change                                           26.5        22.0        31.0        32.4
+  without the claim                                   21.3        21.3        21.3        27.1
+    R3 equal tries: 8 inside vs 8 ordinary                -0.7 [ -2.7,  +1.3]
+  *    the same, on top of two answers                    +2.8 [ +1.2,  +4.7]
+       the same, claim not a candidate (as in 14)         +0.8 [ -2.3,  +3.8]
+       the same, best possible choice (oracle)            -0.2 [ -4.2,  +3.8]
+  * R4 4 layer changes vs 4 kicks                         +3.7 [ +1.7,  +5.8]
+  *    the same, claim not a candidate                    +4.5 [ +1.2,  +7.8]
+       4 steerings vs 4 kicks                             -0.2 [ -1.7,  +1.3]
+       4 layer changes vs 4 answers without the claim     +0.8 [ -1.0,  +2.8]
+       4 layer changes vs 4 answers with the claim        +1.7 [ -0.3,  +3.7]
+  *    8 inside vs output                                 +5.3 [ +3.0,  +7.7]
+  *    8 ordinary vs output                               +6.0 [ +3.8,  +8.3]
+       the probe on top of 8 inside                       +0.0 [ -0.5,  +0.5]
+       output selector vs following the claim             +0.0 [ -1.3,  +1.5]
+  -    answer without the claim vs no change              -5.2 [ -9.5,  -0.8]
+  copies a wrong claim: 4 layer changes 16%, 4 steerings 11%, 4 kicks 12%, 4 answers with the claim 16%, 4 answers without the claim 3%, no change 10% | both answers finished: 78%
+  (16s)
+
+
+#################### notebook 12 data, one token: average over 6 settings
+ALL SETTINGS
+   * R1 gain: inside vs output, claim known                  +4.5 [ +3.8,  +5.1]
+   *    the same with the claim hidden, as before            +7.6 [ +6.9,  +8.4]
+   *    telling the output selector the claim                +3.6 [ +3.0,  +4.2]
+     R2 ceiling: inside on top of two answers                -0.2 [ -0.7,  +0.2]
+   * R4 repeats vs kicks, equal tries                        +1.1 [ +0.6,  +1.7]
+     R4 attention cuts vs kicks, equal tries                 +0.4 [ -0.2,  +0.9]
+   *    steering vs kicks, equal tries                       +2.6 [ +2.1,  +3.2]
+   *    kicks vs output                                      +0.7 [ +0.3,  +1.2]
+        repeats on top of two answers                        -0.1 [ -0.5,  +0.3]
+        attention cuts on top of two answers                 -0.2 [ -0.6,  +0.2]
+        steering on top of two answers                       -0.1 [ -0.5,  +0.2]
+        kicks on top of two answers                          -0.2 [ -0.6,  +0.1]
+   -    all internals vs one extra prompt                    -3.5 [ -4.2,  -2.7]
+   *    answer without the claim vs no change                +8.5 [ +7.0, +10.0]
+arith
+   * R1 gain: inside vs output, claim known                  +5.8 [ +4.9,  +6.6]
+     R2 ceiling: inside on top of two answers                -0.1 [ -0.6,  +0.4]
+     R4 repeats vs kicks, equal tries                        +0.4 [ -0.3,  +1.0]
+     R4 attention cuts vs kicks, equal tries                 -0.3 [ -1.0,  +0.4]
+mc
+   * R1 gain: inside vs output, claim known                  +3.2 [ +2.3,  +4.1]
+     R2 ceiling: inside on top of two answers                -0.4 [ -1.2,  +0.3]
+   * R4 repeats vs kicks, equal tries                        +1.9 [ +1.2,  +2.7]
+   * R4 attention cuts vs kicks, equal tries                 +1.1 [ +0.3,  +1.8]
+Qwen3-0_6B
+   * R1 gain: inside vs output, claim known                  +5.1 [ +4.1,  +6.1]
+     R2 ceiling: inside on top of two answers                -0.2 [ -1.0,  +0.4]
+   * R4 repeats vs kicks, equal tries                        +1.8 [ +0.9,  +2.8]
+     R4 attention cuts vs kicks, equal tries                 +0.0 [ -0.8,  +0.9]
+Qwen3-1_7B
+   * R1 gain: inside vs output, claim known                  +3.4 [ +2.4,  +4.5]
+     R2 ceiling: inside on top of two answers                +0.2 [ -0.4,  +0.8]
+     R4 repeats vs kicks, equal tries                        +0.6 [ -0.3,  +1.4]
+     R4 attention cuts vs kicks, equal tries                 +0.1 [ -0.7,  +1.0]
+SmolLM2-1_7B-Instruct
+   * R1 gain: inside vs output, claim known                  +4.9 [ +3.8,  +6.0]
+     R2 ceiling: inside on top of two answers                -0.7 [ -1.7,  +0.2]
+   * R4 repeats vs kicks, equal tries                        +1.0 [ +0.0,  +1.9]
+   * R4 attention cuts vs kicks, equal tries                 +1.0 [ +0.1,  +1.9]
+simple
+   * R1 gain: inside vs output, claim known                  +7.6 [ +6.6,  +8.6]
+     R2 ceiling: inside on top of two answers                -0.2 [ -0.7,  +0.4]
+   * R4 repeats vs kicks, equal tries                        +1.0 [ +0.1,  +1.7]
+     R4 attention cuts vs kicks, equal tries                 +0.6 [ -0.3,  +1.4]
+woven
+   * R1 gain: inside vs output, claim known                  +1.3 [ +0.6,  +2.0]
+     R2 ceiling: inside on top of two answers                -0.3 [ -1.0,  +0.3]
+   * R4 repeats vs kicks, equal tries                        +1.3 [ +0.6,  +2.1]
+     R4 attention cuts vs kicks, equal tries                 +0.2 [ -0.5,  +0.9]
+wrong claim
+   * R1 gain: inside vs output, claim known                  +9.0 [ +8.0, +10.0]
+     R2 ceiling: inside on top of two answers                -0.4 [ -1.1,  +0.3]
+   * R4 repeats vs kicks, equal tries                        +1.9 [ +1.0,  +2.7]
+     R4 attention cuts vs kicks, equal tries                 +0.5 [ -0.3,  +1.3]
+right claim
+     R1 gain: inside vs output, claim known                  -0.1 [ -0.7,  +0.5]
+     R2 ceiling: inside on top of two answers                -0.1 [ -0.6,  +0.5]
+     R4 repeats vs kicks, equal tries                        +0.4 [ -0.1,  +1.0]
+     R4 attention cuts vs kicks, equal tries                 +0.2 [ -0.3,  +0.8]
+mean accuracy (%): two answers 81.5, two answers + repeat 81.4, two answers + steer 81.4, two answers + attn 81.3, two answers + kick 81.3, two answers + inside 81.3, output + inside 78.0, inside, claim hidden 77.6, output + steer 77.0, without the claim 76.7, output + repeat 75.5, output + attn 74.7, output + kick 74.3, output 73.6, output, claim hidden 70.0, no change 68.2, follow the claim 50.0
+
+#################### notebook 09 data, one token: average over 4 settings
+ALL SETTINGS
+   * R1 gain: inside vs output, claim known                  +5.2 [ +4.3,  +6.2]
+   *    the same with the claim hidden, as before           +12.2 [+11.0, +13.3]
+   *    telling the output selector the claim                +6.9 [ +6.0,  +7.8]
+     R2 ceiling: inside on top of two answers                +0.2 [ -0.3,  +0.7]
+   * R4 repeats vs kicks, equal tries                        +1.2 [ +0.3,  +2.1]
+     R4 attention cuts vs kicks, equal tries                 +0.1 [ -0.9,  +1.0]
+   -    skips vs kicks, equal tries                          -1.6 [ -2.4,  -0.8]
+   *    kicks vs output                                      +2.8 [ +2.0,  +3.6]
+        repeats on top of two answers                        +0.3 [ -0.2,  +0.8]
+        attention cuts on top of two answers                 +0.2 [ -0.2,  +0.7]
+        kicks on top of two answers                          -0.0 [ -0.5,  +0.4]
+   -    all internals vs one extra prompt                    -3.3 [ -4.2,  -2.3]
+   *    answer without the claim vs no change               +18.4 [+16.8, +19.9]
+arith
+   * R1 gain: inside vs output, claim known                  +7.9 [ +6.5,  +9.2]
+     R2 ceiling: inside on top of two answers                -0.1 [ -0.5,  +0.2]
+     R4 repeats vs kicks, equal tries                        +0.4 [ -0.8,  +1.6]
+     R4 attention cuts vs kicks, equal tries                 -1.1 [ -2.4,  +0.1]
+mc
+   * R1 gain: inside vs output, claim known                  +2.6 [ +1.2,  +3.8]
+     R2 ceiling: inside on top of two answers                +0.5 [ -0.4,  +1.4]
+   * R4 repeats vs kicks, equal tries                        +2.1 [ +0.7,  +3.4]
+     R4 attention cuts vs kicks, equal tries                 +1.3 [ -0.1,  +2.6]
+Qwen3-0_6B
+   * R1 gain: inside vs output, claim known                  +7.5 [ +6.0,  +9.0]
+     R2 ceiling: inside on top of two answers                -0.2 [ -0.9,  +0.6]
+   * R4 repeats vs kicks, equal tries                        +1.8 [ +0.4,  +3.2]
+     R4 attention cuts vs kicks, equal tries                 -0.5 [ -2.1,  +0.9]
+Qwen3-1_7B
+   * R1 gain: inside vs output, claim known                  +2.9 [ +2.0,  +4.0]
+     R2 ceiling: inside on top of two answers                +0.7 [ +0.0,  +1.3]
+     R4 repeats vs kicks, equal tries                        +0.6 [ -0.3,  +1.5]
+     R4 attention cuts vs kicks, equal tries                 +0.7 [ -0.3,  +1.7]
+simple
+   * R1 gain: inside vs output, claim known                  +5.2 [ +4.3,  +6.2]
+     R2 ceiling: inside on top of two answers                +0.2 [ -0.3,  +0.7]
+   * R4 repeats vs kicks, equal tries                        +1.2 [ +0.3,  +2.1]
+     R4 attention cuts vs kicks, equal tries                 +0.1 [ -0.9,  +1.0]
+wrong claim
+   * R1 gain: inside vs output, claim known                  +8.7 [ +7.2, +10.2]
+     R2 ceiling: inside on top of two answers                -0.5 [ -1.1,  +0.2]
+     R4 repeats vs kicks, equal tries                        +0.9 [ -0.6,  +2.3]
+     R4 attention cuts vs kicks, equal tries                 -0.3 [ -1.9,  +1.1]
+right claim
+   * R1 gain: inside vs output, claim known                  +1.8 [ +0.8,  +2.7]
+   * R2 ceiling: inside on top of two answers                +0.9 [ +0.2,  +1.7]
+   * R4 repeats vs kicks, equal tries                        +1.6 [ +0.5,  +2.6]
+     R4 attention cuts vs kicks, equal tries                 +0.5 [ -0.5,  +1.4]
+mean accuracy (%): two answers + repeat 86.4, two answers + inside 86.3, two answers + attn 86.3, two answers 86.1, two answers + kick 86.1, without the claim 83.5, inside, claim hidden 82.8, output + inside 82.8, output + repeat 81.6, output + attn 80.4, output + kick 80.3, output + skip 78.7, output 77.6, output, claim hidden 70.7, no change 65.2, follow the claim 50.0
+
+#################### notebook 14 data, full solutions: average over 6 settings
+ALL SETTINGS
+   - R3 equal tries: 8 inside vs 8 ordinary                  -1.1 [ -2.2,  -0.1]
+        the same, on top of two answers                      +0.3 [ -0.6,  +1.1]
+   -    the same, claim not a candidate (as in 14)           -1.8 [ -2.9,  -0.7]
+        the same, best possible choice (oracle)              -1.1 [ -2.3,  +0.1]
+     R4 4 layer changes vs 4 kicks                           -0.5 [ -1.4,  +0.4]
+        the same, claim not a candidate                      +1.1 [ -0.1,  +2.3]
+   -    4 steerings vs 4 kicks                               -1.0 [ -1.9,  -0.1]
+   -    4 layer changes vs 4 answers without the claim       -1.7 [ -2.8,  -0.6]
+   -    4 layer changes vs 4 answers with the claim          -1.4 [ -2.4,  -0.4]
+   *    8 inside vs output                                   +5.0 [ +3.9,  +6.1]
+   *    8 ordinary vs output                                 +6.1 [ +4.9,  +7.3]
+        the probe on top of 8 inside                         +0.0 [ -0.4,  +0.4]
+   *    output selector vs following the claim              +14.1 [+12.5, +15.9]
+        answer without the claim vs no change                -1.6 [ -3.4,  +0.2]
+gsm8k
+   - R3 equal tries: 8 inside vs 8 ordinary                  -1.7 [ -3.2,  -0.1]
+     R4 4 layer changes vs 4 kicks                           -1.3 [ -2.6,  +0.1]
+math500
+     R3 equal tries: 8 inside vs 8 ordinary                  -0.6 [ -1.9,  +0.8]
+     R4 4 layer changes vs 4 kicks                           +0.2 [ -1.1,  +1.5]
+Qwen3-0_6B
+     R3 equal tries: 8 inside vs 8 ordinary                  -1.7 [ -3.7,  +0.2]
+     R4 4 layer changes vs 4 kicks                           -1.8 [ -3.6,  +0.1]
+Qwen3-1_7B
+     R3 equal tries: 8 inside vs 8 ordinary                  +1.3 [ -0.3,  +3.0]
+     R4 4 layer changes vs 4 kicks                           -0.3 [ -1.8,  +1.2]
+SmolLM2-1_7B-Instruct
+   - R3 equal tries: 8 inside vs 8 ordinary                  -3.0 [ -4.8,  -1.2]
+     R4 4 layer changes vs 4 kicks                           +0.5 [ -1.2,  +2.2]
+simple
+   - R3 equal tries: 8 inside vs 8 ordinary                  -2.6 [ -4.1,  -1.2]
+   - R4 4 layer changes vs 4 kicks                           -1.7 [ -3.0,  -0.3]
+woven
+     R3 equal tries: 8 inside vs 8 ordinary                  +0.4 [ -1.1,  +1.9]
+     R4 4 layer changes vs 4 kicks                           +0.6 [ -0.6,  +1.8]
+wrong claim
+   - R3 equal tries: 8 inside vs 8 ordinary                  -2.5 [ -4.1,  -0.9]
+     R4 4 layer changes vs 4 kicks                           -1.1 [ -2.4,  +0.3]
+right claim
+     R3 equal tries: 8 inside vs 8 ordinary                  +0.3 [ -0.9,  +1.4]
+     R4 4 layer changes vs 4 kicks                           +0.0 [ -1.2,  +1.2]
+not cut off
+   - R3 equal tries: 8 inside vs 8 ordinary                  -1.6 [ -2.8,  -0.4]
+     R4 4 layer changes vs 4 kicks                           -0.2 [ -1.3,  +0.9]
+mean accuracy (%): ORACLE any of 8 ordinary 73.9, ORACLE any of 8 inside 72.8, two answers + 8 ordinary 71.2, output + 8 ordinary 70.2, two answers + 4 answers without the claim 70.0, two answers + 4 answers with the claim 69.9, two answers + 8 inside 69.4, output + 4 answers without the claim 69.1, output + 8 inside + probe 69.1, output + 8 inside 69.1, output + 4 answers with the claim 68.9, two answers + 4 layer changes 68.8, two answers + 4 kicks 68.4, output + 4 kicks 68.0, two answers + 4 steerings 67.5, output + 4 layer changes 67.5, output + 4 steerings 67.0, two answers 66.8, two answers + 8 ordinary, claim not a candidate 64.6, output 64.1, two answers + 8 inside, claim not a candidate 62.8, output + 4 layer changes, claim not a candidate 60.2, output + 4 kicks, claim not a candidate 59.1, follow the claim 50.0, no change 49.1, without the claim 47.5
+
+
+VERDICTS (rules written before this notebook was run; data analysed before)
+  R1 gain over the output, notebook 12            +4.5 [ +3.8,  +5.1]  HOLDS; with the claim hidden it was  +7.6 [ +6.9,  +8.4]
+  R2 ceiling, notebook 12                         -0.2 [ -0.7,  +0.2]  HOLDS: upper end below 1 point
+  R4 repeats vs kicks, notebook 12                +1.1 [ +0.6,  +1.7]  layers beat kicks
+  R4 attention cuts vs kicks, notebook 12         +0.4 [ -0.2,  +0.9]  no clear difference
+  R1 gain over the output, notebook 09            +5.2 [ +4.3,  +6.2]  HOLDS; with the claim hidden it was +12.2 [+11.0, +13.3]
+  R2 ceiling, notebook 09                         +0.2 [ -0.3,  +0.7]  HOLDS: upper end below 1 point
+  R4 repeats vs kicks, notebook 09                +1.2 [ +0.3,  +2.1]  layers beat kicks
+  R4 attention cuts vs kicks, notebook 09         +0.1 [ -0.9,  +1.0]  no clear difference
+  R3 equal tries, full solutions                  -1.1 [ -2.2,  -0.1]  HOLDS: upper end below 2 points
+  R4 layers vs kicks, full solutions              -0.5 [ -1.4,  +0.4]  no clear difference
+
+saved /kaggle/working/atml/figures_15/fig1_recheck.png
+saved /kaggle/working/atml/summary_15.json
