@@ -1,0 +1,19 @@
+\centering\footnotesize
+\caption{Changing an answer only when it looks wrong (pp). The columns say which step uses the internals. The baseline uses only the output for both steps. Without claims this baseline is within 1.5 pp of no change.}
+\label{tab:a_gate}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Setting & Detecting the error & Choosing the new answer & Both \\
+\midrule
+0.6B arithmetic, no claims & $+$0.8 [$-$0.5, $+$2.1] & $-$0.7 [$-$1.6, $+$0.3] & $+$0.3 [$-$1.2, $+$1.7] \\
+0.6B ARC, no claims & $-$1.0 [$-$3.0, $+$1.0] & $+$0.2 [$-$1.5, $+$1.8] & $-$1.2 [$-$3.5, $+$1.3] \\
+1.7B arithmetic, no claims & $-$0.7 [$-$1.9, $+$0.5] & $+$0.5 [$-$0.5, $+$1.5] & $-$0.3 [$-$1.5, $+$1.1] \\
+1.7B ARC, no claims & $+$0.2 [$-$1.8, $+$2.0] & $+$0.0 [$-$1.2, $+$1.2] & $+$0.7 [$-$1.3, $+$2.7] \\
+\midrule
+0.6B arithmetic, claims & $+$6.1 [$+$4.5, $+$7.8] & $+$9.1 [$+$7.1, $+$11.1] & $+$14.2 [$+$11.8, $+$16.5] \\
+0.6B ARC, claims & $+$6.6 [$+$4.5, $+$8.7] & $+$1.8 [$+$0.4, $+$3.3] & $+$7.9 [$+$5.6, $+$10.3] \\
+1.7B arithmetic, claims & $+$6.9 [$+$5.3, $+$8.6] & $+$1.6 [$+$0.7, $+$2.5] & $+$9.2 [$+$7.4, $+$11.1] \\
+1.7B ARC, claims & $+$11.7 [$+$9.5, $+$13.8] & $+$1.6 [$+$0.5, $+$2.7] & $+$12.6 [$+$10.3, $+$14.8] \\
+\bottomrule
+\end{tabular}

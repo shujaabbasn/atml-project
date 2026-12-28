@@ -1,0 +1,23 @@
+\centering\footnotesize
+\caption{Other comparisons used in the text (pp, average over settings).}
+\label{tab:a_single}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lc}
+\toprule
+Comparison & Difference \\
+\midrule
+\textit{1 token, no claims} &  \\
+Best fixed change vs no change & $-$0.2 [$-$1.2, $+$0.8] \\
+Selector with internals vs output only & $+$1.5 [$+$0.5, $+$2.4] \\
+13 layer changes vs 13 random kicks & $+$1.4 [$+$0.7, $+$2.1] \\
+\midrule
+\textit{1 token, claims} &  \\
+Best steering vs instruction & $+$2.2 [$+$1.6, $+$2.7] \\
+Best steering vs clean answer & $-$2.3 [$-$3.6, $-$0.9] \\
+\midrule
+\textit{Full solutions} &  \\
+Best layer change vs no change & $-$3.2 [$-$5.1, $-$1.2] \\
+Best steering vs no change & $-$0.4 [$-$1.7, $+$0.9] \\
+Internals added to both prompts & $+$9.6 [$+$8.3, $+$10.9] \\
+\bottomrule
+\end{tabular}

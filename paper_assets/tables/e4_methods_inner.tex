@@ -1,5 +1,5 @@
 \centering\footnotesize
-\caption{Mean accuracy (\%) on full solutions over 6 settings.}
+\caption{Mean accuracy (\%) on full solutions over 6 settings. Both prompts with 8 extra answers is the best method overall.}
 \label{tab:e4_methods}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
@@ -10,13 +10,13 @@ No change & 49.1 & 45.5 & 52.7 \\
 Best layer change & 45.9 & 40.2 & 51.6 \\
 Best steering & 48.7 & 44.7 & 52.6 \\
 Clean answer & 47.5 & 47.5 & 47.5 \\
-Vote of 5 clean answers & 54.4 & 54.4 & 54.4 \\
+Vote of 5 clean answers & 54.4 & \textbf{54.4} & 54.4 \\
 \midrule
 Both prompts & 53.1 & 48.3 & 57.9 \\
 \quad + 4 random kicks & 60.2 & 50.1 & 70.3 \\
 \quad + 4 layer changes & 61.2 & 48.4 & 74.0 \\
 \quad + 4 clean answers & 59.6 & 51.6 & 67.7 \\
-\quad + internals (8 runs) & 62.7 & 49.3 & 76.1 \\
-\quad + 8 extra answers & 64.5 & 53.3 & 75.8 \\
+\quad + internals (8 runs) & 62.7 & 49.3 & \textbf{76.1} \\
+\quad + 8 extra answers & \textbf{64.5} & 53.3 & 75.8 \\
 \bottomrule
 \end{tabular}

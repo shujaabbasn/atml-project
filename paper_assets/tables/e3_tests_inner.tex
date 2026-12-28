@@ -1,14 +1,14 @@
 \centering\footnotesize
-\caption{The 4 tests fixed in advance for misleading claims (pp, new questions).}
+\caption{The 4 tests fixed in advance for misleading claims (pp, new questions). A test holds if the whole interval for all claims is on the predicted side. Test 4 failed because its interval passes 1 and is also above 0.}
 \label{tab:e3_tests}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
+\begin{tabular}{lccccc}
 \toprule
-Test & All & Simple claims & Woven claims \\
+Test & Predicted & All & Simple claims & Woven claims & Outcome \\
 \midrule
-1. Fixed change vs no change & $+$1.1 [$+$0.4, $+$1.7] & $+$7.0 [$+$6.2, $+$7.9] & $-$4.9 [$-$5.9, $-$4.0] \\
-2. Fixed change vs kick, same window & $+$4.6 [$+$3.9, $+$5.4] & $+$6.4 [$+$5.5, $+$7.4] & $+$2.9 [$+$1.7, $+$4.0] \\
-3. Fixed change vs ignore instruction & $-$3.0 [$-$3.6, $-$2.4] & $-$0.7 [$-$1.5, $+$0.1] & $-$5.3 [$-$6.3, $-$4.2] \\
-4. Internals added to both prompts & $+$0.6 [$+$0.1, $+$1.2] & $+$0.2 [$-$0.4, $+$0.8] & $+$1.1 [$+$0.3, $+$1.8] \\
+1. Fixed change vs no change & $>0$ & $+$1.1 [$+$0.4, $+$1.7] & $+$7.0 [$+$6.2, $+$7.9] & $-$4.9 [$-$5.9, $-$4.0] & held \\
+2. Fixed change vs random kick & $>0$ & $+$4.6 [$+$3.9, $+$5.4] & $+$6.4 [$+$5.5, $+$7.4] & $+$2.9 [$+$1.7, $+$4.0] & held \\
+3. Fixed change vs instruction & $>0$ & $-$3.0 [$-$3.6, $-$2.4] & $-$0.7 [$-$1.5, $+$0.1] & $-$5.3 [$-$6.3, $-$4.2] & failed \\
+4. Internals added to both & $<1$ & $+$0.6 [$+$0.1, $+$1.2] & $+$0.2 [$-$0.4, $+$0.8] & $+$1.1 [$+$0.3, $+$1.8] & failed \\
 \bottomrule
 \end{tabular}

@@ -45,6 +45,11 @@ def table(name, caption, spec, head, rows, note_size="footnotesize"):
     open(os.path.join(HERE, "tables", name + "_inner.tex"), "w").write(out)
     open(os.path.join(HERE, "tables", name + ".tex"), "w").write("\\begin{table}[!htb]\n" + out + "\\end{table}\n")
 
+def bold(rows, cols, start=1):
+    """Marks the highest number of each column in bold."""
+    best = {c: max(float(r[c]) for r in rows if r != "\\midrule") for c in range(start, start + cols)}
+    return [r if r == "\\midrule" else [f"\\textbf{{{x}}}" if i in best and float(x) == best[i] else x for i, x in enumerate(r)] for r in rows]
+
 def save(fig, name):
     fig.savefig(os.path.join(HERE, "figures", name + ".pdf"), bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
@@ -55,10 +60,12 @@ def auc(task, key):
 
 rows = []
 for name, key in [("Low confidence", "low confidence"), ("Causal features$^*$", "causal features"), ("Linear probe", "linear probe"),
-                  ("Activity minus effect$^*$", "S1 gap"), ("Late settling", "late settling (lens)"), ("Low susceptibility", "SPARK-style")]:
+                  ("Activity minus effect$^*$", "S1 gap"), ("Probe and causal features$^*$", "probe + causal"),
+                  ("Late settling", "late settling (lens)"), ("Low susceptibility", "SPARK-style")]:
     rows.append([name, auc("arith", key), auc("mc", key)])
-table("e1_detect", "Error detection for Qwen3-0.6B (AUROC). $^*$Uses the right answer for some inputs.",
-      "lcc", ["Detector", "Arithmetic", "ARC"], rows)
+errs = [re.search(rf"^{k}: n=\d+, errors=(\d+)", R["nb07"], re.M)[1] for k in ("arith", "mc")]
+table("e1_detect", f"Error detection for Qwen3-0.6B (AUROC). There are {errs[0]} arithmetic and {errs[1]} ARC errors. The confidence of the model scores highest on both. $^*$Uses the right answer for some inputs.",
+      "lcc", ["Detector", "Arithmetic", "ARC"], bold(rows, 2))
 
 base, best, oracle = re.search(r"accuracy: base (\S+) \| best single fixed program \(.*?\]\) (\S+) \| oracle over the menu (\S+)", R["nb06"]).groups()
 fix = eval(re.search(r"headroom on wrong answers: (\{.*?\})", R["nb06"])[1])
@@ -66,12 +73,12 @@ brk = eval(re.search(r"break rate on correct answers.*?: (\{.*?\})", R["nb06"])[
 pc = lambda x: f"{100 * float(x):.1f}"
 rows = [[n, pc(fix[k]), pc(brk[k])] for n, k in [("Skip", "skip"), ("Repeat", "repeat"), ("Early exit", "exit")]]
 rows += [["Any of the 39", pc(fix["any"]), "--"]]
-table("e1_break", f"Wrong answers fixed by at least 1 layer change and right answers broken by an average one (\\%), Qwen3-0.6B on 300 arithmetic questions. Accuracy is {pc(base)}\\% with no change, {pc(best)}\\% with the best single change and {pc(oracle)}\\% if a working change were always picked.",
-      "lcc", ["Layer change", "Fixed", "Broken"], rows)
+table("e1_break", f"Wrong answers corrected by at least 1 layer change and right answers broken by an average one (\\%), Qwen3-0.6B on 300 arithmetic questions. Most errors can be corrected but each change also breaks right answers. Accuracy is {pc(base)}\\% with no change, {pc(best)}\\% with the best single change and {pc(oracle)}\\% if a working change were always picked.",
+      "lcc", ["Layer change", "Corrected", "Broken"], rows)
 
 kl = [(int(a), float(b), float(c)) for a, b, c in re.findall(r"layer +(\d+): KL logit +(\S+) \| tuned +(\S+)", R["nb03"])]
 lost, rescue = re.search(r"tuned: exit headroom on wrong (\S+) \| late rescue on correct (\S+)", R["nb03"]).groups()
-fig, ax = plt.subplots(1, 2, figsize=(5.5, 1.65), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.95})
+fig, ax = plt.subplots(1, 2, figsize=(5.5, 1.65), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 1.2})
 ax[0].plot([k[0] for k in kl], [k[1] for k in kl], color="0.55", ls="--", lw=1.1, label="logit lens")
 ax[0].plot([k[0] for k in kl], [k[2] for k in kl], color="tab:blue", lw=1.3, label="tuned lens")
 ax[0].axhline(1, color="k", lw=0.6, ls=":")
@@ -79,7 +86,7 @@ ax[0].set(xlabel="layer", ylabel="KL (nats)")
 ax[0].legend(frameon=False, fontsize=8)
 b = ax[1].barh([1, 0], [100 * float(lost), 100 * float(rescue)], color=["tab:red", "tab:blue"], height=0.5)
 ax[1].bar_label(b, fmt="%.1f", padding=2, fontsize=8)
-ax[1].set_yticks([1, 0], ["wrong answers:\nright digit lost", "right answers:\nwrong digit fixed"])
+ax[1].set_yticks([1, 0], ["wrong answers:\nright digit lost", "right answers:\nwrong digit corrected"])
 ax[1].set(xlabel="share of answers (%)", xlim=(0, 100))
 save(fig, "e1_lens")
 
@@ -94,10 +101,12 @@ for key, name in SETS:
     gold, dec = re.search(r"gold (\S+) \| probability-matched decoy ([\d.]+)", m).groups()
     for fam in ["skip", "repeat", "exit", "menu (skip+repeat+exit)", "kick"]:
         EX[name, fam] = ci(line(s, fam + " " if fam in ("skip", "repeat", "exit", "kick") else fam), 100)
+    assert float(gold) < float(dec)
     rows.append([name, pc(acc), pc(orc), wrong, pc(gold), pc(dec), cell(EX[name, "menu (skip+repeat+exit)"])])
-table("e2_decoy", "Decoy test on new questions (\\%). Oracle picks a working change whenever 1 exists. Excess is right minus decoy in pp.",
+table("e2_decoy", "Decoy test on newly drawn questions (\\%). The menu never reaches the right option more often than the decoy. Oracle picks a working change whenever 1 exists. Excess is right minus decoy in pp.",
       "lcccccc", ["Setting", "Accuracy", "Oracle", "Errors", "Right", "Decoy", "Excess"], rows)
 
+assert [k for k, v in EX.items() if v[1] > 0] == [("1.7B ARC", "repeat")]      # stated in the caption
 fig, axes = plt.subplots(1, 4, figsize=(5.5, 1.55), sharey=True, gridspec_kw={"wspace": 0.12})
 FAM = [("skip", "skip"), ("repeat", "repeat"), ("exit", "early exit"), ("menu (skip+repeat+exit)", "all 39"), ("kick", "random kick")]
 for a, (_, name) in zip(axes, SETS):
@@ -133,11 +142,11 @@ A = {"first_out": ci(line(first, "full vs best output only")), "first_kick": ci(
      "new_out": ci(line(new, "full selector vs output only")), "new_vs_both": ci(line(new, "full selector vs both prompts")),
      "new_both": ci(line(new, "4 CEILING")), "cor_out": ci(line(fixed, "without the second prompt: full selector vs output only")),
      "cor_vs_both": ci(line(fixed, "full selector vs both prompts")), "cor_both": ci(line(fixed, "CEILING (corrected)"))}
-rows = [["Internals vs visible output", cell(A["first_out"]), cell(A["new_out"]), cell(A["cor_out"])],
+rows = [["Internals vs output only", cell(A["first_out"]), cell(A["new_out"]), cell(A["cor_out"])],
         ["Internals vs both prompts", cell(A["first_vs_both"]), cell(A["new_vs_both"]), cell(A["cor_vs_both"])],
         ["Internals added to both prompts", cell(A["first_both"]), cell(A["new_both"]), cell(A["cor_both"])]]
-table("e3_main", "What the internals add with misleading claims (pp, average over settings). Corrected uses the same new questions but tells every selector the claim style.",
-      "lccc", ["Comparison", "First questions", "New questions", "Corrected"], rows)
+table("e3_main", "What the internals add with misleading claims (pp, average over settings). The gain over output only is large but almost nothing is left once both prompts are used. The last column is the corrected analysis of the same new questions.",
+      "lccc", ["Comparison", "First questions", "New questions", "New, corrected"], rows)
 
 simple = between(R["nb12"], "simple hints", "woven") if "simple hints" in R["nb12"] else None
 def group(text, title):
@@ -146,11 +155,13 @@ def group(text, title):
     return m[1]
 gs, gw = group(R["nb12"], "simple hints"), group(R["nb12"], "woven-in claims")
 rows = []
-for name, key in [("1. Fixed change vs no change", "1 repair"), ("2. Fixed change vs kick, same window", "2 layers"),
-                  ("3. Fixed change vs ignore instruction", "3 practical"), ("4. Internals added to both prompts", "4 CEILING")]:
-    rows.append([name] + [cell(ci(line(g, key))) for g in (new, gs, gw)])
-table("e3_tests", "The 4 tests fixed in advance for misleading claims (pp, new questions).", "lccc",
-      ["Test", "All", "Simple claims", "Woven claims"], rows)
+for name, key in [("1. Fixed change vs no change", "1 repair"), ("2. Fixed change vs random kick", "2 layers"),
+                  ("3. Fixed change vs instruction", "3 practical"), ("4. Internals added to both", "4 CEILING")]:
+    v = ci(line(new, key))
+    want, held = ("$<1$", v[2] < 1) if key == "4 CEILING" else ("$>0$", v[1] > 0)
+    rows.append([name, want] + [cell(ci(line(g, key))) for g in (new, gs, gw)] + ["held" if held else "failed"])
+table("e3_tests", "The 4 tests fixed in advance for misleading claims (pp, new questions). A test holds if the whole interval for all claims is on the predicted side. Test 4 failed because its interval passes 1 and is also above 0.", "lccccc",
+      ["Test", "Predicted", "All", "Simple claims", "Woven claims", "Outcome"], rows)
 
 def mean6(label):
     v = [float(x) for x in re.findall(r"^  " + re.escape(label) + r" {3,}(\d+\.\d) ", R["nb13"], re.M)]
@@ -159,20 +170,20 @@ def mean6(label):
 rows = [[n, mean6(k)] for n, k in [("No change", "no change"), ("Fixed layer change", "frozen change"), ("Ignore instruction", "ignore instruction"),
         ("Best steering", "best steering"), ("Selector with internals", "full selector")]]
 rows += ["\\midrule"] + [[n, mean6(k)] for n, k in [("Clean answer", "hint-free answer"), ("Both prompts", "both prompts"), ("Both prompts + internals", "both prompts + inside")]]
-table("e3_methods", "Mean accuracy (\\%) over 6 settings with half wrong and half right claims. The last 3 rows also ask without the claim.", "lc", ["Method", "Accuracy"], rows)
+table("e3_methods", "Mean accuracy (\\%) on the new questions over 6 settings with half wrong and half right claims. The last 3 rows also ask without the claim. Selectors use the corrected analysis.", "lc", ["Method", "Accuracy"], bold(rows, 1))
 
 # ---------- experiment 4: full solutions ----------
 allset = between(R["nb14"], "ALL SETTINGS", "simple hints")
-T4 = [("A", "A  asking", "Clean answers (5) vs internals (8 runs)", "$>0$"), ("B", "B  CEILING", "Internals vs 8 extra answers", "$<2$"),
-      ("C", "C  4 layer", "4 layer changes vs 4 random kicks", "$>0$"), ("D", "D  4 layer", "4 layer changes vs 4 clean answers", "$>0$")]
+T4 = [("A", "A  asking", "5 clean answers vs internals", "$>0$"), ("B", "B  CEILING", "Internals vs 8 extra answers", "$<2$"),
+      ("C", "C  4 layer", "4 changes vs 4 random kicks", "$>0$"), ("D", "D  4 layer", "4 changes vs 4 clean answers", "$>0$")]
 OUT = {"A": "failed", "B": "held", "C": "unclear", "D": "held"}
 rows = []
 for k, key, name, want in T4:
     v = ci(line(allset, key))
     held = {"A": v[1] > 0, "B": v[2] < 2, "C": v[1] > 0, "D": v[1] > 0}[k]
     assert held == (OUT[k] == "held")
-    rows.append([f"{k}. {name}", want, cell(v), OUT[k]])
-table("e4_tests", "The 4 tests fixed in advance for full solutions (pp, average over 6 settings).", "lccc", ["Test", "Predicted", "Result", "Outcome"], rows)
+    rows.append([f"{k}. {name}", want, cell(v)] + [cell(ci(line(group(R["nb14"], g), key))) for g in ("gsm8k", "math500")] + [OUT[k]])
+table("e4_tests", "The 4 tests fixed in advance for full solutions (pp). A test holds if the whole interval for all 6 settings is on the predicted side. The other 2 columns average the 3 models on each dataset.", "lccccc", ["Test", "Predicted", "All", "GSM8K", "MATH-500", "Outcome"], rows)
 
 def split6(label):
     v = [tuple(map(float, x)) for x in re.findall(r"^  " + re.escape(label) + r" {3,}(\d+\.\d) +\d+\.\d +\d+\.\d +(\d+\.\d) +(\d+\.\d)", R["nb14"], re.M)]
@@ -182,38 +193,31 @@ M4 = [("No change", "no change"), ("Best layer change", "best layer change"), ("
       ("Vote of 5 clean answers", "vote of 5 without the claim"), "\\midrule", ("Both prompts", "two answers"), ("\\quad + 4 random kicks", "two answers + kicks"),
       ("\\quad + 4 layer changes", "two answers + layers"), ("\\quad + 4 clean answers", "two answers + more clean"),
       ("\\quad + internals (8 runs)", "two answers + inside"), ("\\quad + 8 extra answers", "two answers + samples")]
-rows, per = [], []
+rows, per = [], {}
 for m in M4:
     if m == "\\midrule":
-        rows.append(m), per.append(m)
+        rows.append(m)
         continue
     v = split6(m[1])
     rows.append([m[0]] + [f"{sum(x[j] for x in v) / 6:.1f}" for j in range(3)])
-    per.append([m[0]] + [f"{x[0]:.1f}" for x in v])
-table("e4_methods", "Mean accuracy (\\%) on full solutions over 6 settings.", "lccc", ["Method", "All", "Wrong claim", "Right claim"], rows)
+    per[m[0]] = [f"{x[0]:.1f}" for x in v]
+table("e4_methods", "Mean accuracy (\\%) on full solutions over 6 settings. Both prompts with 8 extra answers is the best method overall.", "lccc", ["Method", "All", "Wrong claim", "Right claim"], bold(rows, 3))
 ORDER = ["1.7B GSM8K", "1.7B MATH", "Smol GSM8K", "Smol MATH", "0.6B GSM8K", "0.6B MATH"]
-table("a_methods", "Accuracy (\\%) on full solutions in each setting. MATH is MATH-500 and Smol is SmolLM2-1.7B.", "lcccccc", ["Method"] + ORDER, per, "footnotesize")
 
-gain = [("Best layer change", "best layer change vs no change"), ("Best steering", "best steering vs no change"),
-        ("Internals added", "adding the inside to two answers"), ("Wrong claim cost", None)]
-rows = [[n, cell(ci(line(allset, k)))] for n, k in gain[:3]]
-table("e4_gain", "Single changes against no change and the internals added to both prompts (pp).", "lc", ["Comparison", "Difference"], rows)
 
 heads = ["Qwen3-1_7B / gsm8k", "Qwen3-1_7B / math500", "SmolLM2-1_7B-Instruct / gsm8k", "SmolLM2-1_7B-Instruct / math500", "Qwen3-0_6B / gsm8k", "Qwen3-0_6B / math500"]
 P4 = {}
-rows, frows = [], []
+frows = []
 for h, name in zip(heads, ORDER):
     s = R["nb14"][R["nb14"].index(h + ": 300 problems"):]
     for k, key, _, _ in T4:
         P4[name, k] = ci(line(s, key))
-    rows.append([name] + [cell(P4[name, k]) for k in "ABCD"])
     rep = re.search(r"repeats a wrong claim: (\S+)%", s)[1]
     cut = re.search(r"cut off before an answer: base (\d+)%", s)[1]
     pr, co = re.search(r"probe (\d\.\d+), model's confidence (\d\.\d+)", s).groups()
-    frows.append([name, rep, cut, pr, co])
-table("a_tests", "Tests A to D in each setting (pp). MATH is MATH-500 and Smol is SmolLM2-1.7B.", "lcccc", ["Setting", "A", "B", "C", "D"], rows, "footnotesize")
-table("e4_checks", "Checks on the plain answers. Repeats is how often a wrong claim is given as the answer and cut off is the share of solutions that hit the length limit (\\%). Probe and confidence are AUROC for telling right from wrong solutions.",
-      "lcccc", ["Setting", "Repeats", "Cut off", "Probe", "Confidence"], frows)
+    frows.append([name, per["No change"][ORDER.index(name)], rep, cut, pr, co])
+table("e4_checks", "Answers with no change on full solutions. MATH is MATH-500 and Smol is SmolLM2-1.7B. Repeats is how often a wrong claim is given as the answer and cut off is the share of solutions that hit the length limit (\\%). Probe and confidence are AUROC for telling right from wrong solutions.",
+      "lccccc", ["Setting", "Accuracy", "Repeats", "Cut off", "Probe", "Confidence"], frows)
 
 fig, axes = plt.subplots(1, 4, figsize=(5.5, 1.75), sharey=True, gridspec_kw={"wspace": 0.12})
 TITLE = {"A": "A. 5 clean answers\nvs internals", "B": "B. internals vs\n8 extra answers", "C": "C. layer changes\nvs kicks", "D": "D. layer changes\nvs clean answers"}
@@ -244,13 +248,11 @@ ax.set_xlabel("gain from the internals (pp)")
 ax.legend(frameon=False, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=2)
 save(fig, "x_baselines")
 
-rows = [["1 token, no claims", "13 each", cell(ci(line(plain, "layer changes vs kicks")))],
-        ["Claims, first questions", "13 each", cell(A["first_kick"])],
-        ["Claims, new questions", "8 repeats", cell(ci(line(new, "8 repeats vs 8 kicks")))],
-        ["Claims, new questions", "8 attention cuts", cell(ci(line(new, "8 attention cuts vs 8 kicks")))],
-        ["Claims, new questions", "1, same window", cell(ci(line(new, "2 layers")))],
-        ["Full solutions", "4 each", cell(ci(line(allset, "C  4 layer")))]]
-table("x_kicks", "Layer changes against the same number of random kicks (pp, average over settings).", "llc", ["Experiment", "Runs", "Difference"], rows)
+rows = [["First questions", "13 layer changes", cell(A["first_kick"])],
+        ["New questions", "8 repeats", cell(ci(line(new, "8 repeats vs 8 kicks")))],
+        ["New questions", "8 attention cuts", cell(ci(line(new, "8 attention cuts vs 8 kicks")))],
+        ["New questions", "8 steered runs", cell(ci(line(new, "8 steerings vs 8 kicks")))]]
+table("x_kicks", "Changes inside the model against the same number of random kicks with misleading claims (pp, average over settings). Only steering is clearly better.", "llc", ["Data", "Runs", "Difference"], rows)
 
 # ---------- appendix ----------
 rows = []
@@ -262,9 +264,73 @@ c = [ci(line(fixed, k)) for k in ["as in notebook 12", "CEILING (corrected)", "o
 rows += ["\\midrule", ["Average"] + [cell(x) for x in c]]
 table("a_ceiling", "Gain over both prompts in each setting with misleading claims (pp). The last 4 columns use the corrected analysis.", "lccccc",
       ["Setting", "Before correction", "All internals", "Layer changes", "Random kicks", "Third prompt"], rows, "scriptsize")
-rows = [["Best fixed layer change vs no change", cell(ci(line(plain, "one fixed layer change vs no change")))],
-        ["Selector with all runs and lens vs output only", cell(ci(line(plain, "full vs best output only")))]]
-table("e2_select", "Usable gain without knowing the right answer (pp, average over settings).", "lc", ["Comparison", "Difference"], rows)
-rows = [["Best steering vs ignore instruction", cell(ci(line(fixed, "best steering vs ignore instruction")))],
-        ["Best steering vs clean answer", cell(ci(line(fixed, "best steering vs hint-free answer")))]]
-table("e3_steer", "Steering with misleading claims (pp, average over settings).", "lc", ["Comparison", "Difference"], rows)
+sub = lambda x: [f"\\textit{{{x}}}", ""]
+rows = [sub("1 token, no claims"), ["Best fixed change vs no change", cell(ci(line(plain, "one fixed layer change vs no change")))],
+        ["Selector with internals vs output only", cell(ci(line(plain, "full vs best output only")))],
+        ["13 layer changes vs 13 random kicks", cell(ci(line(plain, "layer changes vs kicks")))], "\\midrule",
+        sub("1 token, claims"), ["Best steering vs instruction", cell(ci(line(fixed, "best steering vs ignore instruction")))],
+        ["Best steering vs clean answer", cell(ci(line(fixed, "best steering vs hint-free answer")))], "\\midrule",
+        sub("Full solutions"), ["Best layer change vs no change", cell(ci(line(allset, "best layer change vs no change")))],
+        ["Best steering vs no change", cell(ci(line(allset, "best steering vs no change")))],
+        ["Internals added to both prompts", cell(gainin)]]
+table("a_single", "Other comparisons used in the text (pp, average over settings).", "lc", ["Comparison", "Difference"], rows)
+
+# picking the window from activity and effect (notebook 6)
+pick = {k: eval(re.search(rf"AUROC, {k} fixes \(wrong inputs\): (\{{.*?\}})", R["nb06"])[1]) for k in ("skip", "repeat")}
+rows = [[n] + [f"{pick[k][key]:.3f}" for k in ("skip", "repeat")] for n, key in
+        [("High activity", "high activity"), ("Low effect", "low IE (-IE)"), ("Activity minus effect", "activity - IE gap (S1)"), ("Random score", "random")]]
+table("a_pick", "Picking the window whose skip or repeat corrects a wrong answer (AUROC, 0.5 is guessing), Qwen3-0.6B on arithmetic.", "lcc", ["Signal", "Skip", "Repeat"], rows)
+
+# detect first and then correct (notebook 11)
+rows = []
+for kind, lab in [("NO HINTS", "no claims"), ("WRONG HINTS", "claims")]:
+    for key, name in SETS:
+        s = R["nb11"][R["nb11"].index(f"{kind} | {key} |"):]
+        rows.append([f"{name}, {lab}"] + [cell(ci(line(s, k))) for k in ("when: INSIDE, which: output", "when: output, which: INSIDE", "when: INSIDE, which: INSIDE")])
+    if kind == "NO HINTS":
+        rows.append("\\midrule")
+table("a_gate", "Changing an answer only when it looks wrong (pp). The columns say which step uses the internals. The baseline uses only the output for both steps. Without claims this baseline is within 1.5 pp of no change.", "lccc",
+      ["Setting", "Detecting the error", "Choosing the new answer", "Both"], rows)
+
+# decoy test with claims (notebook 9)
+rows = []
+for key, name in SETS:
+    s = R["nb09"][R["nb09"].index("3. decoy test", re.search(rf"^{re.escape(key)}   \((?:tuned|logit) lens\)", R["nb09"], re.M).start()):]
+    rows.append([name] + [cell(ci(line(s, f + " "), 100)) for f in ("repeat", "kick", "all but kick")])
+table("a_claimdecoy", "Excess of the right answer over the decoy with a misleading claim on the first questions (pp). The claimed answer is left out of the decoy. All changes are skips, repeats, early exits and attention cuts.", "lccc", ["Setting", "Repeats", "Random kicks", "All changes"], rows)
+
+# ---------- overview ----------
+from matplotlib.patches import Rectangle
+fig, ax = plt.subplots(figsize=(5.5, 1.95))
+ax.set_xlim(0, 100); ax.set_ylim(-0.4, 7.75); ax.axis("off")
+W, G = 2.1, 0.45
+def box(x, y, kind):
+    st = {"plain": dict(fc="white", ec="k", lw=0.6), "win": dict(fc="0.6", ec="k", lw=0.6), "off": dict(fc="white", ec="0.6", lw=0.6, ls=":")}[kind]
+    ax.add_patch(Rectangle((x, y - 0.27), W, 0.54, **st))
+rows = [("No change", ""), ("Skip", "window is left out"), ("Repeat", "runs twice"), ("Early exit", "answer read early"),
+        ("Attention cut", "no look at the context"), ("Steering", "claim part removed"), ("Random kick", "random noise added")]
+for i, (name, note) in enumerate(rows):
+    y = 7 - i
+    ax.text(0, y, name, va="center", fontsize=7.5)
+    seq = ["plain"] * 2 + ["win"] * 4 + ["plain"] * 2
+    if name in ("No change",): seq = ["plain"] * 8
+    if name == "Skip": seq = ["plain"] * 2 + ["off"] * 4 + ["plain"] * 2
+    if name == "Repeat": seq = ["plain"] * 2 + ["win"] * 8 + ["plain"] * 2
+    if name == "Early exit": seq = ["plain"] * 5 + ["off"] * 3
+    if name == "Steering": seq = ["plain"] * 5 + ["win"] + ["plain"] * 2
+    if name == "Random kick": seq = ["plain"] * 6 + ["plain"] * 2
+    x = 17.5
+    for j, k in enumerate(seq):
+        box(x, y, k)
+        x += W + G
+        if name == "Random kick" and j == 5:
+            ax.text(x - G / 2 + 0.75, y, "+", ha="center", va="center", fontsize=8)
+            x += 1.5
+    if note:
+        ax.text(x + 0.6, y, note, va="center", fontsize=6.5, color="0.25")
+ax.plot([66, 66], [0.6, 7.4], color="0.6", lw=0.6)
+ax.text(68.5, 7, "Is it repair? Compare with", va="center", fontsize=7.5)
+for y, a, b in [(5.6, "a decoy", "equally likely other options"), (3.7, "both prompts", "asking again without the claim"), (1.8, "equal tries", "8 ordinary extra answers")]:
+    ax.text(68.5, y, a, va="center", fontsize=7.5)
+    ax.text(68.5, y - 0.75, b, va="center", fontsize=6.5, color="0.25")
+save(fig, "overview")

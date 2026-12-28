@@ -1,15 +1,16 @@
 \centering\footnotesize
-\caption{Error detection for Qwen3-0.6B (AUROC). $^*$Uses the right answer for some inputs.}
+\caption{Error detection for Qwen3-0.6B (AUROC). There are 89 arithmetic and 42 ARC errors. The confidence of the model scores highest on both. $^*$Uses the right answer for some inputs.}
 \label{tab:e1_detect}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \toprule
 Detector & Arithmetic & ARC \\
 \midrule
-Low confidence & 0.882 & 0.743 \\
+Low confidence & \textbf{0.882} & \textbf{0.743} \\
 Causal features$^*$ & 0.853 & 0.706 \\
 Linear probe & 0.842 & 0.566 \\
 Activity minus effect$^*$ & 0.748 & 0.680 \\
+Probe and causal features$^*$ & 0.858 & 0.702 \\
 Late settling & 0.604 & 0.564 \\
 Low susceptibility & 0.465 & 0.546 \\
 \bottomrule
